@@ -98,7 +98,7 @@ export function ProjectModal({ project, lang, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%', maxWidth: 980,
-          background: 'var(--bg)', border: '1px solid var(--line-strong)',
+          background: 'var(--bg)', border: '1px solid var(--line-strong)', borderRadius: 12,
           padding: 'clamp(24px, 4vw, 56px)',
           position: 'relative',
           animation: 'cs-scale-in 200ms cubic-bezier(.2,.8,.2,1)',
@@ -111,16 +111,14 @@ export function ProjectModal({ project, lang, onClose }: Props) {
           style={{
             position: 'absolute', top: 18, right: 18,
             width: 36, height: 36,
-            background: 'transparent', border: '1px solid var(--line)',
+            background: 'transparent', border: '1px solid var(--line-strong)', borderRadius: 8,
             color: 'var(--fg)', cursor: 'pointer',
             fontSize: 18, lineHeight: 1,
           }}
         >×</button>
         <Suspense fallback={
           <div style={{
-            padding: 80, textAlign: 'center',
-            fontFamily: 'var(--font-mono)', fontSize: 12,
-            color: 'var(--fg-muted)', letterSpacing: 1.4,
+            padding: 80, textAlign: 'center', fontSize: 14, color: 'var(--fg-muted)',
           }}>{t.loading}</div>
         }>
           <CaseStudyContent project={project} lang={lang} />

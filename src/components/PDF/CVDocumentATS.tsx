@@ -334,7 +334,7 @@ export function CVDocumentATS({ lang }: Props) {
 
                 {/* ===== FEATURED PROJECTS ===== */}
                 <SectionTitle>{t.atsProjects}</SectionTitle>
-                {cv.projects.map((project) => (
+                {cv.projects.filter((p) => p.pdf).map((project) => (
                     <View key={project.id} style={styles.projectItem} wrap={false}>
                         <Text style={styles.projectTitle}>{project.name}</Text>
                         <Text style={styles.projectDesc}>{project.description}</Text>

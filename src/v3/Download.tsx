@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { LAYER } from './layers';
-import { THEMES, ACCENT_OPTIONS, type ThemeName } from './theme';
+import { THEMES, type ThemeName } from './theme';
 import type { PdfTheme } from '../components/PDF/leafStyles';
 import type { Lang } from '../i18n/lang';
 import { translations } from '../i18n/translations';
@@ -85,20 +85,13 @@ export function DownloadV3({ lang, themeName, accent }: Props) {
   const prewarm = () => { import('./PdfMenu'); };
 
   const t = translations[lang].download;
-  const accentKey = ACCENT_OPTIONS.find((a) => a.value === accent)?.key;
-  const accentLabel = accentKey ? translations[lang].accents[accentKey] : accent;
-  const theme = THEMES[themeName];
   // Stable identity: a new object would make every open PDF regenerate on each re-render.
   const pdfTheme = useMemo(() => toPdfTheme(themeName), [themeName]);
-  const fontLabel = theme.display === theme.sans
-    ? `${theme.display} (sans)`
-    : `${theme.display} + ${theme.sans}`;
 
   return (
     <div ref={ref} style={{ position: 'relative', display: 'inline-block' }}>
       <button
         ref={btnRef}
-        data-cursor={t.cta}
         type="button"
         aria-expanded={open}
         aria-controls={MENU_ID}
@@ -106,16 +99,9 @@ export function DownloadV3({ lang, themeName, accent }: Props) {
         onFocus={prewarm}
         onTouchStart={prewarm}
         onClick={() => setOpen((v) => !v)}
-        style={{
-          display: 'inline-flex', alignItems: 'center', gap: 10,
-          padding: '14px 24px',
-          background: 'var(--bg)', color: 'var(--fg)',
-          fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6,
-          textTransform: 'uppercase', fontWeight: 700,
-          border: '1px solid var(--fg)',
-        }}
+        className="btn-primary"
       >
-        ↓ {t.cta}
+        {t.cta}
       </button>
 
       {open && pos && createPortal(
@@ -131,11 +117,9 @@ export function DownloadV3({ lang, themeName, accent }: Props) {
             <PdfMenu
               lang={lang}
               onClose={close}
-              themeName={theme.label}
+              themeName={translations[lang].modes[themeName]}
               theme={pdfTheme}
               accent={accent}
-              accentLabel={accentLabel}
-              fontLabel={fontLabel}
             />
           </Suspense>
         </div>,

@@ -1,8 +1,5 @@
-import {
-  Fragment, useEffect, useRef, useState,
-  type CSSProperties, type ReactNode, type ElementType,
-} from 'react';
-import { onScrollFrame, useInView, usePointerEffects, useReducedMotion, useReveal } from './hooks';
+import { Fragment, type CSSProperties, type ReactNode, type ElementType } from 'react';
+import { useReveal } from './hooks';
 
 interface RevealProps {
   children: ReactNode;
@@ -66,17 +63,6 @@ function Masked({ children, shown, delay, duration, style }: {
   );
 }
 
-export function MaskReveal({
-  children, delay = 0, duration = 700,
-}: { children: ReactNode; delay?: number; duration?: number }) {
-  const [ref, inView] = useInView<HTMLSpanElement>();
-  return (
-    <span ref={ref}>
-      <Masked shown={inView} delay={delay} duration={duration} style={{ verticalAlign: 'bottom' }}>{children}</Masked>
-    </span>
-  );
-}
-
 // Same box as the words had before the mask grew: baseline-aligned, line-height 1, and a
 // 0.27em gap after each word (-0.3em takes back the mask's right padding). A margin instead of
 // a space character: display fonts' spaces range from 0.14em (Fraunces) to 0.25em (Inter).
@@ -84,8 +70,6 @@ const WORD: CSSProperties = { verticalAlign: 'baseline', lineHeight: 1, marginRi
 
 export interface TitlePart {
   text: string;
-  /** Italic, in the accent color. */
-  accent?: boolean;
   /** Starts on a new line. */
   newLine?: boolean;
 }
@@ -112,147 +96,11 @@ export function TitleWords({ parts, step = 55, duration = 650 }: { parts: readon
           return (
             <Fragment key={p}>
               {part.newLine && <br />}
-              {part.accent ? <em style={{ color: 'var(--accent-ink)' }}>{words}</em> : words}
+              {words}
             </Fragment>
           );
         })}
       </span>
     </span>
-  );
-}
-
-export function Counter({
-  value, suffix = '', prefix = '', duration = 2000, decimals = 0, style,
-}: { value: number; suffix?: string; prefix?: string; duration?: number; decimals?: number; style?: CSSProperties }) {
-  const [ref, inView] = useInView<HTMLSpanElement>({ threshold: 0.4 });
-  const reduce = useReducedMotion();
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const start = performance.now();
-    let raf = 0;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 4);
-      setN(value * eased);
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduce, value, duration]);
-  const shown = reduce ? value : n;
-  return <span ref={ref} style={style}>{prefix}{shown.toFixed(decimals)}{suffix}</span>;
-}
-
-/** Pull toward the pointer. The animation loop only runs while it is settling. */
-export function Magnetic({
-  children, strength = 0.3, style,
-}: { children: ReactNode; strength?: number; style?: CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const enabled = usePointerEffects();
-  useEffect(() => {
-    const el = ref.current;
-    if (!enabled || !el) return;
-    let rx = 0, ry = 0, tx = 0, ty = 0, raf = 0;
-    const tick = () => {
-      rx += (tx - rx) * 0.15;
-      ry += (ty - ry) * 0.15;
-      const settled = Math.abs(tx - rx) < 0.1 && Math.abs(ty - ry) < 0.1;
-      if (settled) { rx = tx; ry = ty; }
-      el.style.transform = rx || ry ? `translate3d(${rx}px,${ry}px,0)` : '';
-      raf = settled ? 0 : requestAnimationFrame(tick);
-    };
-    const settle = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const onMove = (e: MouseEvent) => {
-      const r = el.getBoundingClientRect();
-      tx = (e.clientX - (r.left + r.width / 2)) * strength;
-      ty = (e.clientY - (r.top + r.height / 2)) * strength;
-      settle();
-    };
-    const onLeave = () => { tx = 0; ty = 0; settle(); };
-    el.addEventListener('mousemove', onMove);
-    el.addEventListener('mouseleave', onLeave);
-    return () => {
-      cancelAnimationFrame(raf);
-      el.removeEventListener('mousemove', onMove);
-      el.removeEventListener('mouseleave', onLeave);
-      el.style.transform = '';
-    };
-  }, [strength, enabled]);
-  return <div ref={ref} style={{ display: 'inline-block', willChange: 'transform', ...style }}>{children}</div>;
-}
-
-export function Parallax({
-  children, speed = 0.1, style,
-}: { children: ReactNode; speed?: number; style?: CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const enabled = usePointerEffects();
-  useEffect(() => {
-    const el = ref.current;
-    if (!enabled || !el) return;
-    const fn = () => {
-      const r = el.getBoundingClientRect();
-      const mid = r.top + r.height / 2;
-      const delta = (mid - window.innerHeight / 2) * -speed;
-      el.style.transform = `translate3d(0, ${delta}px, 0)`;
-    };
-    const off = onScrollFrame(fn);
-    fn();
-    return () => {
-      off();
-      el.style.transform = '';
-    };
-  }, [speed, enabled]);
-  return <div ref={ref} style={{ willChange: 'transform', ...style }}>{children}</div>;
-}
-
-export function Tilt({
-  children, max = 8, glare = false, style,
-}: { children: ReactNode; max?: number; glare?: boolean; style?: CSSProperties }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const glareRef = useRef<HTMLDivElement>(null);
-  const enabled = usePointerEffects();
-  useEffect(() => {
-    const el = ref.current;
-    if (!enabled || !el) return;
-    const onMove = (e: MouseEvent) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(1200px) rotateY(${px * max}deg) rotateX(${-py * max}deg)`;
-      if (glareRef.current) {
-        glareRef.current.style.background = `radial-gradient(circle at ${(px + 0.5) * 100}% ${(py + 0.5) * 100}%, rgba(255,255,255,0.12), transparent 60%)`;
-      }
-    };
-    const onLeave = () => {
-      el.style.transform = 'perspective(1200px) rotateY(0) rotateX(0)';
-      if (glareRef.current) glareRef.current.style.background = 'transparent';
-    };
-    el.addEventListener('mousemove', onMove);
-    el.addEventListener('mouseleave', onLeave);
-    return () => {
-      el.removeEventListener('mousemove', onMove);
-      el.removeEventListener('mouseleave', onLeave);
-      onLeave();
-    };
-  }, [max, enabled]);
-  return (
-    <div
-      ref={ref}
-      style={{
-        transition: 'transform 0.5s cubic-bezier(.2,.8,.2,1)',
-        transformStyle: 'preserve-3d',
-        position: 'relative',
-        ...style,
-      }}
-    >
-      {children}
-      {glare && (
-        <div
-          ref={glareRef}
-          style={{ position: 'absolute', inset: 0, pointerEvents: 'none', transition: 'background 0.1s' }}
-        />
-      )}
-    </div>
   );
 }

@@ -33,7 +33,6 @@ export interface Project {
   name: string;
   kind: string;
   year: string;
-  icon: string;
   color: string;
   tagline: string;
   description: string;
@@ -47,6 +46,8 @@ export interface Project {
   role: string;
   demo: DemoState;
   tech: readonly string[];
+  /** Listed in both PDFs. */
+  pdf: boolean;
 }
 
 export interface ProfileLink {
@@ -97,7 +98,12 @@ export interface CV {
   projects: Project[];
   claude: {
     capabilities: { title: string; desc: string }[];
-    stat: string;
+    /** [passed, total] criteria with and without the skill. */
+    evals: {
+      sample: { name: string; with: readonly [number, number]; without: readonly [number, number] }[];
+      total: { with: readonly [number, number]; without: readonly [number, number] };
+    };
+    evidence: { value: string; label: string; basis: string }[];
     /** The best-practices framework code is written and reviewed against. */
     framework: { principles: number; summary: string; domains: string[] };
   };
@@ -186,9 +192,9 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       stack: TERMINAL_STACK,
       log: [
         `a8f2c10 feat: ${align.name} → prod`,
-        `9d7e453 perf: -${METRICS.sqlOptimization} SQL query time`,
-        `3b2a891 feat: complaints API v2 (${METRICS.complaintsApiEndpoints} endpoints)`,
-        `7c4f912 chore: ${METRICS.testSuites} test suites · CI/CD`,
+        `9d7e453 feat: audit portal v2 → prod · ${METRICS.portalEndpoints} endpoints`,
+        `3b2a891 sec: SAST ${METRICS.sastFindings} findings`,
+        `7c4f912 test: ${METRICS.automatedTests} automated tests`,
       ],
     },
     stats: [
@@ -218,7 +224,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       })),
       ats: ATS_SKILLS.map((skill) => {
         const name = pick(skill.name, lang);
-        if (skill.months !== undefined) return `${name} (${formatExperience(lang, skill.months)})`;
+        if (skill.since !== undefined) return `${name} (${formatExperience(lang, monthsBetween(skill.since, null, now))})`;
         if (skill.note) return `${name} (${tr(skill.note)})`;
         return name;
       }),
@@ -241,7 +247,6 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       name: p.name,
       kind: pick(p.kind, lang),
       year: p.year,
-      icon: p.icon,
       color: p.color,
       tagline: p.tagline,
       description: tr(p.description),
@@ -254,10 +259,15 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       role: tr(p.role),
       demo: p.demo,
       tech: p.tech,
+      pdf: p.pdf,
     })),
     claude: {
       capabilities: CLAUDE_ENGINEERING.capabilities.map((c) => ({ title: c.title, desc: tr(c.desc) })),
-      stat: CLAUDE_ENGINEERING.stat,
+      evals: {
+        sample: CLAUDE_ENGINEERING.evals.sample.map((e) => ({ name: pick(e.name, lang), with: e.with, without: e.without })),
+        total: CLAUDE_ENGINEERING.evals.total,
+      },
+      evidence: CLAUDE_ENGINEERING.evidence.map((e) => ({ value: e.value, label: tr(e.label), basis: tr(e.basis) })),
       framework: {
         principles: CLAUDE_ENGINEERING.framework.principles,
         summary: tr(CLAUDE_ENGINEERING.framework.summary),

@@ -1,32 +1,42 @@
-/* ════════════════════════════════════════════════════════════════════════
-   v3 — Editorial Multi-Theme Design System
-   ════════════════════════════════════════════════════════════════════════ */
+/* Evaluation-report design system: one identity, light and dark (tokens set by AppV3). */
 
 :root {
-  /* Theme tokens — populated dynamically by AppV3 */
-  --bg: #0a0a0a;
-  --bg-2: #121212;
-  --bg-3: #1a1a1a;
-  --fg: #fafaf7;
-  --fg-muted: #a8a49e;
-  --fg-dim: #6a6762;
-  --line: rgba(250, 250, 247, 0.08);
-  --line-strong: rgba(250, 250, 247, 0.18);
-  --accent: #ff5b2e;
-  /* Readable variants, recomputed per theme by AppV3 */
-  --accent-ink: #ff5b2e;
-  --on-accent: #000000;
-  --success: #4ade80;
+  /* Light defaults for the first paint; AppV3 replaces them for the active mode. */
+  --bg: #f5f7f8;
+  --bg-2: #eceff2;
+  --bg-3: #e2e6ea;
+  --fg: #14181f;
+  --fg-muted: #4b5563;
+  --fg-dim: #6b7280;
+  --line: rgba(20, 24, 31, 0.10);
+  --line-strong: rgba(20, 24, 31, 0.22);
+  --accent: #1f7a52;
+  --fail: #b4471b;
+  --accent-ink: #1f7a52;
+  --fail-ink: #b4471b;
+  --on-accent: #ffffff;
 
-  --font-display: 'Fraunces', serif;
-  --font-sans: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Instrument Sans', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'Instrument Sans', system-ui, sans-serif;
+  --font-data: 'Martian Mono', ui-monospace, monospace;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+/* First paint follows the system, before AppV3 applies the saved mode. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #12171d;
+    --bg-2: #192028;
+    --fg: #e8ecef;
+    --fg-muted: #a3adb8;
+    color-scheme: dark;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -42,13 +52,13 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
+  line-height: 1.5;
   background: var(--bg);
   color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: background 0.6s ease, color 0.6s ease;
 }
 
 main {
@@ -78,7 +88,7 @@ button {
   font-family: inherit;
 }
 
-/* Keyboard focus stays visible everywhere — the custom cursor replaces the pointer, not focus. */
+/* Keyboard focus stays visible everywhere. */
 :focus-visible {
   outline: 2px solid var(--accent-ink, var(--accent));
   outline-offset: 3px;
@@ -102,34 +112,82 @@ button {
   border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--fg-dim);
 }
 
-/* Hide the native cursor only while CursorV3 is mounted (it toggles this class) */
-.has-custom-cursor body,
-.has-custom-cursor a,
-.has-custom-cursor button,
-.has-custom-cursor [data-cursor] {
-  cursor: none;
-}
-
-/* Utility — used by sections */
 em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 600;
 }
 
-@keyframes ping {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+/* Buttons: one primary action per view; press feedback is a small scale, never a bounce. */
+.btn-primary,
+.btn-secondary,
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: 600 15px/1 var(--font-sans);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+.btn-primary { background: var(--fg); color: var(--bg); border: 1px solid var(--fg); }
+.btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--line-strong); }
+.btn-link { background: none; border: none; padding: 0 8px; color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+.btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover { background: color-mix(in oklab, var(--fg) 86%, var(--bg)); }
+  .btn-secondary:hover { border-color: var(--fg); }
+  .btn-link:hover { text-decoration-color: var(--fg); }
 }
 
-@keyframes marquee-f {
-  from { transform: translateX(0); }
-  to { transform: translateX(-25%); }
+/* Sections: same gutter as the hero, content capped at 1240px without a wrapper. */
+.section {
+  padding: clamp(64px, 7vw, 104px) max(clamp(16px, 5vw, 64px), calc((100% - 1240px) / 2));
 }
-@keyframes marquee-r {
-  from { transform: translateX(-25%); }
-  to { transform: translateX(0); }
+.section--alt { background: var(--bg-2); }
+
+/* Small heading inside a section: plain case, no tracking. */
+.eyebrow {
+  font: 600 15px/1.3 var(--font-sans);
+  color: var(--fg-muted);
+  margin: 0 0 16px;
+}
+
+/* Measured figures: the number reads first, then what it counts, then how it was counted. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 16px 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.figures dt { font-weight: 600; font-size: 15px; }
+.figures dd { margin: 0; font-size: 13.5px; color: var(--fg-muted); }
+.figures .figure-value {
+  order: -1;
+  font: 500 clamp(24px, 3.2vw, 40px)/1.1 var(--font-data);
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+/* Neutral tag for stack items. */
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font: 500 13px/1.4 var(--font-sans);
+  color: var(--fg);
 }
 
 /* Mobile perf: kill expensive backdrop-filter, simplify shadows */

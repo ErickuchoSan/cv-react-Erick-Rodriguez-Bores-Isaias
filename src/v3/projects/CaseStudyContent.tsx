@@ -1,5 +1,6 @@
 import { CaseStudySection } from './CaseStudySection';
 import { demoCopy } from './demoCopy';
+import { Figures } from '../chrome';
 import { STACK_GROUPS, type Project } from '../../data/model';
 import type { Lang } from '../../i18n/lang';
 import { translations } from '../../i18n/translations';
@@ -9,158 +10,79 @@ interface Props {
   lang: Lang;
 }
 
+const tags = { display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 } as const;
+const body = { fontSize: 16, lineHeight: 1.65, margin: 0 } as const;
+
 export function CaseStudyContent({ project: p, lang }: Props) {
   const c = translations[lang].caseStudy;
-  const isLive = p.demo.status === 'live';
   const demo = demoCopy(p.demo, lang);
 
   return (
     <div style={{ color: 'var(--fg)', maxWidth: 880, margin: '0 auto' }}>
-      <header style={{ paddingBottom: 24 }}>
-        <div style={{
-          fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6,
-          textTransform: 'uppercase', color: `var(--ink-${p.id})`, marginBottom: 14,
-        }}>// case-study</div>
-        <h2 id={`cs-title-${p.id}`} style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(32px, 4.5vw, 56px)',
-          lineHeight: 1.0, fontWeight: 300, fontStyle: 'italic',
-          letterSpacing: '-0.03em', color: `var(--ink-${p.id})`, marginBottom: 14, marginTop: 0,
-        }}>{p.name}</h2>
-        <div style={{
-          fontFamily: 'var(--font-mono)', fontSize: 12,
-          letterSpacing: 1.4, color: 'var(--fg-muted)',
-          textTransform: 'uppercase', marginBottom: 18,
-        }}>{p.tagline}</div>
-        <div style={{
-          display: 'inline-flex', alignItems: 'center', gap: 8,
-          padding: '6px 12px',
-          background: 'var(--bg-2)',
-          border: `1px ${isLive ? 'solid' : 'dashed'} ${p.color}`,
-          color: `var(--ink-${p.id})`,
-          fontFamily: 'var(--font-mono)', fontSize: 11,
-          letterSpacing: 1.2, textTransform: 'uppercase',
-        }}>
-          <span aria-hidden="true">{demo.icon}</span>
+      <header style={{ paddingBottom: 24, paddingRight: 48 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--fg-muted)', marginBottom: 10 }}>
+          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: '50%', background: p.color }} />
           {demo.label}
         </div>
+        <h2 id={`cs-title-${p.id}`} style={{
+          fontSize: 'clamp(30px, 4vw, 48px)', fontWeight: 600, fontStretch: '85%',
+          lineHeight: 1.05, letterSpacing: '-0.02em', margin: '0 0 12px',
+        }}>{p.name}</h2>
+        <p style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--fg-muted)', margin: 0 }}>{p.tagline}</p>
       </header>
 
-      <CaseStudySection prefix={c.problem} accent={`var(--ink-${p.id})`}>
-        <p style={{ fontSize: 16, lineHeight: 1.7, color: 'var(--fg)', margin: 0 }}>{p.problem}</p>
+      <CaseStudySection title={c.problem}>
+        <p style={body}>{p.problem}</p>
       </CaseStudySection>
 
-      <CaseStudySection prefix={c.solution} accent={`var(--ink-${p.id})`}>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {p.solution.map((s, i) => (
-            <li key={i} style={{
-              display: 'flex', gap: 14, fontSize: 15.5, lineHeight: 1.6,
-              paddingLeft: 8, borderLeft: `2px solid ${p.color}`,
-            }}>
-              <span style={{ color: `var(--ink-${p.id})`, fontFamily: 'var(--font-mono)', fontSize: 12 }}>→</span>
-              <span>{s}</span>
-            </li>
-          ))}
+      <CaseStudySection title={c.solution}>
+        <ul style={{ ...body, paddingLeft: '1.2em' }}>
+          {p.solution.map((s) => <li key={s} style={{ marginBottom: 8, paddingLeft: 4 }}>{s}</li>)}
         </ul>
       </CaseStudySection>
 
-      <CaseStudySection prefix={c.architecture} accent={`var(--ink-${p.id})`}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
-          {p.architecturePatterns.map((pat, i) => (
-            <span key={i} style={{
-              fontFamily: 'var(--font-mono)', fontSize: 11,
-              padding: '6px 12px', border: `1px solid ${p.color}`,
-              color: `var(--ink-${p.id})`, letterSpacing: 0.6,
-            }}>{pat}</span>
-          ))}
-        </div>
-        <div style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14,
-        }}>
-          {p.highlights.map((h, i) => (
-            <div key={i} style={{
-              padding: 18, background: 'var(--bg-2)',
-              border: '1px solid var(--line)', borderTop: `2px solid ${p.color}`,
-            }}>
-              <div style={{
-                fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: 1.4,
-                textTransform: 'uppercase', color: `var(--ink-${p.id})`, marginBottom: 8,
-              }}>{h.title}</div>
-              <div style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--fg)' }}>{h.summary}</div>
+      <CaseStudySection title={c.architecture}>
+        <ul aria-label={c.architecture} style={{ ...tags, marginBottom: 20 }}>
+          {p.architecturePatterns.map((pat) => <li key={pat} className="tag">{pat}</li>)}
+        </ul>
+        <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', columnGap: 32, margin: 0 }}>
+          {p.highlights.map((h) => (
+            <div key={h.title} style={{ padding: '14px 0', borderTop: '1px solid var(--line)' }}>
+              <dt style={{ fontSize: 15, fontWeight: 600, marginBottom: 4 }}>{h.title}</dt>
+              <dd style={{ margin: 0, fontSize: 14.5, lineHeight: 1.55, color: 'var(--fg-muted)' }}>{h.summary}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </CaseStudySection>
 
-      <CaseStudySection prefix={c.stack} accent={`var(--ink-${p.id})`}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 18 }}>
-          {STACK_GROUPS.map((cat) => {
-            const items = p.stack[cat];
-            if (items.length === 0) return null;
-            return (
-              <div key={cat}>
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: 1.4,
-                  textTransform: 'uppercase', color: 'var(--fg-muted)', marginBottom: 10,
-                }}>{c.stackGroups[cat]}</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {items.map((it, i) => (
-                    <span key={i} style={{
-                      fontFamily: 'var(--font-mono)', fontSize: 11,
-                      padding: '4px 10px', background: 'var(--bg-2)',
-                      border: '1px solid var(--line)', color: 'var(--fg)',
-                    }}>{it}</span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+      <CaseStudySection title={c.stack}>
+        <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20, margin: 0 }}>
+          {STACK_GROUPS.filter((cat) => p.stack[cat].length > 0).map((cat) => (
+            <div key={cat}>
+              <dt style={{ fontSize: 14, color: 'var(--fg-muted)', marginBottom: 8 }}>{c.stackGroups[cat]}</dt>
+              <dd style={{ margin: 0 }}>
+                <ul style={tags}>{p.stack[cat].map((it) => <li key={it} className="tag">{it}</li>)}</ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </CaseStudySection>
 
       {p.metrics.length > 0 && (
-        <CaseStudySection prefix={c.metrics} accent={`var(--ink-${p.id})`}>
-          <div style={{
-            display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
-            gap: 14, paddingTop: 8,
-          }}>
-            {p.metrics.map((m, i) => (
-              <div key={i}>
-                <div style={{
-                  fontFamily: 'var(--font-display)', fontSize: 'clamp(36px, 5vw, 64px)',
-                  fontWeight: 300, fontStyle: 'italic', color: `var(--ink-${p.id})`,
-                  letterSpacing: '-0.02em', lineHeight: 1, marginBottom: 6,
-                }}>{m.value}</div>
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 10,
-                  letterSpacing: 1.4, textTransform: 'uppercase', color: 'var(--fg-muted)',
-                }}>{m.label}</div>
-              </div>
-            ))}
-          </div>
+        <CaseStudySection title={c.metrics}>
+          <Figures items={p.metrics} />
         </CaseStudySection>
       )}
 
-      <CaseStudySection prefix={c.role} accent={`var(--ink-${p.id})`}>
-        <p style={{
-          fontFamily: 'var(--font-display)', fontSize: 'clamp(18px, 2vw, 22px)',
-          fontWeight: 300, fontStyle: 'italic', lineHeight: 1.5, color: 'var(--fg)', margin: 0,
-        }}>{p.role}</p>
+      <CaseStudySection title={c.role}>
+        <p style={body}>{p.role}</p>
       </CaseStudySection>
 
-      <CaseStudySection prefix={c.demo} accent={`var(--ink-${p.id})`}>
+      <CaseStudySection title={c.demo}>
         {p.demo.status === 'live' ? (
-          <a href={p.demo.url} target="_blank" rel="noopener noreferrer" style={{
-            display: 'inline-block', padding: '14px 28px',
-            background: p.color, color: `var(--on-${p.id})`,
-            fontFamily: 'var(--font-mono)', fontSize: 12,
-            letterSpacing: 1.4, textTransform: 'uppercase',
-            textDecoration: 'none',
-          }}>{demo.note}</a>
+          <a href={p.demo.url} target="_blank" rel="noopener noreferrer" className="btn-primary">{demo.note}</a>
         ) : (
-          <p style={{ fontSize: 14.5, lineHeight: 1.7, color: 'var(--fg-muted)', margin: 0 }}>
-            <span aria-hidden="true">{demo.icon} </span>{demo.note}
-          </p>
+          <p style={{ ...body, fontSize: 15, color: 'var(--fg-muted)' }}>{demo.note}</p>
         )}
       </CaseStudySection>
     </div>

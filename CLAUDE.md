@@ -44,10 +44,10 @@ Publicado en **<https://eboresi.com>** (dominio en Vercel; cada push a `master` 
 Reglas del modelo:
 
 - **Cada texto lleva `es` y `en` juntos** (`{ es, en }`): si falta una traducción, el build falla.
-- **Nunca escribas duraciones ni años**: `period`, `duration` y los años totales se calculan de `start`/`end` (`'YYYY-MM'`, `end: null` = actual). Los años totales cuentan desde `CAREER_START` (mayo 2023), así que quitar un empleo no los baja. En textos, usa `{years}`.
-- **PDF de 1 página**: muestra las funciones y los logros marcados con `highlight: true` (3 funciones + 2 logros por trabajo, pensado para 2 trabajos) y todos los proyectos. El orden de los bullets ya no importa.
+- **Nunca escribas duraciones ni años**: `period`, `duration` y los años totales se calculan de `start`/`end` (`'YYYY-MM'`, `end: null` = actual). Los años totales cuentan desde `CAREER_START` (diciembre 2023, entrada a Rizosu IT), así que quitar un empleo no los baja. En textos, usa `{years}`.
+- **PDF de 1 página**: muestra las funciones y los logros marcados con `highlight: true` (3 funciones + 2 logros por trabajo, pensado para 2 trabajos) y los proyectos con `pdf: true` (los mismos que el ATS). El orden de los bullets ya no importa.
 - **Texto que llega a los PDFs**: solo caracteres de cp1252 (Helvetica en el ATS; la Roboto local tampoco trae flechas). Usa `›` en vez de `→`.
-- **Años por skill**: viven solo en `ATS_SKILLS` (`months`). No se calculan: actualízalos a mano.
+- **Años por skill**: viven solo en `ATS_SKILLS` como `since: 'YYYY-MM'` y se calculan. Ninguno empieza antes de `CAREER_START` ni antes de que saliera esa versión (Tailwind v4: ene-2025).
 - **`CORE_SKILLS` debe quedar en 12** o el PDF visual se pasa a 2 páginas.
 - **Demo de un proyecto**: `demo: { status: 'live', url }` actualiza todos los badges y links; `{ status: 'private' }` es para lo que nunca se publica (infraestructura), sin promesa de demo.
 - **Stack del case study**: cada proyecto lista solo los grupos que usa (`backend`, `frontend`, `infra`, `cicd`, `security`, `observability`, `testing`).
@@ -110,15 +110,20 @@ src/
 
 ## Reglas de contenido
 
-- **Experiencia**: Grupo Salinas (Mayo 2024 – actual) y Freelance Align Designs (Oct 2025 – actual). Digital Solutions (May 2023 – May 2024) ya no se lista, pero cuenta para los 3 años (`CAREER_START`). Las duraciones se calculan.
+- **Experiencia**: Grupo Salinas (Mayo 2024 – actual), Freelance Align Designs (Oct 2025 – actual) y Rizosu IT (Dic 2023 – May 2024: apoyo a un sistema de gestión de empleados; me colocó en Grupo Salinas). Rizosu IT no lleva bullets ni `highlight`: en el PDF visual es una línea. Digital Solutions ya no se lista ni cuenta. Las duraciones se calculan.
 - ⚠️ **Grupo Salinas: NO incluir Azure Functions, Azure Service Bus ni CI/CD** (apenas usados). Sí: .NET Core 6, C#, HTML/Bootstrap, SQL Server, OAuth2/JWT, Entity Framework.
 - ⚠️ **Sistemas del empleador, siempre genéricos**: el CV y este repo son públicos. Nada de nombres internos de sistemas, APIs o bancos del grupo: "sistema de denuncias", "grupo financiero", "API gateway". Tampoco cifras que expongan debilidades o volúmenes internos de sus sistemas.
-- **Portal de auditoría (Grupo Salinas, desde julio de 2026)**: va como "en desarrollo" hasta que salga a producción; las cifras se midieron el 2026-09-22/23.
+- **Portal de auditoría (Grupo Salinas, desde julio de 2026)**: ya está en producción (dic-2026). Sin cifras de uso ni de usuarios, y nunca "en pausa".
+- **Certificación de seguridad del sistema legado**: sigue en curso. Nunca "certifiqué" ni "certificado".
+- **Disponibilidad**: el empleador actual puede ver el CV. Nada de fechas de incorporación ni "disponibilidad inmediata": solo "Abierto a nuevos retos · Híbrido / Remoto".
 - **Extensión de Jira + servidores MCP (Grupo Salinas)**: herramienta interna que se distribuye por zip; nunca decir que está en la Chrome Web Store. Sin claves de Jira ni números de ticket. Usuarios y tiempo ahorrado no están medidos: no inventarlos.
 - **Taglines del hero**: `Full Stack Developer · .NET & React` / `Claude Code Power User` son marca: idénticas en ES y EN, no se traducen.
-- **Showcase**: `align-designs` y `homelab-devsecops` (Comal POS y MDG se quitaron el 2026-09-23); cada card abre un modal con el case study completo. `align-designs` va primero: la terminal del hero usa `PROJECTS[0]`.
-- **Homelab DevSecOps**: las cifras (16 contenedores, 166 ejecuciones de CI) se midieron en el servidor el 2026-09-22; se actualizan a mano. La propuesta DevSecOps es para un empleador: publicar solo el diseño genérico (herramientas y flujo), **nunca** nombres de empresa o personas, costos, topología interna ni nada de la carpeta "NO compartir". No presentarla como implementada.
-- **Marco de buenas prácticas** (sección Claude): se menciona el marco (133 principios de diseño + 40 de proceso) sin atribuir autoría.
+- **Showcase**: `align-designs`, `claude-code-kit`, `ginx-estudio`, `sos-sistemas`, `homelab-devsecops` y `car-culture` (Comal POS y MDG se quitaron el 2026-09-23); cada card abre un modal con el case study completo. `align-designs` va primero: la terminal del hero usa `PROJECTS[0]`. En los PDFs solo van `claude-code-kit` y `homelab-devsecops` (`pdf: true`): Align ya aparece como empleo, y con un proyecto más el ATS pasa a 4 páginas.
+- **Kit de Claude Code** (`claude-code-kit`): cifras contadas el 2026-12-12 (git log y archivos): ~980 commits en 7 semanas, 46 skills propias, ~100% vs ~50% de criterios con y sin skill sobre 402 tareas, 5 agentes, 17 áreas, 1,915 pruebas, falsas alarmas 237 › 31 en 8,567 prompts. Repos privados. Nunca costos (plan, créditos de API, tope semanal) ni las skills del empleador.
+- **No publicar**: ningún cliente, proyecto o demo que no esté en `projects.ts` o en `JOBS` (la lista privada vive fuera del repo, en el plan del CV); de Ginx Estudio y SOS Sistemas solo lo técnico, sin dueños, socios, precios, dirección ni cifras de Search Console; del homelab, ni IPs, ni puertos, ni horarios de respaldo, ni topología.
+- **Car Culture**: juego en desarrollo (Godot 4.7). Destacar el pipeline 3D de Blender por script hecho con Claude Code. No mencionar el juego en que se inspira.
+- **Homelab DevSecOps**: 23 contenedores (2026-12-07), CVE críticos 34 › 23 (2026-12-08) y "más de 160" ejecuciones de CI (el 166 es de 2026-09-22; actualizar con la API de Forgejo). Se actualizan a mano. La propuesta DevSecOps es para un empleador: publicar solo el diseño genérico (herramientas y flujo), **nunca** nombres de empresa o personas, costos, topología interna ni nada de la carpeta "NO compartir". No presentarla como implementada.
+- **Marco de buenas prácticas** (sección Claude): se menciona el marco (196 principios de diseño, los IDs únicos del índice de `eb-code-principles` al 2026-12-12, + 40 de proceso) sin atribuir autoría.
 
 ## Flujo de Trabajo
 
@@ -154,7 +159,7 @@ src/
 - Keywords del job description
 - Secciones claramente etiquetadas y con acentos correctos ("HABILIDADES TÉCNICAS", "EDUCACIÓN")
 - Fechas como `Mayo 2024 - Actual` / `May 2024 - Present` (las genera `formatPeriod`)
-- Ocupa 3 páginas desde que entró el portal de auditoría (`/cv-ats` pide 2; volver a 2 exige recortar viñetas de experiencia). Un empleo puede seguir en la página siguiente, pero su encabezado y la etiqueta de logros van pegados a su primera viñeta, y ninguna viñeta se parte. En react-pdf, `minPresenceAhead` es prop (en un `StyleSheet` se ignora) y solo funciona en hijos directos de `Page`
+- Ocupa 3 páginas justas desde dic-2026: cualquier bullet nuevo lo pasa a 4 (revisá el conteo). Entró en 3 desde que entró el portal de auditoría (`/cv-ats` pide 2; volver a 2 exige recortar viñetas de experiencia). Un empleo puede seguir en la página siguiente, pero su encabezado y la etiqueta de logros van pegados a su primera viñeta, y ninguna viñeta se parte. En react-pdf, `minPresenceAhead` es prop (en un `StyleSheet` se ignora) y solo funciona en hijos directos de `Page`
 
 ## Comandos Útiles
 

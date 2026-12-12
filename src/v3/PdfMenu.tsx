@@ -10,7 +10,6 @@ import { translations, type Translations } from '../i18n/translations';
 const CLOSE_AFTER_DOWNLOAD_MS = 600;
 
 /** Hover state of the custom cursor without a label: a label circle would cover the option text. */
-const HOVER = '';
 
 interface Props {
   lang: Lang;
@@ -19,13 +18,11 @@ interface Props {
   themeName: string;
   theme: PdfTheme;
   accent: string;
-  accentLabel: string;
-  fontLabel: string;
 }
 
 const itemStyle = {
   display: 'block', width: '100%', padding: '12px 18px', textDecoration: 'none', textAlign: 'left',
-  fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: 0.6,
+  fontFamily: 'var(--font-sans)', fontSize: 14,
   color: 'var(--fg)', background: 'transparent',
   border: 'none', borderTop: '1px solid var(--line)',
   transition: 'background 0.2s',
@@ -33,16 +30,15 @@ const itemStyle = {
 
 const headerStyle = {
   padding: '10px 18px',
-  fontFamily: 'var(--font-mono)', fontSize: 9,
-  letterSpacing: 2, textTransform: 'uppercase' as const,
-  color: 'var(--accent-ink)',
+  fontSize: 13, fontWeight: 600,
+  color: 'var(--fg)',
   borderTop: '1px solid var(--line-strong)',
-  background: 'color-mix(in oklab, var(--accent) 8%, transparent)',
+  background: 'var(--bg-2)',
 };
 
 const noteStyle = {
   padding: '10px 18px',
-  fontFamily: 'var(--font-mono)', fontSize: 10, lineHeight: 1.45,
+  fontSize: 12.5, lineHeight: 1.45,
   color: 'var(--fg-muted)',
   borderTop: '1px solid var(--line)',
   background: 'color-mix(in oklab, var(--bg) 92%, transparent)',
@@ -51,8 +47,8 @@ const noteStyle = {
 const wrapStyle = {
   minWidth: 260,
   background: 'var(--bg)',
-  border: '1px solid var(--line-strong)',
-  boxShadow: '0 20px 60px rgba(0,0,0,0.45), 0 0 0 1px color-mix(in oklab, var(--accent) 12%, transparent)',
+  border: '1px solid var(--line-strong)', borderRadius: 10, overflow: 'hidden',
+  boxShadow: '0 16px 48px rgba(0,0,0,0.25)',
 } as const;
 
 interface PdfLinkProps {
@@ -79,7 +75,7 @@ function PdfLink({ doc, fileName, label, flag, t, onDownloaded }: PdfLinkProps) 
 
   if (instance.error) {
     return (
-      <button type="button" style={{ ...itemStyle, cursor: 'pointer' }} data-cursor={HOVER} onClick={() => update(doc)}>
+      <button type="button" style={{ ...itemStyle, cursor: 'pointer' }} onClick={() => update(doc)}>
         {content(`${label} · ${t.failed}`)}
       </button>
     );
@@ -88,13 +84,13 @@ function PdfLink({ doc, fileName, label, flag, t, onDownloaded }: PdfLinkProps) 
     return <span style={{ ...itemStyle, opacity: 0.7 }}>{content(`${label} · ${t.generating}`)}</span>;
   }
   return (
-    <a href={instance.url} download={fileName} style={itemStyle} data-cursor={HOVER} onClick={onDownloaded}>
+    <a href={instance.url} download={fileName} style={itemStyle} onClick={onDownloaded}>
       {content(label)}
     </a>
   );
 }
 
-export default function PdfMenu({ lang, onClose, themeName, theme, accent, accentLabel, fontLabel }: Props) {
+export default function PdfMenu({ lang, onClose, themeName, theme, accent }: Props) {
   const t = translations[lang].download;
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -133,11 +129,7 @@ export default function PdfMenu({ lang, onClose, themeName, theme, accent, accen
         <div style={{ marginBottom: 4, opacity: 0.7 }}>{t.themeNote}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--fg)' }}>
           <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: '50%', background: accent, border: '1px solid var(--line-strong)', flexShrink: 0 }} />
-          <span style={{ textTransform: 'capitalize', fontWeight: 600 }}>{themeName}</span>
-          <span aria-hidden="true" style={{ opacity: 0.5 }}>·</span>
-          <span>{accentLabel}</span>
-          <span aria-hidden="true" style={{ opacity: 0.5 }}>·</span>
-          <span style={{ fontStyle: 'italic' }}>{fontLabel}</span>
+          <span style={{ fontWeight: 600 }}>{themeName}</span>
         </div>
       </div>
       <PdfLink doc={docs.leafEs} fileName="CV_Erick_Rodriguez_ES.pdf"

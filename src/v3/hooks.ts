@@ -36,19 +36,7 @@ export function useMediaQuery(query: string): boolean {
 
 export const useReducedMotion = () => useMediaQuery('(prefers-reduced-motion: reduce)');
 
-/** Mouse-like pointer and no reduced-motion preference: pointer effects are welcome. */
-export function usePointerEffects(): boolean {
-  const fine = useMediaQuery('(pointer: fine)');
-  const reduce = useReducedMotion();
-  return fine && !reduce;
-}
-
 // ─── In-view ─────────────────────────────────────────────────────────────
-interface InViewOptions {
-  threshold?: number;
-  rootMargin?: string;
-}
-
 /** Reveal default: fire a bit before the element scrolls in. */
 const REVEAL = { threshold: 0.01, rootMargin: '0px 0px 20% 0px' };
 
@@ -71,29 +59,6 @@ function observerFor(threshold: number, rootMargin: string): IntersectionObserve
     observers.set(key, io);
   }
   return io;
-}
-
-/** Becomes true the first time the element enters the viewport. */
-export function useInView<T extends Element = HTMLElement>(options: InViewOptions = {}) {
-  const ref = useRef<T | null>(null);
-  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
-  const custom = options.threshold !== undefined || options.rootMargin !== undefined;
-  const threshold = custom ? options.threshold ?? 0 : REVEAL.threshold;
-  const rootMargin = custom ? options.rootMargin ?? '0px' : REVEAL.rootMargin;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = observerFor(threshold, rootMargin);
-    callbacks.set(el, () => setInView(true));
-    io.observe(el);
-    return () => {
-      io.unobserve(el);
-      callbacks.delete(el);
-    };
-  }, [threshold, rootMargin]);
-
-  return [ref, inView] as const;
 }
 
 // ─── Reveal queue ────────────────────────────────────────────────────────
@@ -133,25 +98,4 @@ export function useReveal<T extends Element = HTMLElement>(slot: number | null) 
   }, [slot]);
 
   return [ref, state.shown, state.wait] as const;
-}
-
-// ─── Scroll progress ─────────────────────────────────────────────────────
-function readScrollProgress(): number {
-  const h = document.documentElement;
-  const max = h.scrollHeight - h.clientHeight;
-  return max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
-}
-
-function subscribeScrollProgress(onChange: () => void): () => void {
-  const off = onScrollFrame(onChange);
-  window.addEventListener('resize', onChange);
-  return () => {
-    off();
-    window.removeEventListener('resize', onChange);
-  };
-}
-
-/** 0 → 1 as the page scrolls. Only the component that reads it re-renders. */
-export function useScrollProgress(): number {
-  return useSyncExternalStore(subscribeScrollProgress, readScrollProgress, () => 0);
 }

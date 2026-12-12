@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { Reveal, TitleWords, Counter, Magnetic, Tilt } from './primitives';
-import { useInView, useReveal } from './hooks';
-import { SectionHead, SectionTitle } from './chrome';
-import { TechIcon } from './TechIcon';
+import { useState, type CSSProperties } from 'react';
+import { Reveal, TitleWords } from './primitives';
+import { useReveal } from './hooks';
+import { Figures, SectionTitle } from './chrome';
 import { ProjectModal } from './projects/ProjectModal';
 import { demoCopy } from './projects/demoCopy';
 import type { CV } from '../data/model';
@@ -10,340 +9,164 @@ import type { DemoState, ProjectId } from '../data/projects';
 import type { Lang } from '../i18n/lang';
 import { translations } from '../i18n/translations';
 import { richText } from '../lib/richText';
-import { toRoman } from '../lib/format';
 
 interface SectionProps {
   data: CV;
   lang: Lang;
-  /** Two-digit position of the section, derived from the page order. */
-  num: string;
 }
 
+const factLabel: CSSProperties = { fontSize: 13, color: 'var(--fg-muted)', marginBottom: 2 };
+const factValue: CSSProperties = { margin: 0, fontSize: 16, fontWeight: 500 };
+
 // ═══ ABOUT ════════════════════════════════════════════════════════════════
-export function AboutV3({ data: D, lang, num }: SectionProps) {
+export function AboutV3({ data: D, lang }: SectionProps) {
   const t = translations[lang].about;
-  const accent = { color: 'var(--accent-ink)' };
-  const [lead, ...rest] = t.para1;
-  const para1Rest = richText(rest.join(''), {
+  const strong = { fontWeight: 600 };
+  const para1 = richText(t.para1, {
     years: D.yearsText,
-    company: <strong style={accent}>{D.employer}</strong>,
-    project: <strong style={accent}>{t.project}</strong>,
+    company: <strong style={strong}>{D.employer}</strong>,
+    project: <strong style={strong}>{t.project}</strong>,
   });
+  const facts = [
+    { label: t.statusLabel, value: D.availability },
+    { label: t.location, value: D.contact.city },
+    { label: t.scheduleLabel, value: t.scheduleValue },
+  ];
 
   return (
-    <section id="about" style={{ padding: '180px 5vw', position: 'relative' }}>
-      <SectionHead num={num} label={t.label} hint={t.hint} />
-
+    <section id="about" className="section">
       <div className="about-grid" style={{
-        display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 100, alignItems: 'start',
+        display: 'grid', gridTemplateColumns: 'minmax(0, 1.6fr) minmax(0, 1fr)', gap: 'clamp(32px, 6vw, 96px)', alignItems: 'end',
       }}>
         <div>
           <SectionTitle>
-            <TitleWords parts={[{ text: t.title1 }, { text: t.title2, accent: true }, { text: t.title3 }]} />
+            <TitleWords parts={[{ text: t.title }]} />
           </SectionTitle>
-
           <Reveal>
-            <p style={{
-              fontSize: 19, lineHeight: 1.6, marginBottom: 24,
-              color: 'var(--fg)', maxWidth: 640,
-            }}>
-              <span style={{
-                fontFamily: 'var(--font-display)', fontSize: 72,
-                fontStyle: 'italic', fontWeight: 300, color: 'var(--accent-ink)',
-                float: 'left', lineHeight: 0.85, marginRight: 14, marginTop: 6,
-              }}>{lead}</span>
-              {para1Rest}
-            </p>
+            <p style={{ fontSize: 19, lineHeight: 1.6, margin: '0 0 20px', maxWidth: '62ch' }}>{para1}</p>
           </Reveal>
-
           <Reveal>
-            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', maxWidth: 640 }}>
-              {t.para2}
-            </p>
+            <p style={{ fontSize: 17, lineHeight: 1.65, color: 'var(--fg-muted)', margin: 0, maxWidth: '62ch' }}>{t.para2}</p>
           </Reveal>
         </div>
 
-        <Reveal y={60}>
-          <Tilt max={6}>
-            <div style={{
-              padding: 32, background: 'var(--bg-2)',
-              border: '1px solid var(--accent)',
-              boxShadow: '0 30px 80px rgba(0,0,0,0.35)',
-            }}>
-              <div style={{
-                fontFamily: 'var(--font-mono)', fontSize: 10,
-                letterSpacing: 1.6, textTransform: 'uppercase',
-                color: 'var(--accent-ink)', marginBottom: 14,
-                display: 'flex', alignItems: 'center', gap: 10,
-              }}>
-                <span style={{
-                  width: 8, height: 8, borderRadius: '50%',
-                  background: 'var(--success)',
-                  boxShadow: '0 0 10px var(--success)',
-                  animation: 'ping 2s infinite',
-                }} />
-                {t.statusLabel}
+        <Reveal>
+          <dl style={{ margin: 0, display: 'grid', gap: 18, paddingLeft: 24, borderLeft: '1px solid var(--line-strong)' }}>
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt style={factLabel}>{f.label}</dt>
+                <dd style={factValue}>{f.value}</dd>
               </div>
-              <div style={{
-                fontFamily: 'var(--font-display)', fontSize: 32, fontStyle: 'italic',
-                fontWeight: 300, lineHeight: 1.1, marginBottom: 20,
-              }}>{t.available}</div>
-              <div style={{ fontSize: 14, color: 'var(--fg-muted)', lineHeight: 1.6, marginBottom: 24 }}>
-                {D.availability}
-              </div>
-              <div style={{
-                paddingTop: 20, borderTop: '1px solid var(--line)',
-                display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14,
-              }}>
-                <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--fg-muted)', letterSpacing: 1.2, marginBottom: 4 }}>{t.location}</div>
-                  <div style={{ fontSize: 13 }}>{D.contact.city}</div>
-                </div>
-                <div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--fg-muted)', letterSpacing: 1.2, marginBottom: 4 }}>{t.joinLabel}</div>
-                  <div style={{ fontSize: 13 }}>{t.joinValue}</div>
-                </div>
-              </div>
-            </div>
-          </Tilt>
+            ))}
+          </dl>
         </Reveal>
       </div>
 
-      <div className="stats-grid" style={{
-        marginTop: 140, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)',
-        borderTop: '1px solid var(--line-strong)',
-        borderBottom: '1px solid var(--line-strong)',
-      }}>
-        {D.stats.map((s, i) => {
-          const value = parseFloat(s.value);
-          const suffix = s.value.replace(/[0-9.]/g, '');
-          return (
-            <Reveal key={s.label}>
-              <div data-cursor="" style={{
-                padding: '48px 28px',
-                borderRight: i < D.stats.length - 1 ? '1px solid var(--line-strong)' : 'none',
-                transition: 'background 0.4s',
-              }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'color-mix(in oklab, var(--accent) 6%, transparent)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}>
-                <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(56px, 7vw, 120px)',
-                  lineHeight: 1, fontWeight: 300, letterSpacing: '-0.04em',
-                  color: 'var(--accent-ink)', marginBottom: 12,
-                }}>
-                  <Counter value={value} suffix={suffix} duration={2200} />
-                </div>
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 11,
-                  letterSpacing: 1.4, textTransform: 'uppercase',
-                  color: 'var(--fg-muted)',
-                }}>{s.label}</div>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
+      <Reveal style={{ marginTop: 'clamp(48px, 7vw, 88px)' }}>
+        <Figures items={D.stats} />
+      </Reveal>
 
       <style>{`
-        @media (max-width: 900px) {
-          .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-          .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
+        @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </section>
   );
 }
 
 // ═══ EXPERIENCE ═══════════════════════════════════════════════════════════
-export function ExperienceV3({ data: D, lang, num }: SectionProps) {
+export function ExperienceV3({ data: D, lang }: SectionProps) {
   const [open, setOpen] = useState(0);
   const t = translations[lang].experience;
-  const cursor = translations[lang].cursor;
 
   return (
-    <section id="experience" style={{
-      padding: '180px 5vw', background: 'var(--bg-2)', position: 'relative',
-    }}>
-      <SectionHead num={num} label={t.label} hint={t.hint(D.yearsText, D.experience.length)} />
+    <section id="experience" className="section section--alt">
       <SectionTitle>
-        <TitleWords parts={[{ text: t.title1 }, { text: t.title2, accent: true }]} />
+        <TitleWords parts={[{ text: t.title }]} />
       </SectionTitle>
 
-      <div style={{ position: 'relative' }}>
-        <div className="timeline-line" style={{
-          position: 'absolute', left: 40, top: 30, bottom: 30, width: 1,
-          background: 'linear-gradient(180deg, transparent, var(--accent) 20%, var(--accent) 80%, transparent)',
-        }} />
-
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid var(--line-strong)' }}>
         {D.experience.map((job, i) => {
           const isOpen = open === i;
           const headId = `job-${job.id}-head`;
           const panelId = `job-${job.id}-panel`;
           return (
-            <Reveal key={job.id}>
-              <div className="timeline-row" style={{
-                display: 'grid', gridTemplateColumns: '80px 1fr',
-                gap: 24, marginBottom: 24, position: 'relative',
-              }}>
-                <div style={{ position: 'relative', zIndex: 2 }}>
-                  <div style={{
-                    width: 28, height: 28, borderRadius: '50%',
-                    background: 'var(--bg-2)',
-                    border: `2px solid ${isOpen ? 'var(--accent)' : 'var(--line-strong)'}`,
-                    marginLeft: 27, marginTop: 26,
-                    transition: 'all 0.3s',
-                    boxShadow: isOpen ? '0 0 0 6px color-mix(in oklab, var(--accent) 20%, transparent)' : 'none',
-                    position: 'relative',
-                  }}>
-                    {isOpen && (
-                      <div style={{
-                        width: '40%', height: '40%', borderRadius: '50%',
-                        background: 'var(--accent)', margin: '28% auto',
-                        boxShadow: '0 0 10px var(--accent)',
-                      }} />
+            <Reveal as="li" key={job.id} style={{ borderTop: '1px solid var(--line-strong)' }}>
+              <button
+                type="button"
+                id={headId}
+                className="job-head"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? -1 : i)}
+                style={{
+                  display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto 28px', gap: '4px 24px', alignItems: 'baseline',
+                  width: '100%', padding: '24px 0', margin: 0, border: 'none',
+                  background: 'transparent', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer',
+                }}>
+                <span>
+                  <span style={{ display: 'block', fontSize: 'clamp(20px, 2.2vw, 26px)', fontWeight: 600, lineHeight: 1.2, letterSpacing: '-0.01em' }}>
+                    {job.role}
+                  </span>
+                  <span style={{ display: 'block', fontSize: 16, color: 'var(--fg-muted)', marginTop: 4 }}>{job.company}</span>
+                </span>
+                <span className="job-period" style={{ fontSize: 14, color: 'var(--fg-muted)', textAlign: 'right' }}>
+                  {job.period}<br />{job.duration}
+                </span>
+                <span aria-hidden="true" style={{
+                  fontSize: 24, lineHeight: 1, textAlign: 'right', color: 'var(--fg-muted)',
+                  transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform 240ms ease',
+                }}>+</span>
+              </button>
+
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={headId}
+                inert={!isOpen}
+                style={{
+                  // 0fr → 1fr animates to the content's real height; a fixed max-height
+                  // cut the longest job off on phones.
+                  display: 'grid',
+                  gridTemplateRows: isOpen ? '1fr' : '0fr',
+                  transition: 'grid-template-rows 480ms cubic-bezier(.2,.8,.2,1)',
+                }}>
+                <div style={{ minHeight: 0, overflow: 'hidden' }}>
+                  <div style={{ maxWidth: 860, paddingBottom: 32 }}>
+                    <p style={{ fontSize: 17, lineHeight: 1.6, margin: '0 0 24px' }}>{job.summary}</p>
+
+                    <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.responsibilities}</h3>
+                    <ul className="job-list">
+                      {job.functions.map((b) => <li key={b}>{b}</li>)}
+                    </ul>
+
+                    {job.achievements.length > 0 && (
+                      <>
+                        <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.achievements}</h3>
+                        <ul className="job-list job-list--wins">
+                          {job.achievements.map((a) => <li key={a}>{a}</li>)}
+                        </ul>
+                      </>
                     )}
-                  </div>
-                </div>
 
-                <div
-                  style={{
-                    background: isOpen ? 'var(--bg-3)' : 'var(--bg)',
-                    border: `1px solid ${isOpen ? 'var(--accent)' : 'var(--line)'}`,
-                    padding: 36,
-                    transition: 'all 0.5s cubic-bezier(.2,.8,.2,1)',
-                    boxShadow: isOpen ? '0 30px 80px rgba(0,0,0,0.35)' : 'none',
-                  }}
-                >
-                  <button
-                    type="button"
-                    id={headId}
-                    className="job-head"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    data-cursor={isOpen ? cursor.close : cursor.open}
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'minmax(0, 1.4fr) 1fr 180px 40px',
-                      gap: 24, alignItems: 'baseline',
-                      width: '100%', padding: 0, margin: 0, border: 'none',
-                      background: 'transparent', color: 'inherit', font: 'inherit',
-                      textAlign: 'left', cursor: 'pointer',
-                    }}>
-                    <span style={{
-                      display: 'block',
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 'clamp(26px, 2.8vw, 42px)',
-                      lineHeight: 1.05, fontWeight: 300, letterSpacing: '-0.025em',
-                      fontStyle: isOpen ? 'italic' : 'normal',
-                      color: isOpen ? 'var(--accent-ink)' : 'var(--fg)',
-                      transition: 'color 0.3s, font-style 0.3s',
-                    }}>{job.role}</span>
-                    <span style={{ display: 'block', fontSize: 15, color: 'var(--fg-muted)' }}>
-                      {job.company}
-                    </span>
-                    <span style={{
-                      display: 'block',
-                      fontFamily: 'var(--font-mono)', fontSize: 10,
-                      letterSpacing: 1.4, color: 'var(--fg-muted)', textAlign: 'right',
-                    }}>
-                      {job.period}<br />
-                      <span style={{ color: 'var(--accent-ink)', fontWeight: 600 }}>{job.duration}</span>
-                    </span>
-                    <span aria-hidden="true" style={{
-                      display: 'block',
-                      fontFamily: 'var(--font-mono)', fontSize: 26,
-                      textAlign: 'right', color: 'var(--accent-ink)',
-                      transform: isOpen ? 'rotate(45deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.5s cubic-bezier(.2,.8,.2,1)',
-                      lineHeight: 1,
-                    }}>+</span>
-                  </button>
-
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={headId}
-                    inert={!isOpen}
-                    style={{
-                    // 0fr → 1fr animates to the content's real height; a fixed max-height
-                    // cut the longest job off on phones.
-                    display: 'grid',
-                    gridTemplateRows: isOpen ? '1fr' : '0fr',
-                    transition: 'grid-template-rows 0.9s cubic-bezier(.2,.8,.2,1), margin-top 0.4s',
-                    marginTop: isOpen ? 32 : 0,
-                  }}>
-                    <div style={{ maxWidth: 900, minHeight: 0, overflow: 'hidden' }}>
-                      <p style={{
-                        fontFamily: 'var(--font-display)', fontStyle: 'italic',
-                        fontSize: 22, lineHeight: 1.4, marginBottom: 28,
-                        color: 'var(--fg)', fontWeight: 300,
-                      }}>{job.summary}</p>
-
-                      <div style={{
-                        fontFamily: 'var(--font-mono)', fontSize: 10,
-                        letterSpacing: 1.6, textTransform: 'uppercase',
-                        color: 'var(--fg-muted)', marginBottom: 12,
-                      }}>{t.responsibilities}</div>
-                      <ul style={{ listStyle: 'none', marginBottom: 28, paddingLeft: 0 }}>
-                        {job.functions.map((b) => (
-                          <li key={b} style={{ display: 'flex', gap: 14, fontSize: 14.5, lineHeight: 1.6, marginBottom: 10 }}>
-                            <span style={{ color: 'var(--accent-ink)', fontFamily: 'var(--font-mono)', fontSize: 12, marginTop: 3 }}>→</span>
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {job.achievements.length > 0 && (
-                        <>
-                          <div style={{
-                            fontFamily: 'var(--font-mono)', fontSize: 10,
-                            letterSpacing: 1.6, textTransform: 'uppercase',
-                            color: 'var(--accent-ink)', marginBottom: 12,
-                          }}>{t.achievements}</div>
-                          <ul style={{ listStyle: 'none', marginBottom: 28, paddingLeft: 0 }}>
-                            {job.achievements.map((a) => (
-                              <li key={a} style={{
-                                display: 'flex', gap: 14, fontSize: 14.5, lineHeight: 1.55,
-                                marginBottom: 10, padding: '12px 16px',
-                                background: 'color-mix(in oklab, var(--accent) 8%, transparent)',
-                                border: '1px solid color-mix(in oklab, var(--accent) 25%, transparent)',
-                              }}>
-                                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, marginTop: 2, color: 'var(--accent-ink)' }}>★</span>
-                                <span>{a}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      )}
-
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                        {job.stack.map((s) => (
-                          <span key={s} style={{
-                            fontFamily: 'var(--font-mono)', fontSize: 11,
-                            padding: '7px 14px', border: '1px solid var(--line-strong)',
-                            color: 'var(--fg)', letterSpacing: 0.6,
-                            background: 'var(--bg)',
-                          }}>{s}</span>
-                        ))}
-                      </div>
-                    </div>
+                    <ul aria-label="Stack" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 }}>
+                      {job.stack.map((s) => <li key={s} className="tag">{s}</li>)}
+                    </ul>
                   </div>
                 </div>
               </div>
             </Reveal>
           );
         })}
-      </div>
+      </ol>
 
       <style>{`
-        @media (max-width: 760px) {
-          .timeline-line { display: none; }
-          .timeline-row { grid-template-columns: 1fr !important; }
-          .timeline-row > :first-child { display: none; }
-          .job-head { grid-template-columns: 1fr 40px !important; gap: 14px !important; }
-          .job-head > :nth-child(2), .job-head > :nth-child(3) { display: none !important; }
+        .job-list { margin: 0 0 24px; padding-left: 1.2em; list-style: disc; font-size: 15px; line-height: 1.6; }
+        .job-list li { margin-bottom: 8px; padding-left: 4px; }
+        .job-list li::marker { color: var(--fg-dim); }
+        .job-list--wins li::marker { color: var(--accent); }
+        @media (max-width: 640px) {
+          .job-head { grid-template-columns: minmax(0, 1fr) 28px !important; }
+          .job-period { grid-column: 1; grid-row: 2; text-align: left !important; }
         }
       `}</style>
     </section>
@@ -351,156 +174,53 @@ export function ExperienceV3({ data: D, lang, num }: SectionProps) {
 }
 
 // ═══ SKILLS ═══════════════════════════════════════════════════════════════
-function LangBar({ pct }: { pct: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.4 });
-  return (
-    <div ref={ref} style={{ height: 4, background: 'var(--line)', position: 'relative' }}>
-      <div style={{
-        position: 'absolute', left: 0, top: 0, bottom: 0,
-        width: inView ? `${pct}%` : '0%',
-        background: 'var(--accent)',
-        transition: 'width 1.8s cubic-bezier(.2,.8,.2,1)',
-      }} />
-    </div>
-  );
-}
-
-export function SkillsV3({ data: D, lang, num }: SectionProps) {
-  const [active, setActive] = useState(0);
+export function SkillsV3({ data: D, lang }: SectionProps) {
   const t = translations[lang].skills;
-  const cursor = translations[lang].cursor;
-  const categories = D.skills.web;
-  const current = categories[active] ?? categories[0];
 
   return (
-    <section id="skills" style={{ padding: '180px 5vw', position: 'relative' }}>
-      <SectionHead num={num} label={t.label} hint={t.hint} />
+    <section id="skills" className="section">
       <SectionTitle>
-        <TitleWords parts={[{ text: t.title1 }, { text: t.title2, accent: true }, { text: t.title3 }]} />
+        <TitleWords parts={[{ text: t.title }]} />
       </SectionTitle>
 
-      <Reveal>
-        <div style={{
-          display: 'flex', borderBottom: '1px solid var(--line-strong)',
-          marginBottom: 40, flexWrap: 'wrap',
-        }}>
-          {categories.map((cat, i) => (
-            <button key={cat.id} type="button" data-cursor={cursor.view}
-              aria-pressed={active === i}
-              aria-controls="skills-panel"
-              onClick={() => setActive(i)}
-              style={{
-                padding: '18px 26px', background: 'transparent', border: 'none',
-                fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6,
-                textTransform: 'uppercase',
-                color: active === i ? 'var(--accent-ink)' : 'var(--fg-muted)',
-                borderBottom: active === i ? '2px solid var(--accent)' : '2px solid transparent',
-                marginBottom: -1, transition: 'all 0.3s',
-                display: 'flex', alignItems: 'center', gap: 10,
-              }}>
-              <span aria-hidden="true" style={{ color: 'var(--fg-muted)' }}>0{i + 1}</span>
-              {cat.label}
-              <span style={{
-                fontSize: 10, padding: '2px 8px',
-                background: active === i ? 'var(--accent)' : 'var(--line)',
-                color: active === i ? 'var(--on-accent)' : 'var(--fg-muted)',
-              }}>{cat.items.length}</span>
-            </button>
-          ))}
-        </div>
-      </Reveal>
-
-      <div id="skills-panel" role="group" aria-label={current?.label} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 100 }}>
-        {current?.items.map((s) => (
-          <Reveal key={`${current.id}-${s}`} slot={30} duration={700}>
-            <Magnetic strength={0.15}>
-              <div data-cursor="" style={{
-                fontFamily: 'var(--font-mono)', fontSize: 13,
-                padding: '12px 18px',
-                border: '1px solid var(--line-strong)',
-                background: 'var(--bg-2)',
-                display: 'inline-flex', alignItems: 'center', gap: 10,
-                color: 'var(--fg)',
-                transition: 'all 0.3s',
-              }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent)'; e.currentTarget.style.color = 'var(--on-accent)'; e.currentTarget.style.borderColor = 'var(--accent)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--bg-2)'; e.currentTarget.style.color = 'var(--fg)'; e.currentTarget.style.borderColor = 'var(--line-strong)'; }}>
-                <span style={{ display: 'inline-flex', color: 'var(--accent-ink)' }}>
-                  <TechIcon name={s} size={16} />
-                </span>
-                {s}
-              </div>
-            </Magnetic>
+      <dl style={{ margin: '0 0 72px', borderBottom: '1px solid var(--line)' }}>
+        {D.skills.web.map((cat) => (
+          <Reveal key={cat.id} className="skill-row" style={{
+            display: 'grid', gridTemplateColumns: '160px minmax(0, 1fr)', gap: '10px 24px',
+            padding: '20px 0', borderTop: '1px solid var(--line)',
+          }}>
+            <dt style={{ fontSize: 17, fontWeight: 600 }}>{cat.label}</dt>
+            <dd style={{ margin: 0 }}>
+              <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 }}>
+                {cat.items.map((s) => (
+                  <li key={s} className="tag">{s}</li>
+                ))}
+              </ul>
+            </dd>
           </Reveal>
         ))}
-      </div>
+      </dl>
 
-      <Reveal>
-        <div style={{
-          fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6,
-          textTransform: 'uppercase', color: 'var(--fg-muted)', marginBottom: 28,
-        }}>{t.competencies}</div>
-      </Reveal>
+      <Reveal><h3 className="eyebrow">{t.competencies}</h3></Reveal>
       <div className="comp-grid" style={{
-        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)',
-        border: '1px solid var(--line-strong)', marginBottom: 100,
+        display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: 'clamp(24px, 4vw, 56px)', marginBottom: 72,
       }}>
-        {D.competencies.map((c, i) => (
-          <Reveal key={c.title}>
-            <div data-cursor="" style={{
-              padding: '36px 28px',
-              borderRight: (i % 3 !== 2) ? '1px solid var(--line-strong)' : 'none',
-              borderBottom: i < D.competencies.length - 3 ? '1px solid var(--line-strong)' : 'none',
-              transition: 'background 0.3s', height: '100%',
-              position: 'relative', overflow: 'hidden',
-            }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--accent)'; e.currentTarget.style.color = 'var(--on-accent)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'inherit'; }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: 1.4, marginBottom: 14, opacity: 0.6 }}>0{i + 1}</div>
-              <h4 style={{
-                fontFamily: 'var(--font-display)', fontSize: 26,
-                fontWeight: 300, marginBottom: 12, letterSpacing: '-0.01em',
-                fontStyle: 'italic', lineHeight: 1.15,
-              }}>{c.title}</h4>
-              <p style={{ fontSize: 13.5, lineHeight: 1.55, opacity: 0.8 }}>{c.desc}</p>
-            </div>
+        {D.competencies.map((c) => (
+          <Reveal key={c.title} style={{ padding: '18px 0 20px', borderTop: '1px solid var(--line)' }}>
+            <h4 style={{ fontSize: 17, fontWeight: 600, margin: '0 0 6px' }}>{c.title}</h4>
+            <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0 }}>{c.desc}</p>
           </Reveal>
         ))}
       </div>
 
-      <Reveal>
-        <div style={{
-          fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6,
-          textTransform: 'uppercase', color: 'var(--fg-muted)', marginBottom: 28,
-        }}>{t.languages}</div>
-      </Reveal>
-      <div className="lang-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }}>
+      <Reveal><h3 className="eyebrow">{t.languages}</h3></Reveal>
+      <div className="lang-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: 'clamp(24px, 4vw, 56px)' }}>
         {D.languages.map((l) => (
-          <Reveal key={l.name}>
-            <Tilt max={5}>
-              <div data-cursor="" style={{
-                padding: 36, border: '1px solid var(--line-strong)',
-                background: 'var(--bg-2)',
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
-                  <h4 style={{ fontFamily: 'var(--font-display)', fontSize: 44, fontWeight: 300, fontStyle: 'italic' }}>{l.name}</h4>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--accent-ink)', letterSpacing: 1.4 }}>{l.pct}%</span>
-                </div>
-                <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 11,
-                  color: 'var(--fg-muted)', letterSpacing: 1.4,
-                  textTransform: 'uppercase', marginBottom: 20,
-                }}>{l.level}</div>
-                <LangBar pct={l.pct} />
-                <ul style={{ listStyle: 'none', marginTop: 20, paddingLeft: 0 }}>
-                  {l.details.map((d) => (
-                    <li key={d} style={{ display: 'flex', gap: 10, fontSize: 13, color: 'var(--fg-muted)', marginBottom: 6 }}>
-                      <span style={{ color: 'var(--accent-ink)' }}>·</span>{d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Tilt>
+          <Reveal key={l.name} style={{ padding: '18px 0 20px', borderTop: '1px solid var(--line)' }}>
+            <h4 style={{ fontSize: 17, fontWeight: 600, margin: '0 0 4px' }}>
+              {l.name} <span style={{ fontWeight: 500, color: 'var(--fg-muted)' }}>· {l.level}</span>
+            </h4>
+            <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0 }}>{l.details.join('. ')}.</p>
           </Reveal>
         ))}
       </div>
@@ -510,166 +230,100 @@ export function SkillsV3({ data: D, lang, num }: SectionProps) {
           .comp-grid { grid-template-columns: 1fr !important; }
           .lang-grid { grid-template-columns: 1fr !important; }
         }
+        @media (max-width: 640px) { .skill-row { grid-template-columns: 1fr !important; } }
       `}</style>
     </section>
   );
 }
 
 // ═══ PROJECTS ═════════════════════════════════════════════════════════════
-export function ProjectsV3({ data: D, lang, num }: SectionProps) {
+export function ProjectsV3({ data: D, lang }: SectionProps) {
   const [active, setActive] = useState(0);
   const [openId, setOpenId] = useState<ProjectId | null>(null);
   const openProject = openId ? D.projects.find((p) => p.id === openId) ?? null : null;
-  const activeColor = D.projects[active]?.color ?? 'var(--accent)';
   const t = translations[lang].projects;
-  const cursor = translations[lang].cursor;
   // Revealed in place: wrapping the sticky preview in <Reveal> would pin it to the wrapper.
   const [previewRef, previewIn, previewWait] = useReveal<HTMLDivElement>(60);
+  const p = D.projects[active] ?? D.projects[0];
+
+  const pick = (i: number) => {
+    setActive(i);
+    // Stacked layout: the preview sits under the list, so bring it into view.
+    if (window.matchMedia('(max-width: 900px)').matches) previewRef.current?.scrollIntoView({ block: 'nearest' });
+  };
 
   return (
-    <section id="projects" style={{
-      padding: '180px 5vw', background: 'var(--bg-2)', position: 'relative',
-    }}>
-      <SectionHead num={num} label={t.label} hint={t.hint(D.projects.length)} />
+    <section id="projects" className="section section--alt">
       <SectionTitle>
-        <TitleWords parts={[{ text: t.title1 }, { text: t.title2, accent: true }]} />
+        <TitleWords parts={[{ text: t.title }]} />
       </SectionTitle>
 
-      <div className="proj-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: 48 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {D.projects.map((p, i) => {
+      <div className="proj-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: 'clamp(24px, 4vw, 56px)' }}>
+        <ul aria-label={t.listLabel} style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid var(--line)' }}>
+          {D.projects.map((proj, i) => {
             const isActive = active === i;
             return (
-              <Reveal key={p.id}>
-                <button type="button" data-cursor={cursor.view}
+              <Reveal as="li" key={proj.id} style={{ borderTop: '1px solid var(--line)' }}>
+                <button type="button"
                   aria-pressed={isActive}
                   aria-controls="project-preview"
-                  onClick={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
+                  onClick={() => pick(i)}
                   style={{
                     display: 'block', width: '100%', textAlign: 'left',
                     color: 'inherit', font: 'inherit', cursor: 'pointer',
-                    padding: 28,
-                    background: isActive ? 'var(--bg-3)' : 'var(--bg)',
-                    border: `1px solid ${isActive ? p.color : 'var(--line)'}`,
-                    transition: 'all 0.5s cubic-bezier(.2,.8,.2,1)',
-                    transform: isActive ? 'translateX(16px)' : 'translateX(0)',
-                    boxShadow: isActive ? `0 20px 60px ${p.color}40` : 'none',
+                    padding: '16px 16px 16px 20px', border: 'none',
+                    background: isActive ? 'var(--bg)' : 'transparent',
+                    boxShadow: isActive ? `inset 3px 0 0 ${proj.color}` : 'none',
+                    transition: 'background-color 160ms ease',
                   }}>
-                  <span aria-hidden="true" style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 12 }}>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: `var(--ink-${p.id})`, letterSpacing: 1.4 }}>◆ 0{i + 1}</span>
-                    <span style={{ fontSize: 28, lineHeight: 1 }}>{p.icon}</span>
-                    <span style={{ marginLeft: 'auto', fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--fg-muted)', letterSpacing: 1.4 }}>{p.year}</span>
-                  </span>
-                  <span style={{
-                    display: 'block',
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(22px, 2.2vw, 30px)',
-                    lineHeight: 1.12, fontWeight: 300, letterSpacing: '-0.02em',
-                    fontStyle: isActive ? 'italic' : 'normal',
-                    color: isActive ? `var(--ink-${p.id})` : 'var(--fg)',
-                    transition: 'all 0.4s', marginBottom: 6,
-                  }}>{p.name}</span>
-                  <span style={{
-                    display: 'block',
-                    fontFamily: 'var(--font-mono)', fontSize: 10,
-                    color: 'var(--fg-muted)', letterSpacing: 1.4, textTransform: 'uppercase',
-                  }}>{p.kind}</span>
+                  <span style={{ display: 'block', fontSize: 19, fontWeight: 600, lineHeight: 1.25 }}>{proj.name}</span>
+                  <span style={{ display: 'block', fontSize: 14, color: 'var(--fg-muted)', marginTop: 2 }}>{proj.kind} · {proj.year}</span>
                 </button>
               </Reveal>
             );
           })}
-        </div>
+        </ul>
 
         <div ref={previewRef} id="project-preview" className="proj-preview" style={{
-          position: 'sticky', top: 40, alignSelf: 'start',
-          border: '1px solid var(--line-strong)', background: 'var(--bg)',
-          padding: 48, minHeight: 520, overflow: 'hidden',
+          position: 'sticky', top: 84, alignSelf: 'start', scrollMarginTop: 76,
+          background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: 12,
+          padding: 'clamp(24px, 3vw, 40px)',
           opacity: previewIn ? 1 : 0,
-          transform: previewIn ? 'none' : 'translate3d(0,40px,0)',
-          transition: `opacity 600ms ease ${previewWait}ms, transform 600ms cubic-bezier(.2,.8,.2,1) ${previewWait}ms`,
+          transform: previewIn ? 'none' : 'translate3d(0,24px,0)',
+          transition: `opacity 500ms ease ${previewWait}ms, transform 500ms cubic-bezier(.2,.8,.2,1) ${previewWait}ms`,
         }}>
-          {D.projects.map((p, i) => (
-            <div key={p.id} inert={active !== i} aria-hidden={active !== i} style={{
-              position: active === i ? 'relative' : 'absolute',
-              inset: active === i ? 'auto' : 48,
-              opacity: active === i ? 1 : 0,
-              transform: active === i ? 'translateY(0)' : 'translateY(30px)',
-              transition: 'opacity 0.6s, transform 0.6s',
-              pointerEvents: active === i ? 'auto' : 'none',
-            }}>
-              <div style={{
-                fontSize: 88, marginBottom: 24,
-                filter: `drop-shadow(0 10px 30px ${p.color}60)`,
-              }}>{p.icon}</div>
-              <div style={{
-                fontFamily: 'var(--font-mono)', fontSize: 11,
-                color: `var(--ink-${p.id})`, letterSpacing: 1.6,
-                textTransform: 'uppercase', marginBottom: 14,
-              }}>{p.kind} · {p.year}</div>
-              <h3 style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(36px, 4.5vw, 64px)',
-                lineHeight: 0.95, fontWeight: 300, letterSpacing: '-0.03em',
-                marginBottom: 24, color: `var(--ink-${p.id})`, fontStyle: 'italic',
-              }}>{p.name}</h3>
-              <p style={{ fontSize: 16.5, lineHeight: 1.65, color: 'var(--fg)', marginBottom: 32 }}>
-                {p.description}
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {p.tech.map((tg) => (
-                  <span key={tg} style={{
-                    fontFamily: 'var(--font-mono)', fontSize: 11,
-                    padding: '7px 14px', border: `1px solid ${p.color}`,
-                    color: `var(--ink-${p.id})`, letterSpacing: 0.6,
-                  }}>{tg}</span>
-                ))}
+          {p && (
+            <div key={p.id} style={{ animation: 'cs-fade-in 240ms ease' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--fg-muted)', marginBottom: 10 }}>
+                <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: '50%', background: p.color }} />
+                {p.kind} · {p.year}
               </div>
-              <div style={{
-                marginTop: 28, display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center',
-              }}>
-                <button
-                  onClick={() => setOpenId(p.id)}
-                  aria-haspopup="dialog"
-                  aria-label={t.viewCaseStudyOf(p.name)}
-                  style={{
-                    padding: '12px 24px', cursor: 'pointer',
-                    background: p.color, color: `var(--on-${p.id})`,
-                    fontFamily: 'var(--font-mono)', fontSize: 11,
-                    letterSpacing: 1.4, textTransform: 'uppercase',
-                    border: 'none',
-                  }}
-                >
+              <h3 style={{
+                fontSize: 'clamp(28px, 3.2vw, 40px)', fontWeight: 600, fontStretch: '85%',
+                lineHeight: 1.08, letterSpacing: '-0.02em', margin: '0 0 16px',
+              }}>{p.name}</h3>
+              <p style={{ fontSize: 16.5, lineHeight: 1.65, margin: '0 0 24px' }}>{p.description}</p>
+              <ul aria-label="Stack" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 }}>
+                {p.tech.map((tg) => <li key={tg} className="tag">{tg}</li>)}
+              </ul>
+              <div style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+                <button type="button" className="btn-primary" onClick={() => setOpenId(p.id)}
+                  aria-haspopup="dialog" aria-label={t.viewCaseStudyOf(p.name)}>
                   {t.viewCaseStudy}
                 </button>
-                {p.demo.status === 'live' ? (
-                  <a href={p.demo.url} target="_blank" rel="noopener noreferrer" data-cursor={cursor.open} style={{
-                    padding: '8px 14px',
-                    fontFamily: 'var(--font-mono)', fontSize: 10,
-                    letterSpacing: 1.4, textTransform: 'uppercase',
-                    color: `var(--ink-${p.id})`,
-                    border: `1px solid ${p.color}`,
-                  }}>{t.viewDemo}</a>
-                ) : (
-                  <DemoBadge demo={p.demo} lang={lang} />
-                )}
+                {p.demo.status === 'live'
+                  ? <a href={p.demo.url} target="_blank" rel="noopener noreferrer" className="btn-secondary">{t.viewDemo}</a>
+                  : <DemoBadge demo={p.demo} lang={lang} />}
               </div>
             </div>
-          ))}
-          <div style={{
-            position: 'absolute', right: -100, bottom: -100,
-            width: 400, height: 400, borderRadius: '50%',
-            background: `radial-gradient(circle, ${activeColor}35 0%, transparent 70%)`,
-            transition: 'background 0.7s', pointerEvents: 'none', filter: 'blur(10px)',
-          }} />
+          )}
         </div>
       </div>
 
       <style>{`
         @media (max-width: 900px) {
           .proj-grid { grid-template-columns: 1fr !important; }
-          .proj-preview { position: relative !important; top: auto !important; min-height: auto !important; }
+          .proj-preview { position: relative !important; top: auto !important; }
         }
       `}</style>
 
@@ -682,122 +336,91 @@ export function ProjectsV3({ data: D, lang, num }: SectionProps) {
 function DemoBadge({ demo, lang }: { demo: DemoState; lang: Lang }) {
   const { icon, label } = demoCopy(demo, lang);
   return (
-    <span style={{
-      padding: '8px 14px',
-      fontFamily: 'var(--font-mono)', fontSize: 10,
-      letterSpacing: 1.4, textTransform: 'uppercase',
-      color: 'var(--fg-muted)',
-      border: '1px dashed var(--line-strong)',
-    }}>
+    <span style={{ fontSize: 14, color: 'var(--fg-muted)' }}>
       <span aria-hidden="true">{icon} </span>{label}
     </span>
   );
 }
 
 // ═══ CONTACT ══════════════════════════════════════════════════════════════
-export function ContactV3({ data: D, lang, num }: SectionProps) {
+export function ContactV3({ data: D, lang }: SectionProps) {
   const t = translations[lang].contact;
-  const cursor = translations[lang].cursor;
   const links = [
     { label: 'GitHub', ...D.contact.github },
     { label: 'LinkedIn', ...D.contact.linkedin },
   ];
 
   return (
-    <section id="contact" style={{ padding: '180px 5vw 80px', position: 'relative' }}>
-      <SectionHead num={num} label={t.label} hint={t.hint} />
-
-      <h2 style={{
-        fontFamily: 'var(--font-display)',
-        fontSize: 'clamp(60px, 12vw, 200px)',
-        lineHeight: 0.85, letterSpacing: '-0.05em',
-        fontWeight: 300, marginBottom: 50,
-      }}>
-        <TitleWords parts={[{ text: t.title1 }, { text: t.title2, accent: true }, { text: t.title3, newLine: true }]} />
-      </h2>
+    <section id="contact" className="section" style={{ paddingBottom: 40 }}>
+      <SectionTitle>
+        <TitleWords parts={[{ text: t.title }]} />
+      </SectionTitle>
 
       <Reveal>
-        <Magnetic strength={0.2}>
-          <a href={`mailto:${D.contact.email}`} data-cursor={cursor.send} style={{
-            display: 'inline-block', fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(30px, 5vw, 70px)', fontWeight: 300, fontStyle: 'italic',
-            letterSpacing: '-0.025em',
-            borderBottom: '1px solid var(--fg)', paddingBottom: 10, marginBottom: 100,
-            transition: 'color 0.3s',
-          }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent-ink)'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--fg)'; }}>
-            {D.contact.email} <span style={{ display: 'inline-block', marginLeft: 10 }}>↗</span>
-          </a>
-        </Magnetic>
+        <a href={`mailto:${D.contact.email}`} style={{
+          display: 'inline-block', fontSize: 'clamp(22px, 3.6vw, 44px)', fontWeight: 600, letterSpacing: '-0.02em',
+          textDecoration: 'underline', textUnderlineOffset: '0.18em', textDecorationThickness: 1,
+          textDecorationColor: 'var(--line-strong)', overflowWrap: 'anywhere', marginBottom: 'clamp(48px, 7vw, 80px)',
+        }}>{D.contact.email}</a>
       </Reveal>
 
       <div className="contact-grid" style={{
-        display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 60,
-        paddingTop: 60, borderTop: '1px solid var(--line-strong)',
+        display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'clamp(28px, 4vw, 56px)',
+        paddingTop: 28, borderTop: '1px solid var(--line-strong)',
       }}>
         <Reveal>
-          <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase', color: 'var(--fg-muted)', marginBottom: 20 }}>{t.direct}</div>
-            <div style={{ marginBottom: 22 }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--fg-muted)', marginBottom: 4, letterSpacing: 1.4 }}>{t.phone}</div>
-              <a href={D.contact.phoneHref} data-cursor={cursor.call} style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontStyle: 'italic' }}>{D.contact.phone}</a>
+          <h3 className="eyebrow">{t.direct}</h3>
+          <dl style={{ margin: 0, display: 'grid', gap: 16 }}>
+            <div>
+              <dt style={factLabel}>{t.phone}</dt>
+              <dd style={factValue}><a href={D.contact.phoneHref}>{D.contact.phone}</a></dd>
             </div>
-            <div style={{ marginBottom: 22 }}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--fg-muted)', marginBottom: 4, letterSpacing: 1.4 }}>{t.location}</div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontStyle: 'italic' }}>{D.contact.location}</div>
+            <div>
+              <dt style={factLabel}>{t.location}</dt>
+              <dd style={factValue}>{D.contact.location}</dd>
             </div>
-          </div>
+          </dl>
         </Reveal>
 
         <Reveal>
-          <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase', color: 'var(--fg-muted)', marginBottom: 20 }}>{t.education}</div>
-            {D.education.map((e) => (
-              <div key={e.degree} style={{ marginBottom: 22 }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontStyle: 'italic', lineHeight: 1.2 }}>{e.degree}</div>
-                <div style={{ fontSize: 13, color: 'var(--fg-muted)', marginTop: 4 }}>{e.school}</div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fg-muted)', marginTop: 4, letterSpacing: 1.2 }}>{e.period}</div>
-              </div>
-            ))}
-          </div>
+          <h3 className="eyebrow">{t.education}</h3>
+          {D.education.map((e) => (
+            <div key={e.degree} style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.3 }}>{e.degree}</div>
+              <div style={{ fontSize: 14, color: 'var(--fg-muted)', marginTop: 2 }}>{e.school} · {e.period}</div>
+            </div>
+          ))}
         </Reveal>
 
         <Reveal>
-          <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase', color: 'var(--fg-muted)', marginBottom: 20 }}>{t.online}</div>
+          <h3 className="eyebrow">{t.online}</h3>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {links.map((l) => (
-              <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" data-cursor={cursor.open} style={{
-                display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-                padding: '14px 0', borderBottom: '1px dashed var(--line)',
-                transition: 'color 0.3s, padding 0.3s',
-              }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--accent-ink)'; e.currentTarget.style.paddingLeft = '8px'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--fg)'; e.currentTarget.style.paddingLeft = '0'; }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontStyle: 'italic' }}>{l.label}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--fg-muted)' }}>{l.handle} ↗</span>
-              </a>
+              <li key={l.label} style={{ borderBottom: '1px solid var(--line)' }}>
+                <a href={l.url} target="_blank" rel="noopener noreferrer" className="contact-link" style={{
+                  display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, padding: '12px 0',
+                }}>
+                  <span style={{ fontSize: 16, fontWeight: 600 }}>{l.label}</span>
+                  <span style={{ fontSize: 14, color: 'var(--fg-muted)' }}>{l.handle}</span>
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </Reveal>
       </div>
 
-      <div className="footer-row" style={{
-        marginTop: 140, paddingTop: 28, borderTop: '1px solid var(--line)',
-        display: 'flex', justifyContent: 'space-between',
-        fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: 1.6,
-        textTransform: 'uppercase', color: 'var(--fg-muted)', flexWrap: 'wrap', gap: 16,
+      <footer className="footer-row" style={{
+        marginTop: 'clamp(56px, 8vw, 96px)', paddingTop: 20, borderTop: '1px solid var(--line)',
+        display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap',
+        fontSize: 13, color: 'var(--fg-muted)',
       }}>
-        <span>© {toRoman(new Date().getFullYear())} — {D.name.full}</span>
+        <span>© {new Date().getFullYear()} {D.name.full}</span>
         <span>{t.footerRole} · {D.contact.city}</span>
-        <span>v3.0 · {D.contact.website.display}</span>
-      </div>
+      </footer>
 
       <style>{`
-        @media (max-width: 900px) {
-          .contact-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
-          .footer-row { flex-direction: column; text-align: center; }
-        }
+        @media (hover: hover) and (pointer: fine) { .contact-link:hover > :first-child { text-decoration: underline; text-underline-offset: 4px; } }
+        @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </section>
   );

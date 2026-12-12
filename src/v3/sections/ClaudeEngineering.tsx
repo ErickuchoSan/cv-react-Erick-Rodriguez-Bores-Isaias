@@ -1,5 +1,5 @@
 import { Reveal, TitleWords } from '../primitives';
-import { SectionHead, SectionTitle } from '../chrome';
+import { Figures, SectionTitle } from '../chrome';
 import type { CV } from '../../data/model';
 import type { Lang } from '../../i18n/lang';
 import { translations } from '../../i18n/translations';
@@ -7,118 +7,70 @@ import { translations } from '../../i18n/translations';
 interface Props {
   data: CV;
   lang: Lang;
-  num: string;
 }
 
-export function ClaudeEngineeringV3({ data, lang, num }: Props) {
+/** The evidence behind the hero chart: counted figures, how the kit works, and the framework. */
+export function ClaudeEngineeringV3({ data, lang }: Props) {
   const t = translations[lang].claudeEngineering;
+  const { framework } = data.claude;
 
   return (
-    <section id="claude-engineering" style={{
-      padding: '180px 5vw', position: 'relative',
-      background: 'var(--bg)',
-    }}>
-      <SectionHead num={num} label={t.label} hint={t.hint} />
+    <section id="claude-engineering" className="section">
       <SectionTitle>
-        <TitleWords parts={[{ text: t.title1 }, { text: t.title2, accent: true }]} />
+        <TitleWords parts={[{ text: t.title }]} />
       </SectionTitle>
 
       <Reveal>
-        <p style={{
-          fontSize: 17, lineHeight: 1.7, color: 'var(--fg-muted)',
-          maxWidth: 760, marginBottom: 60, marginTop: 24,
-        }}>
+        <p style={{ fontSize: 18, lineHeight: 1.6, color: 'var(--fg-muted)', maxWidth: '62ch', margin: '0 0 56px' }}>
           {t.paragraph}
         </p>
       </Reveal>
 
-      <div className="cce-grid" style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(4, 1fr)',
-        gap: 16, marginBottom: 60,
-      }}>
-        {data.claude.capabilities.map((c) => (
-          <Reveal key={c.title}>
-            <div style={{
-              padding: 24, background: 'var(--bg-2)',
-              border: '1px solid var(--line)',
-              borderTop: '2px solid var(--accent)',
-              minHeight: 140,
-            }}>
-              <div style={{
-                fontFamily: 'var(--font-display)', fontSize: 18,
-                fontWeight: 400, lineHeight: 1.2, marginBottom: 10,
-                color: 'var(--fg)',
-              }}>{c.title}</div>
-              <div style={{ fontSize: 13, lineHeight: 1.5, color: 'var(--fg-muted)' }}>
-                {c.desc}
-              </div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
       <Reveal>
-        <div className="cce-framework" style={{
-          display: 'grid', gridTemplateColumns: 'minmax(220px, 1fr) 2fr', gap: 48,
-          padding: 'clamp(24px, 3vw, 40px)', marginBottom: 60,
-          background: 'var(--bg-2)', border: '1px solid var(--line)',
-          borderTop: '2px solid var(--accent)',
-        }}>
-          <div>
-            <div style={{
-              fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 1.6,
-              textTransform: 'uppercase', color: 'var(--accent-ink)', marginBottom: 18,
-            }}>{t.frameworkLabel}</div>
-            <div style={{
-              fontFamily: 'var(--font-display)', fontSize: 'clamp(56px, 7vw, 96px)',
-              fontWeight: 300, fontStyle: 'italic', lineHeight: 0.9,
-              letterSpacing: '-0.03em', color: 'var(--fg)',
-            }}>{data.claude.framework.principles}</div>
-            <div style={{
-              fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: 1.4,
-              textTransform: 'uppercase', color: 'var(--fg-muted)', marginTop: 12,
-            }}>{t.frameworkUnit}</div>
-          </div>
-          <div>
-            <p style={{ fontSize: 15, lineHeight: 1.65, color: 'var(--fg)', margin: '0 0 22px' }}>
-              {data.claude.framework.summary}
-            </p>
-            <ul aria-label={t.frameworkDomains} style={{
-              listStyle: 'none', padding: 0, margin: 0,
-              display: 'flex', flexWrap: 'wrap', gap: 8,
-            }}>
-              {data.claude.framework.domains.map((d) => (
-                <li key={d} style={{
-                  fontFamily: 'var(--font-mono)', fontSize: 11, letterSpacing: 0.4,
-                  padding: '6px 12px', border: '1px solid var(--line-strong)', color: 'var(--fg)',
-                }}>{d}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <h3 className="eyebrow">{t.evidenceLabel}</h3>
+        <Figures items={data.claude.evidence} />
+        <p style={{ fontSize: 13, color: 'var(--fg-muted)', margin: '14px 0 72px', maxWidth: '70ch' }}>{t.evidenceNote}</p>
       </Reveal>
 
       <Reveal>
-        <div style={{
-          textAlign: 'center', padding: '24px 0',
-          borderTop: '1px solid var(--line)',
-          borderBottom: '1px solid var(--line)',
-          fontFamily: 'var(--font-mono)', fontSize: 'clamp(12px, 1.2vw, 16px)',
-          letterSpacing: 1.6, textTransform: 'uppercase',
-          color: 'var(--accent-ink)', fontWeight: 500,
+        <h3 className="eyebrow">{t.capabilitiesLabel}</h3>
+      </Reveal>
+      <dl className="cce-caps" style={{
+        display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: 'clamp(24px, 5vw, 72px)',
+        margin: '0 0 72px',
+      }}>
+        {data.claude.capabilities.map((c) => (
+          <Reveal key={c.title} style={{ padding: '18px 0 20px', borderTop: '1px solid var(--line)' }}>
+            <dt style={{ fontSize: 17, fontWeight: 600, marginBottom: 6 }}>{c.title}</dt>
+            <dd style={{ margin: 0, fontSize: 15, lineHeight: 1.55, color: 'var(--fg-muted)' }}>{c.desc}</dd>
+          </Reveal>
+        ))}
+      </dl>
+
+      <Reveal>
+        <div className="cce-framework" style={{
+          display: 'grid', gridTemplateColumns: 'minmax(200px, 1fr) 2fr', gap: 'clamp(24px, 5vw, 72px)',
+          paddingTop: 28, borderTop: '1px solid var(--line-strong)',
         }}>
-          {data.claude.stat}
+          <div>
+            <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.frameworkLabel}</h3>
+            <div style={{ font: '500 clamp(44px, 5vw, 64px)/1 var(--font-data)', letterSpacing: '-0.04em' }}>{framework.principles}</div>
+            <div style={{ fontSize: 14, color: 'var(--fg-muted)', marginTop: 8 }}>{t.frameworkUnit}</div>
+          </div>
+          <div>
+            <p style={{ fontSize: 16, lineHeight: 1.65, margin: '0 0 16px', maxWidth: '68ch' }}>{framework.summary}</p>
+            <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', margin: 0 }}>
+              <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>{t.frameworkDomains}: </strong>
+              {framework.domains.join(', ')}.
+            </p>
+          </div>
         </div>
       </Reveal>
 
       <style>{`
-        @media (max-width: 900px) {
-          .cce-grid { grid-template-columns: repeat(2, 1fr) !important; }
-          .cce-framework { grid-template-columns: 1fr !important; gap: 24px !important; }
-        }
-        @media (max-width: 520px) {
-          .cce-grid { grid-template-columns: 1fr !important; }
+        @media (max-width: 760px) {
+          .cce-caps { grid-template-columns: 1fr !important; }
+          .cce-framework { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </section>

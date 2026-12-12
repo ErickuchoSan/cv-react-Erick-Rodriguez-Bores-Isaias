@@ -72,17 +72,3 @@ export function formatExperience(lang: Lang, months: number): string {
 export function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 }
-
-const ROMAN: [number, string][] = [
-  [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'],
-  [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I'],
-];
-
-export function toRoman(value: number): string {
-  let rest = value;
-  return ROMAN.reduce((out, [n, glyph]) => {
-    const times = Math.floor(rest / n);
-    rest -= times * n;
-    return out + glyph.repeat(times);
-  }, '');
-}

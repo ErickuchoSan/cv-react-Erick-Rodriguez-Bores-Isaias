@@ -112,7 +112,7 @@ export function CVDocumentLeaf({ lang, theme, accent }: Props) {
           ))}
 
           <Text style={s.bodySectionTitle}>{t.featuredProjects}</Text>
-          {cv.projects.map((project) => (
+          {cv.projects.filter((p) => p.pdf).map((project) => (
             <View key={project.id} style={s.projectCard}>
               <Text style={s.projectTitle}>{project.name}</Text>
               <Text style={s.projectDesc}>{project.description}</Text>

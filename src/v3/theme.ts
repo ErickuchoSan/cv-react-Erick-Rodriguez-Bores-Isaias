@@ -1,7 +1,11 @@
-export type ThemeName = 'noir' | 'paper' | 'ivory' | 'slate' | 'forest' | 'linen' | 'midnight';
+/**
+ * One identity, two modes. The page reads like an evaluation report: `accent` is the
+ * "passes / with the skill" green and `fail` the "without" oxide, used only where the two
+ * are compared. Text in either color goes through --accent-ink / --fail-ink (AppV3).
+ */
+export type ThemeName = 'light' | 'dark';
 
 export interface Theme {
-  label: string;
   bg: string;
   bg2: string;
   bg3: string;
@@ -10,93 +14,35 @@ export interface Theme {
   fgDim: string;
   line: string;
   lineStrong: string;
-  mode: 'dark' | 'light';
-  // Per-theme typography — gives each palette its own essence
-  display: string;
-  sans: string;
-  mono: string;
+  mode: ThemeName;
+  accent: string;
+  fail: string;
 }
 
 export const THEMES: Record<ThemeName, Theme> = {
-  // Editorial dark — high-contrast magazine, serif italic + clean sans
-  noir: {
-    label: 'Noir',
-    bg: '#0a0a0a', bg2: '#161616', bg3: '#202020',
-    fg: '#fafaf7', fgMuted: '#a8a49e', fgDim: '#6a6762',
-    line: 'rgba(250,250,247,0.08)', lineStrong: 'rgba(250,250,247,0.18)',
-    mode: 'dark',
-    display: 'Fraunces', sans: 'Inter', mono: 'JetBrains Mono',
-  },
-  // Magazine print — clean white paper, classic serif
-  paper: {
-    label: 'Paper',
-    bg: '#fafaf5', bg2: '#f0ede4', bg3: '#e6e1d3',
-    fg: '#16140f', fgMuted: '#5a4f3f', fgDim: '#8a7e6a',
-    line: 'rgba(22,20,15,0.10)', lineStrong: 'rgba(22,20,15,0.26)',
+  light: {
+    bg: '#f5f7f8', bg2: '#eceff2', bg3: '#e2e6ea',
+    fg: '#14181f', fgMuted: '#4b5563', fgDim: '#6b7280',
+    line: 'rgba(20,24,31,0.10)', lineStrong: 'rgba(20,24,31,0.22)',
     mode: 'light',
-    display: 'Fraunces', sans: 'Inter', mono: 'JetBrains Mono',
+    accent: '#1f7a52', fail: '#b4471b',
   },
-  // Vintage warm — antique book, Instrument Serif elegance
-  ivory: {
-    label: 'Ivory',
-    bg: '#efe1bf', bg2: '#e3d4a8', bg3: '#d6c590',
-    // fgMuted darkened from #6e5a37 so muted text passes WCAG AA on bg3 (open cards).
-    fg: '#2a1d09', fgMuted: '#614f30', fgDim: '#9a865d',
-    line: 'rgba(42,29,9,0.13)', lineStrong: 'rgba(42,29,9,0.30)',
-    mode: 'light',
-    display: 'Instrument Serif', sans: 'Inter', mono: 'IBM Plex Mono',
-  },
-  // Tech corporate — sharp blue steel, geometric sans throughout
-  slate: {
-    label: 'Slate',
-    bg: '#0a1424', bg2: '#0f1d33', bg3: '#172843',
-    fg: '#dce9ff', fgMuted: '#7e9bcd', fgDim: '#4a6694',
-    line: 'rgba(220,233,255,0.09)', lineStrong: 'rgba(220,233,255,0.20)',
+  dark: {
+    bg: '#12171d', bg2: '#192028', bg3: '#212a33',
+    fg: '#e8ecef', fgMuted: '#a3adb8', fgDim: '#7c8794',
+    line: 'rgba(232,236,239,0.09)', lineStrong: 'rgba(232,236,239,0.20)',
     mode: 'dark',
-    display: 'Space Grotesk', sans: 'Space Grotesk', mono: 'JetBrains Mono',
-  },
-  // Organic — deep forest, warm serif
-  forest: {
-    label: 'Forest',
-    bg: '#081a10', bg2: '#102a1c', bg3: '#1a3d2a',
-    fg: '#dcefdc', fgMuted: '#7da890', fgDim: '#4a6e57',
-    line: 'rgba(220,239,220,0.09)', lineStrong: 'rgba(220,239,220,0.20)',
-    mode: 'dark',
-    display: 'Fraunces', sans: 'Inter', mono: 'JetBrains Mono',
-  },
-  // Swiss minimal — flat off-white, all-sans rigor (NO serif anywhere)
-  linen: {
-    label: 'Linen',
-    bg: '#e8e6dd', bg2: '#dcd9cd', bg3: '#cec9b9',
-    fg: '#0c0c0a', fgMuted: '#4a4742', fgDim: '#7a766f',
-    line: 'rgba(12,12,10,0.12)', lineStrong: 'rgba(12,12,10,0.30)',
-    mode: 'light',
-    display: 'Inter', sans: 'Inter', mono: 'JetBrains Mono',
-  },
-  // Synthwave — cyber violet night, futurist geometric
-  midnight: {
-    label: 'Midnight',
-    bg: '#0d061f', bg2: '#1a0f38', bg3: '#291c52',
-    fg: '#ece4ff', fgMuted: '#a193d4', fgDim: '#665593',
-    line: 'rgba(236,228,255,0.08)', lineStrong: 'rgba(236,228,255,0.22)',
-    mode: 'dark',
-    display: 'Space Grotesk', sans: 'Space Grotesk', mono: 'JetBrains Mono',
+    accent: '#4cc38a', fail: '#f08a5d',
   },
 };
 
-export type AccentKey = 'terracotta' | 'rust' | 'mustard' | 'lime' | 'cyan' | 'violet';
+export const FONTS = {
+  sans: "'Instrument Sans', system-ui, sans-serif",
+  /** Only for data: measured numbers, terminal output, code. */
+  data: "'Martian Mono', ui-monospace, monospace",
+} as const;
 
-/** Labels are translated (`translations.accents`); values are the raw brand colors. */
-export const ACCENT_OPTIONS: readonly { key: AccentKey; value: string }[] = [
-  { key: 'terracotta', value: '#ff5b2e' },
-  { key: 'rust', value: '#d14a24' },
-  { key: 'mustard', value: '#eab308' },
-  { key: 'lime', value: '#84cc16' },
-  { key: 'cyan', value: '#22d3ee' },
-  { key: 'violet', value: '#a78bfa' },
-];
-
-export const DEFAULTS = {
-  theme: 'noir' as ThemeName,
-  accent: '#ff5b2e',
-};
+/** The visitor's system preference, used until they pick a mode. */
+export function systemTheme(): ThemeName {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}

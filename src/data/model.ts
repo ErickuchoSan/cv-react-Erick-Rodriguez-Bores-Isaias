@@ -10,7 +10,7 @@ import {
   METRICS, PERSON, PROFILE, STATS, TERMINAL_STACK, type Bullet, type JobId,
 } from './cv';
 import { PROJECTS, STACK_GROUPS, type DemoState, type ProjectId, type StackGroup } from './projects';
-import { ATS_SKILLS, CORE_SKILLS, WEB_SKILLS, type SkillCategory } from './skills';
+import { ATS_SKILLS, CORE_SKILLS, FEATURED_TECH, WEB_SKILLS, type SkillCategory } from './skills';
 
 export { STACK_GROUPS, type StackGroup };
 
@@ -88,6 +88,7 @@ export interface CV {
   stats: { value: string; label: string }[];
   experience: Job[];
   skills: {
+    featured: { name: string; proof: string }[];
     web: { id: SkillCategory; label: string; items: readonly string[] }[];
     ats: string[];
     core: string[];
@@ -98,14 +99,9 @@ export interface CV {
   projects: Project[];
   claude: {
     capabilities: { title: string; desc: string }[];
-    /** [passed, total] criteria with and without the skill. */
-    evals: {
-      sample: { name: string; with: readonly [number, number]; without: readonly [number, number] }[];
-      total: { with: readonly [number, number]; without: readonly [number, number] };
-    };
     evidence: { value: string; label: string; basis: string }[];
     /** The best-practices framework code is written and reviewed against. */
-    framework: { principles: number; summary: string; domains: string[] };
+    framework: { principles: number; summary: string; domains: { name: string; ids: string; count: number }[] };
   };
 }
 
@@ -217,6 +213,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       stack: job.stack,
     })),
     skills: {
+      featured: FEATURED_TECH.map((f) => ({ name: f.name, proof: tr(f.proof) })),
       web: (Object.keys(WEB_SKILLS) as SkillCategory[]).map((id) => ({
         id,
         label: t.skills.categories[id],
@@ -263,15 +260,11 @@ export function buildCV(lang: Lang, now = new Date()): CV {
     })),
     claude: {
       capabilities: CLAUDE_ENGINEERING.capabilities.map((c) => ({ title: c.title, desc: tr(c.desc) })),
-      evals: {
-        sample: CLAUDE_ENGINEERING.evals.sample.map((e) => ({ name: pick(e.name, lang), with: e.with, without: e.without })),
-        total: CLAUDE_ENGINEERING.evals.total,
-      },
       evidence: CLAUDE_ENGINEERING.evidence.map((e) => ({ value: e.value, label: tr(e.label), basis: tr(e.basis) })),
       framework: {
         principles: CLAUDE_ENGINEERING.framework.principles,
         summary: tr(CLAUDE_ENGINEERING.framework.summary),
-        domains: CLAUDE_ENGINEERING.framework.domains.map((d) => pick(d, lang)),
+        domains: CLAUDE_ENGINEERING.framework.domains.map((d) => ({ name: pick(d.name, lang), ids: d.ids, count: d.count })),
       },
     },
   };

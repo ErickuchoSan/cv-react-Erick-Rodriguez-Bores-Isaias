@@ -9,7 +9,7 @@ interface Props {
   lang: Lang;
 }
 
-/** The evidence behind the hero chart: counted figures, how the kit works, and the framework. */
+/** How AI is the working method: counted figures, how the kit works, and the framework charted in the hero. */
 export function ClaudeEngineeringV3({ data, lang }: Props) {
   const t = translations[lang].claudeEngineering;
   const { framework } = data.claude;
@@ -61,7 +61,7 @@ export function ClaudeEngineeringV3({ data, lang }: Props) {
             <p style={{ fontSize: 16, lineHeight: 1.65, margin: '0 0 16px', maxWidth: '68ch' }}>{framework.summary}</p>
             <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', margin: 0 }}>
               <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>{t.frameworkDomains}: </strong>
-              {framework.domains.join(', ')}.
+              {framework.domains.map((d) => `${d.name} (${d.count})`).join(', ')}.
             </p>
           </div>
         </div>

@@ -7,7 +7,7 @@ import type { Lang } from './lang';
 
 const es = {
   meta: {
-    title: 'Erick Rodríguez Bores Isaías | Desarrollador Full Stack Senior',
+    title: 'Erick Rodríguez Bores Isaías | Ingeniero de Software con IA · .NET · Angular',
   },
   time: {
     present: 'Actual',
@@ -159,7 +159,7 @@ export type Translations = typeof es;
 
 const en: Translations = {
   meta: {
-    title: 'Erick Rodríguez Bores Isaías | Senior Full Stack Developer',
+    title: 'Erick Rodríguez Bores Isaías | AI-Native Software Engineer · .NET · Angular',
   },
   time: {
     present: 'Present',

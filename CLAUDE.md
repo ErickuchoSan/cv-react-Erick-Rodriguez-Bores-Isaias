@@ -116,6 +116,7 @@ src/
 - ⚠️ **Sistemas del empleador, siempre genéricos**: el CV y este repo son públicos. Nada de nombres internos de sistemas, APIs o bancos del grupo: "sistema de denuncias", "grupo financiero", "API gateway". Tampoco cifras que expongan debilidades o volúmenes internos de sus sistemas.
 - **Portal de auditoría (Grupo Salinas, desde julio de 2026)**: ya está en producción (dic-2026). Sin cifras de uso ni de usuarios, y nunca "en pausa".
 - **Certificación de seguridad del sistema legado**: sigue en curso. Nunca "certifiqué" ni "certificado".
+- **Nunca el estado explotable de un sistema que sigue en operación**: se publica el resultado cerrado (Checkmarx 71 › 13, 0 altos) y la habilidad («reforcé la autenticación SAML 2.0»), nunca qué control faltaba («la firma no se verificaba»).
 - **Disponibilidad**: el empleador actual puede ver el CV. Nada de fechas de incorporación ni "disponibilidad inmediata": solo "Abierto a nuevos retos · Híbrido / Remoto".
 - **Extensión de Jira + servidores MCP (Grupo Salinas)**: herramienta interna que se distribuye por zip; nunca decir que está en la Chrome Web Store. Sin claves de Jira ni números de ticket. Usuarios y tiempo ahorrado no están medidos: no inventarlos.
 - **Taglines del hero**: `Full Stack Developer · .NET & React` / `Claude Code Power User` son marca: idénticas en ES y EN, no se traducen.

@@ -13,16 +13,39 @@ import { CAREER_START } from './cv';
 
 export type SkillCategory = 'backend' | 'frontend' | 'devops' | 'ai';
 
+/**
+ * The most advanced tech used at work, shown first in the web's "Stack" section.
+ * Each proof points to a bullet of the current job in `cv.ts`: keep them in sync.
+ */
+export const FEATURED_TECH: readonly { name: string; proof: Localized }[] = [
+  {
+    name: 'Tauri 2 + Rust',
+    proof: { es: 'App de escritorio de reconocimiento facial en producción, con cifrado AES-256-GCM en Rust.', en: 'Facial recognition desktop app in production, with AES-256-GCM encryption in Rust.' },
+  },
+  {
+    name: '.NET 10 + Angular',
+    proof: { es: 'Portal de auditoría y denuncias reconstruido de punta a punta y en producción: 145 endpoints.', en: 'Audit and complaint portal rebuilt end to end and in production: 145 endpoints.' },
+  },
+  {
+    name: 'Python',
+    proof: { es: 'Automatización de 5+ procesos: ~8 h/semana menos de trabajo manual.', en: 'Automation of 5+ processes: ~8 h/week less manual work.' },
+  },
+  {
+    name: 'SQL Server',
+    proof: { es: 'Esquema nuevo y migración de ~4.8 M filas; consulta principal de 9.9 s a 1.95 s.', en: 'New schema and a ~4.8M-row migration; main query from 9.9 s to 1.95 s.' },
+  },
+];
+
 /** "Stack" section of the web, one tab per category (tab order = key order). */
 export const WEB_SKILLS: Record<SkillCategory, readonly string[]> = {
   backend: [
-    '.NET Core 6/8/10', 'C#', 'SQL Server', 'PostgreSQL', 'Python',
+    '.NET Core 6/8/10', 'C#', 'SQL Server', 'PostgreSQL', 'Python', 'Rust',
     'Entity Framework', 'Dapper', 'CQRS / MediatR', 'Stored Procedures', 'REST API', 'Swagger',
     'Lambda / LINQ', 'Redis', 'Microservices', 'Event-Driven',
   ],
   frontend: [
     'React 19', 'Next.js 16', 'TanStack Query', 'React Hook Form', 'Zod',
-    'Framer Motion', 'Vue.js 3', 'Angular 17–22', 'JavaScript ES2024', 'Astro', 'Tauri 2',
+    'Framer Motion', 'Vue.js 3', 'Angular 17–22', 'JavaScript ES2024', 'Astro', 'Tauri 2', 'Flutter',
     'TypeScript 5', 'NestJS 11', 'Tailwind CSS v4', 'Bootstrap 5', 'Chrome Extensions (MV3)',
   ],
   devops: [
@@ -75,6 +98,9 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
   { name: 'NestJS 11', since: '2025-10' },
   { name: 'Astro', since: '2026-10' },
   { name: 'Tauri 2', since: '2026-04' },
+  // The facial recognition app's client-side AES-256-GCM module.
+  { name: 'Rust', since: '2026-04' },
+  { name: 'Flutter / Dart', note: { es: 'apps propias', en: 'own apps' } },
   { name: { es: 'GSAP / HyperFrames — video por código', en: 'GSAP / HyperFrames — video as code' }, since: '2026-10' },
   { name: 'REST API', since: CAREER },
   { name: 'Swagger / OpenAPI', since: '2024-09' },
@@ -115,15 +141,15 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
 /** Sidebar pills of the one-page visual PDF. Keep it at 12 so the page doesn't overflow. */
 export const CORE_SKILLS: readonly Localizable[] = [
   'C# / .NET Core 6/8/10',
-  'React 19 / Next.js 16',
+  'Angular 17–22',
   'SQL Server / T-SQL',
-  'Node.js / NestJS 11',
+  'Python',
+  'Tauri 2 + Rust',
   'TypeScript 5/6',
+  'React 19 / Next.js 16',
   'Entity Framework',
   'OAuth2 / JWT',
   { es: 'Cifrado AES / RSA', en: 'AES / RSA Encryption' },
   'Docker',
   'SOLID / Clean Arch',
-  'Angular 17–22',
-  'PostgreSQL 15/16',
 ];

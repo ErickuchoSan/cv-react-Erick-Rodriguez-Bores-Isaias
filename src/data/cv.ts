@@ -20,8 +20,9 @@ export const PERSON = {
   nameLines: ['Erick Rodríguez', 'Bores Isaías'],
   photo: '/assets/images/profile.jpg',
   role: {
-    es: 'Desarrollador Full Stack .NET · Angular · React',
-    en: 'Full Stack Developer .NET · Angular · React',
+    // Same headline as index.html's <title> and translations.meta.title.
+    es: 'Ingeniero de Software con IA · .NET · Angular',
+    en: 'AI-Native Software Engineer · .NET · Angular',
   } satisfies Localized,
   // Brand strings: identical in ES and EN on purpose — do not translate.
   taglines: ['Full Stack Developer · .NET & React', 'Claude Code Power User'],
@@ -42,8 +43,8 @@ export const CONTACT = {
 /** `{years}` is replaced with the computed experience, unit included ("3 años" / "3 years"). */
 export const PROFILE = {
   summary: {
-    es: 'Con {years} de experiencia en desarrollo de software empresarial, diseño arquitecturas escalables con C#/.NET Core 6/8/10, SQL Server y Node.js (3 años), React 19 (2 años), y Next.js 16, Angular, PostgreSQL y NestJS 11 (1 año). Experiencia sólida en REST APIs, Entity Framework, OAuth2/JWT, cifrado AES/RSA, Docker y Python. Construí mi propio kit de Claude Code (46 skills medidas con y sin skill: ~100% vs ~50% de criterios) y reviso el código contra un marco de 196 principios de diseño (OWASP Top 10, WCAG 2.2, Core Web Vitals).',
-    en: 'With {years} of experience in enterprise software development, I design and implement scalable architectures with C#/.NET Core 6/8/10, SQL Server and Node.js (3 years), React 19 (2 years), and Next.js 16, Angular, PostgreSQL and NestJS 11 (1 year). Solid experience in REST APIs, Entity Framework, OAuth2/JWT, AES/RSA encryption, Docker and Python. I built my own Claude Code kit (46 skills measured with and without the skill: ~100% vs ~50% of criteria) and review code against a 196-principle design framework (OWASP Top 10, WCAG 2.2, Core Web Vitals).',
+    es: 'Ingeniero de software con {years} de experiencia en sistemas empresariales. En el trabajo destaco C#/.NET 10 + Angular (portal reconstruido y en producción), SQL Server, Python para automatizar procesos y Tauri 2 + Rust (app de escritorio con cifrado AES-256-GCM); en proyectos propios y de clientes, React, Next.js, NestJS, PostgreSQL, Docker y Flutter. Uso la IA como método: mi kit de Claude Code (46 skills de buenas prácticas, hooks y agentes) y 196 principios de código (OWASP Top 10, WCAG 2.2, Core Web Vitals) contra los que reviso cada cambio. Así trabajo con el stack que pida el proyecto y entrego con calidad.',
+    en: 'Software engineer with {years} of experience in enterprise systems. At work I stand out in C#/.NET 10 + Angular (a portal rebuilt and in production), SQL Server, Python for process automation and Tauri 2 + Rust (a desktop app with AES-256-GCM encryption); in my own and client projects, React, Next.js, NestJS, PostgreSQL, Docker and Flutter. AI is my method: my own Claude Code kit (46 best-practice skills, hooks and agents) and 196 code principles (OWASP Top 10, WCAG 2.2, Core Web Vitals) I review every change against. That is how I work in whatever stack a project needs and still deliver quality.',
   },
   current: {
     es: 'Actualmente como Programador de Auditoría Senior en Grupo Salinas: reconstruí, como único desarrollador, el portal de auditoría y gestión de denuncias con .NET 10, Angular 22 y SQL Server y lo puse en producción, y lidero la remediación de seguridad del sistema legado. En paralelo desarrollo la plataforma Align Designs (freelance) con NestJS 11, Next.js 16, PostgreSQL y Docker, y opero un homelab self-hosted (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
@@ -199,59 +200,7 @@ export const JOBS = [
       },
     ],
   },
-  {
-    id: 'align-designs',
-    company: 'Freelance · Align Designs Platform',
-    start: '2025-10',
-    end: null,
-    role: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' },
-    summary: {
-      es: 'Plataforma B2B/B2C cloud con arquitectura monorepo profesional.',
-      en: 'Cloud B2B/B2C platform with professional monorepo architecture.',
-    },
-    stack: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma ORM', 'Docker', 'GitHub Actions', 'Redis', 'DigitalOcean Spaces', 'Prometheus', 'TypeScript'],
-    functions: [
-      {
-        highlight: true,
-        es: 'Monorepo modular (pnpm workspaces) con NestJS 11 + Next.js 16 + PostgreSQL/Prisma aplicando SOLID y Clean Architecture.',
-        en: 'Modular monorepo architecture (pnpm workspaces) with NestJS 11 + Next.js 16 + PostgreSQL/Prisma applying SOLID and Clean Architecture.',
-      },
-      {
-        highlight: true,
-        es: 'Autenticación dual: JWT con refresh token rotation para admins y OTP con bcrypt para clientes; RBAC con 3 roles.',
-        en: 'Dual auth: JWT with refresh token rotation for admins and OTP with bcrypt for clients; RBAC with 3 roles.',
-      },
-      {
-        highlight: true,
-        es: 'Seguridad HTTP completa: CSRF (HMAC-SHA256), Helmet (CSP, HSTS), rate limiting por IP, account lockout tras 5 intentos, validación con Zod; en el servidor, SSH hardening + fail2ban.',
-        en: 'Full HTTP security: CSRF (HMAC-SHA256), Helmet (CSP, HSTS), IP rate limiting, account lockout after 5 attempts, Zod schema validation; on the server, SSH hardening + fail2ban.',
-      },
-      {
-        es: 'Archivos en DigitalOcean Spaces (S3-compatible) con presigned URLs de 15 min y validación por magic numbers.',
-        en: 'Files on DigitalOcean Spaces (S3-compatible) with 15-min presigned URLs and magic-number validation against MIME spoofing.',
-      },
-      {
-        es: 'CI/CD con GitHub Actions + SonarCloud + Codecov + Lighthouse, 47 archivos de pruebas unitarias (Jest + Vitest) y 19 specs E2E con Playwright. Deploy automatizado con Docker en DigitalOcean y backups automáticos a Spaces.',
-        en: 'CI/CD with GitHub Actions + SonarCloud + Codecov + Lighthouse, 47 unit test files (Jest + Vitest) and 19 Playwright E2E specs. Automated deploy with Docker on DigitalOcean with automatic backups to Spaces.',
-      },
-      {
-        es: 'Sistema de facturación con auto-numeración, versionado de archivos, notificaciones in-app, métricas Prometheus y logging estructurado con Pino.',
-        en: 'Billing with auto-numbering, file versioning, in-app notifications, Prometheus metrics and structured logging with Pino.',
-      },
-    ],
-    achievements: [
-      {
-        highlight: true,
-        es: 'Plataforma productiva con +16 módulos y 8 etapas de workflow: autenticación, facturación, pagos a empleados, almacenamiento y notificaciones.',
-        en: 'Production platform with 16+ modules and 8 workflow stages: auth, billing, employee payments, file storage and notifications.',
-      },
-      {
-        highlight: true,
-        es: 'Pipeline CI/CD completo: lint › tests › SonarCloud › build › deploy › health checks › backup automático en cada push.',
-        en: 'Complete CI/CD pipeline: lint › tests › SonarCloud › build › deploy › health checks › automatic backup on every push.',
-      },
-    ],
-  },
+  // Align Designs (freelance) is a project, not a job: it lives only in PROJECTS.
   {
     id: 'rizosu-it',
     company: 'Rizosu IT',
@@ -340,7 +289,7 @@ export const COMPETENCIES = [
   },
   {
     title: { es: 'Flujo AI-Assisted', en: 'AI-Assisted Workflow' },
-    desc: { es: 'Kit propio de Claude Code: skills medidas a ciegas, hooks que verifican antes de cerrar y cada tarea con implementador y revisor', en: 'My own Claude Code kit: blind-measured skills, hooks that verify before closing and an implementer plus a reviewer on every task' },
+    desc: { es: 'Kit propio de Claude Code: skills de buenas prácticas por área, hooks que verifican antes de cerrar y cada tarea con implementador y revisor', en: 'My own Claude Code kit: best-practice skills per area, hooks that verify before closing and an implementer plus a reviewer on every task' },
   },
 ] as const satisfies readonly { title: Localized; desc: Localized }[];
 
@@ -361,7 +310,7 @@ export const CLAUDE_ENGINEERING = {
   // Kit facts counted on 2026-12-12 (git log + file listing); the case study is PROJECTS 'claude-code-kit'.
   capabilities: [
     { title: 'Skill Engineering', desc: { es: '46 skills propias: 45 rúbricas de expertos con principios de ID estable y una fábrica que investiga en fuentes primarias antes de escribir una nueva.', en: '46 skills of my own: 45 expert rubrics with stable-ID principles, plus a factory skill that checks primary sources before writing a new one.' } },
-    { title: 'Blind Evals', desc: { es: 'Cada skill se mide con y sin ella en tareas calificadas a ciegas: ~100% vs ~50% de criterios. Los totales los suma un script, no el modelo.', en: 'Every skill is measured with and without it on blind-graded tasks: ~100% vs ~50% of criteria. A script adds up the totals, not the model.' } },
+    { title: 'Code Principles', desc: { es: 'Escribo y reviso contra 196 principios con ID estable (SEC-003, DB-007…): la revisión cita una regla concreta, no una opinión, y el agente carga solo los dominios que toca.', en: 'I write and review against 196 principles with stable IDs (SEC-003, DB-007…): a review cites a concrete rule, not an opinion, and the agent loads only the domains it touches.' } },
     { title: 'Hook Guardrails', desc: { es: 'Hooks en 8 eventos: bloquean comandos prohibidos y frenan el "listo" sin verificación. Falsas alarmas de 237 a 31 sobre 8,567 prompts reales.', en: 'Hooks on 8 events: they block forbidden commands and stop a "done" without verification. False alarms from 237 to 31 over 8,567 real prompts.' } },
     { title: 'Agent Orchestration', desc: { es: 'Implementador + revisor por tarea, plan revisado en contexto limpio y modelo por tarea: chico para lo mecánico, grande para la revisión final.', en: 'Implementer + reviewer per task, plans reviewed in a fresh context and a model per task: small for mechanical work, large for the final review.' } },
     { title: 'MCP Integration', desc: { es: 'Servidores MCP propios (Jira vía SSO del navegador, Outlook vía COM) para que el agente trabaje con las herramientas reales del equipo; Blender por MCP para 3D.', en: 'My own MCP servers (Jira through the browser’s SSO, Outlook through COM) so the agent works with the team’s real tools; Blender over MCP for 3D.' } },
@@ -370,25 +319,11 @@ export const CLAUDE_ENGINEERING = {
     { title: 'Reproducible Kit', desc: { es: 'Instalador por capas con simulación y verificación, 17 áreas de trabajo y 1,915 pruebas: el mismo flujo en cualquier máquina.', en: 'Layered installer with a dry run and verification, 17 work areas and 1,915 tests: the same workflow on any machine.' } },
   ],
   /**
-   * Criteria met [passed, total] with and without the skill, blind-graded (eb-skills evals,
-   * runs of 2026-12-07/08). `total` pools the latest run of every task across the 45 rubrics.
-   */
-  evals: {
-    sample: [
-      { name: 'Prisma', with: [19, 19], without: [9, 19] },
-      { name: { es: 'CFDI (facturación)', en: 'CFDI (e-invoicing)' }, with: [21, 21], without: [13, 21] },
-      { name: 'Docker', with: [24, 24], without: [14, 24] },
-      { name: { es: 'Auditoría interna', en: 'Internal audit' }, with: [44, 45], without: [24, 45] },
-      { name: { es: 'Datos', en: 'Data' }, with: [35, 37], without: [25, 37] },
-    ],
-    total: { with: [2250, 2255], without: [1133, 2254] },
-  },
-  /**
    * Figures with how each was counted (2026-12-12, kit repos). No MCP count on purpose:
    * knowing how to use them matters, not how many.
    */
   evidence: [
-    { value: '46', label: { es: 'skills propias', en: 'skills of my own' }, basis: { es: '45 son rúbricas medidas con y sin la skill', en: '45 are rubrics measured with and without the skill' } },
+    { value: '46', label: { es: 'skills propias', en: 'skills of my own' }, basis: { es: '45 son rúbricas de buenas prácticas por área', en: '45 are best-practice rubrics, one per area' } },
     { value: '237 → 31', label: { es: 'falsas alarmas de los hooks', en: 'hook false alarms' }, basis: { es: 'sobre 8,567 prompts reales', en: 'over 8,567 real prompts' } },
     { value: '1,915', label: { es: 'pruebas automatizadas', en: 'automated tests' }, basis: { es: 'del kit y su instalador', en: 'for the kit and its installer' } },
     { value: '~980', label: { es: 'commits en 7 semanas', en: 'commits in 7 weeks' }, basis: { es: 'según el git log', en: 'per the git log' } },
@@ -400,25 +335,23 @@ export const CLAUDE_ENGINEERING = {
       es: 'Escribo y reviso código contra un marco de principios de diseño de software: cada uno tiene ID estable, severidad y excepciones válidas, así una revisión cita reglas concretas en vez de opiniones. Lo complementan 40 principios de proceso para requisitos, tickets y reportes de bugs.',
       en: 'I write and review code against a software design framework: every principle has a stable ID, a severity and its valid exceptions, so a review cites concrete rules instead of opinions. It is complemented by 40 process principles for requirements, tickets and bug reports.',
     },
+    /** Principles per domain file and their ID prefixes, counted from the master index; they add up to `principles`. */
     domains: [
-      { es: 'Fundamentos y código limpio', en: 'Fundamentals & clean code' },
-      { es: 'Arquitectura', en: 'Architecture' },
-      { es: 'Backend y concurrencia', en: 'Backend & concurrency' },
-      { es: 'Datos y transacciones', en: 'Data & transactions' },
-      { es: 'APIs y eventos · RFC 9457', en: 'APIs & events · RFC 9457' },
-      { es: 'Seguridad · OWASP Top 10 2025', en: 'Security · OWASP Top 10 2025' },
-      { es: 'Frontend y UX · WCAG 2.2', en: 'Frontend & UX · WCAG 2.2' },
-      'Performance · Core Web Vitals',
-      'Testing',
-      { es: 'Infraestructura y Git', en: 'Infrastructure & Git' },
+      { name: { es: 'Fundamentos y código limpio', en: 'Fundamentals & clean code' }, ids: 'FUND · CLEAN · ERR', count: 28 },
+      { name: { es: 'Infraestructura y Git', en: 'Infrastructure & Git' }, ids: 'INFRA · GIT', count: 24 },
+      { name: { es: 'Frontend y UX · WCAG 2.2', en: 'Frontend & UX · WCAG 2.2' }, ids: 'FE · UX', count: 23 },
+      { name: { es: 'APIs y eventos', en: 'APIs & events' }, ids: 'API · JOB · MSG', count: 22 },
+      { name: { es: 'Datos y transacciones', en: 'Data & transactions' }, ids: 'DB · TX', count: 19 },
+      { name: { es: 'IA y agentes', en: 'AI & agents' }, ids: 'AI', count: 17 },
+      { name: { es: 'Seguridad · OWASP 2025', en: 'Security · OWASP 2025' }, ids: 'SEC', count: 15 },
+      { name: { es: 'Backend y concurrencia', en: 'Backend & concurrency' }, ids: 'BE · CONC', count: 14 },
+      { name: 'Performance', ids: 'PERF', count: 13 },
+      { name: { es: 'Arquitectura', en: 'Architecture' }, ids: 'ARCH', count: 11 },
+      { name: 'Testing', ids: 'TEST', count: 10 },
     ],
   },
 } as const satisfies {
   capabilities: readonly { title: string; desc: Localized }[];
-  evals: {
-    sample: readonly { name: Localizable; with: readonly [number, number]; without: readonly [number, number] }[];
-    total: { with: readonly [number, number]; without: readonly [number, number] };
-  };
   evidence: readonly { value: string; label: Localized; basis: Localized }[];
-  framework: { principles: number; summary: Localized; domains: readonly Localizable[] };
+  framework: { principles: number; summary: Localized; domains: readonly { name: Localizable; ids: string; count: number }[] };
 };

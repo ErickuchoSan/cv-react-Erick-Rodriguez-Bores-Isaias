@@ -117,10 +117,11 @@ export const PROJECTS = [
       es: 'Solo developer · End-to-end · Diseño, arquitectura, implementación, deployment y mantenimiento.',
       en: 'Solo developer · End-to-end · Design, architecture, implementation, deployment and maintenance.',
     },
-    demo: { status: 'live', url: 'https://aligndesignsllc-dev.org/' },
+    // The production domain (the site's canonical); the -dev.org host is staging.
+    demo: { status: 'live', url: 'https://aligndesignsllc.com/' },
     tech: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma', 'Redis', 'Docker', 'DigitalOcean', 'JWT/OTP'],
-    // Both PDFs already list it as a job with its bullets.
-    pdf: false,
+    // Not a job any more: the PDFs list it here, as a project.
+    pdf: true,
   },
   {
     id: 'claude-code-kit',
@@ -128,14 +129,14 @@ export const PROJECTS = [
     color: '#d97757',
     year: '2026—',
     kind: { es: 'Ingeniería con IA · Herramientas', en: 'AI engineering · Tooling' },
-    tagline: 'Skills · Agents · Hooks · Evals',
+    tagline: 'Skills · Agents · Hooks · Code principles',
     description: {
-      es: 'Kit propio de Claude Code: 46 skills medidas con y sin skill (~100% vs ~50% de criterios), hooks que verifican antes de cerrar e instalador reproducible.',
-      en: 'My own Claude Code kit: 46 skills measured with and without the skill (~100% vs ~50% of criteria), hooks that verify before closing and a reproducible installer.',
+      es: 'Kit propio de Claude Code: 46 skills de buenas prácticas por área, código revisado contra 196 principios con ID, hooks que verifican antes de cerrar e instalador reproducible.',
+      en: 'My own Claude Code kit: 46 best-practice skills per area, code reviewed against 196 principles with IDs, hooks that verify before closing and a reproducible installer.',
     },
     problem: {
-      es: 'Un asistente de IA sin reglas repite errores, inventa cifras y declara "listo" sin probar nada. Quería saber, con números, si cada instrucción que le doy mejora el resultado o solo gasta contexto, y que el mismo flujo funcione en cualquier máquina y para cualquier oficio.',
-      en: 'An AI assistant without rules repeats mistakes, makes up numbers and says "done" without testing anything. I wanted to know, with numbers, whether each instruction I give it improves the result or just spends context, and to have the same workflow work on any machine and for any trade.',
+      es: 'Un asistente de IA sin reglas repite errores, inventa cifras y declara "listo" sin probar nada. Quería que trabajara con las buenas prácticas de cada área, que lo que no debe pasar no dependa de su memoria y que el mismo flujo funcione en cualquier máquina y para cualquier oficio.',
+      en: 'An AI assistant without rules repeats mistakes, makes up numbers and says "done" without testing anything. I wanted it to work with each area’s best practices, to make what must not happen independent of its memory, and to have the same workflow work on any machine and for any trade.',
     },
     solution: [
       {
@@ -143,8 +144,8 @@ export const PROJECTS = [
         en: 'Wrote 46 skills of my own: 45 expert rubrics (code, security, data, UX, infrastructure, video, accounting…) with stable-ID principles, plus a factory skill that researches primary sources and verifies every fact before writing a new skill.',
       },
       {
-        es: 'Mido cada skill con y sin ella sobre 402 tareas calificadas: un modelo responde, otro califica a ciegas en orden aleatorio y los totales los suma un script, porque el calificador contaba mal los denominadores. Las 45 rúbricas salen mejor con skill: ~100% vs ~50% de criterios.',
-        en: 'I measure every skill with and without it on 402 graded tasks: one model answers, another grades blind in random order, and a script adds up the totals because the grader miscounted denominators. All 45 rubrics score higher with the skill: ~100% vs ~50% of criteria.',
+        es: 'El código se escribe y se revisa contra 196 principios de diseño con ID estable, severidad y excepciones válidas (fundamentos, arquitectura, datos, APIs, seguridad OWASP 2025, frontend y WCAG 2.2, performance, testing, infraestructura e IA). Cada tarea carga solo los dominios que toca y la revisión cita la regla (SEC-003, DB-007…).',
+        en: 'Code is written and reviewed against 196 design principles with stable IDs, severities and valid exceptions (fundamentals, architecture, data, APIs, OWASP 2025 security, frontend and WCAG 2.2, performance, testing, infrastructure and AI). Each task loads only the domains it touches and the review cites the rule (SEC-003, DB-007…).',
       },
       {
         es: 'Hooks propios en 8 eventos del ciclo de Claude Code: bloquean comandos prohibidos, frenan el "listo" si no corrió la verificación, enrutan cada pedido a sus expertos y avisan cuando el contexto se llena. Ajusté sus falsas alarmas con 8,567 prompts reales: de 237 a 31.',
@@ -159,17 +160,17 @@ export const PROJECTS = [
         en: 'A layered installer (config, plugins, skills, MCP) with a dry run and a verify step sets the kit up on another machine; 17 work areas let each person pick only what they use. 1,915 tests passing.',
       },
       {
-        es: 'Memoria que aprende: cada error repetido o corrección se anota en un vault de Obsidian al momento, y a la tercera vez se propone convertirlo en hook, lint o prueba. Una auditoría semanal automática en mi servidor vuelve a medir las skills.',
-        en: 'Memory that learns: every repeated mistake or correction is written to an Obsidian vault on the spot, and the third time it is proposed as a hook, lint rule or test. A weekly automated audit on my server re-measures the skills.',
+        es: 'Memoria que aprende: cada error repetido o corrección se anota en un vault de Obsidian al momento, y a la tercera vez se propone convertirlo en hook, lint o prueba. Una auditoría semanal automática en mi servidor revisa el kit.',
+        en: 'Memory that learns: every repeated mistake or correction is written to an Obsidian vault on the spot, and the third time it is proposed as a hook, lint rule or test. A weekly automated audit on my server reviews the kit.',
       },
     ],
-    architecturePatterns: ['Eval-driven Development', 'LLM-as-Judge (blind)', 'Implementer + Reviewer', 'Guardrails as Hooks', 'Configuration as Code', 'Progressive Disclosure'],
+    architecturePatterns: ['Principles with Stable IDs', 'Implementer + Reviewer', 'Guardrails as Hooks', 'Configuration as Code', 'Progressive Disclosure'],
     highlights: [
       {
-        title: { es: 'Medido, no supuesto', en: 'Measured, not assumed' },
+        title: { es: 'Principios, no opiniones', en: 'Principles, not opinions' },
         summary: {
-          es: '402 tareas calificadas a ciegas, con y sin skill. Las 45 rúbricas mejoran el resultado: ~100% vs ~50% de criterios cumplidos.',
-          en: '402 blind-graded tasks, with and without the skill. All 45 rubrics improve the result: ~100% vs ~50% of criteria met.',
+          es: '196 principios de código con ID estable y severidad: cada revisión cita la regla que se rompió y por qué.',
+          en: '196 code principles with stable IDs and severities: every review cites the rule that was broken and why.',
         },
       },
       {
@@ -191,19 +192,19 @@ export const PROJECTS = [
       backend: ['Python', 'pytest', 'Bash'],
       infra: ['Claude Code', 'Claude API', 'MCP', 'Obsidian'],
       cicd: ['GitHub', 'Forgejo Actions', 'cron'],
-      testing: [{ es: 'Evals con y sin skill', en: 'With/without-skill evals' }, { es: 'Pruebas de disparo', en: 'Trigger tests' }, 'pytest'],
+      testing: [{ es: 'Pruebas de disparo', en: 'Trigger tests' }, 'pytest'],
     },
     metrics: [
-      { value: '~100% vs ~50%', label: { es: 'Criterios con y sin skill', en: 'Criteria with vs without skill' } },
-      { value: '46', label: { es: 'Skills propias medidas', en: 'Own skills, measured' } },
+      { value: '196', label: { es: 'Principios de código con ID', en: 'Code principles with IDs' } },
+      { value: '46', label: { es: 'Skills propias', en: 'Skills of my own' } },
       { value: '~980', label: { es: 'Commits en 7 semanas', en: 'Commits in 7 weeks' } },
     ],
     role: {
-      es: 'Autor único · Diseño del kit, skills, hooks, evals e instalador. Repositorios privados.',
-      en: 'Sole author · Kit design, skills, hooks, evals and installer. Private repositories.',
+      es: 'Autor único · Diseño del kit, skills, hooks e instalador. Repositorios privados.',
+      en: 'Sole author · Kit design, skills, hooks and installer. Private repositories.',
     },
     demo: { status: 'private' },
-    tech: ['Claude Code', 'Skills', 'Hooks', 'Subagents', 'MCP', 'Evals', 'Python', 'pytest'],
+    tech: ['Claude Code', 'Skills', 'Hooks', 'Subagents', 'MCP', 'Python', 'pytest'],
     pdf: true,
   },
   {
@@ -384,8 +385,8 @@ export const PROJECTS = [
     kind: { es: 'Infraestructura · DevSecOps', en: 'Infrastructure · DevSecOps' },
     tagline: 'Self-hosted · CI/CD · DevSecOps',
     description: {
-      es: 'Servidor propio con 23 contenedores: Git y CI/CD propios, Cloudflare Tunnel sin puertos abiertos, CVEs escaneados a diario y restauración probada cada semana.',
-      en: 'My own server with 23 containers: own Git and CI/CD, Cloudflare Tunnel with no open ports, daily CVE scans and a restore tested every week.',
+      es: 'Servidor propio con 23 contenedores: mi «GitHub» privado (Forgejo con runner de CI propio), SonarQube propio, Cloudflare Tunnel sin puertos abiertos, CVEs escaneados a diario y restauración probada cada semana.',
+      en: 'My own server with 23 containers: my private "GitHub" (Forgejo with its own CI runner), my own SonarQube, Cloudflare Tunnel with no open ports, daily CVE scans and a restore tested every week.',
     },
     problem: {
       es: 'Quería dominar el ciclo completo de entrega —del git push a producción— sin servicios gestionados que lo resolvieran por mí: CI/CD, análisis de calidad, seguridad de red, monitoreo y recuperación ante fallos, sobre hardware propio.',
@@ -397,8 +398,12 @@ export const PROJECTS = [
         en: 'Set up an Ubuntu Server 24.04 LTS host on a repurposed laptop: 23 containers on Docker Compose, in production since June 2026, with its configuration versioned in Git.',
       },
       {
-        es: 'Git self-hosted con Forgejo y runner propio de Forgejo Actions (sin privilegios y con límite de memoria por job): más de 160 ejecuciones de pipeline con análisis en SonarQube, despliegue por SSH, health check y rollback automático con git revert.',
-        en: 'Self-hosted Git with Forgejo and my own Forgejo Actions runner (unprivileged, with a per-job memory cap): 160+ pipeline runs with SonarQube analysis, SSH deploys, health checks and automatic rollback via git revert.',
+        es: 'Forgejo es mi «GitHub» privado: ahí viven mis repositorios y los de clientes (por eso mi GitHub público tiene poco; con gusto lo muestro en una entrevista). Tiene su runner propio de Forgejo Actions, sin privilegios y con límite de memoria por job: más de 160 ejecuciones de pipeline con análisis en SonarQube, despliegue por SSH, health check y rollback automático con git revert.',
+        en: 'Forgejo is my private "GitHub": my repositories and my clients’ live there (which is why my public GitHub has little; happy to show it in an interview). It has its own Forgejo Actions runner, unprivileged and with a per-job memory cap: 160+ pipeline runs with SonarQube analysis, SSH deploys, health checks and automatic rollback via git revert.',
+      },
+      {
+        es: 'SonarQube propio (Community, con su PostgreSQL) en lugar de un servicio en la nube: cada repositorio lo analiza en su CI con un quality gate que frena un PR con duplicación por encima del 3%. Actualizarlo entra en el barrido de CVEs.',
+        en: 'My own SonarQube (Community, with its PostgreSQL) instead of a cloud service: every repository runs its analysis in CI with a quality gate that stops a PR with more than 3% duplication. Keeping it updated is part of the CVE sweep.',
       },
       {
         es: 'Seguridad por capas: la única entrada pública es un Cloudflare Tunnel (el router no reenvía ningún puerto), Nginx Proxy Manager con TLS, Tailscale para administración y UFW. Como Docker publica puertos por encima de UFW, los servicios internos escuchan solo en loopback, y la base de datos vive en una red que los jobs de CI no ven.',
@@ -420,10 +425,10 @@ export const PROJECTS = [
     architecturePatterns: ['DevSecOps', 'Shift-left Security', 'Defense in Depth', 'Configuration as Code', 'Least Privilege', 'Immutable Artifacts'],
     highlights: [
       {
-        title: 'CI/CD self-hosted',
+        title: { es: 'Forgejo y SonarQube propios', en: 'My own Forgejo and SonarQube' },
         summary: {
-          es: 'Forgejo + runner propio: análisis en SonarQube, despliegue por SSH con llaves de comando forzado, health check y rollback automático. Más de 160 ejecuciones de pipeline.',
-          en: 'Forgejo + own runner: SonarQube analysis, SSH deploys with forced-command keys, health checks and automatic rollback. 160+ pipeline runs.',
+          es: 'Git, CI/CD y análisis de calidad en casa: runner propio, quality gate en cada PR, despliegue por SSH con llaves de comando forzado, health check y rollback automático. Más de 160 ejecuciones de pipeline.',
+          en: 'Git, CI/CD and quality analysis at home: own runner, a quality gate on every PR, SSH deploys with forced-command keys, health checks and automatic rollback. 160+ pipeline runs.',
         },
       },
       {
@@ -459,85 +464,6 @@ export const PROJECTS = [
     demo: { status: 'private' },
     tech: ['Docker Compose', 'Forgejo Actions', 'SonarQube', 'Trivy', 'Nginx', 'Cloudflare Tunnel', 'Tailscale', 'Ubuntu Server'],
     pdf: true,
-  },
-  {
-    id: 'car-culture',
-    name: 'Car Culture',
-    color: '#f5a524',
-    year: '2026—',
-    kind: { es: 'Videojuego móvil · 3D con IA', en: 'Mobile game · AI-driven 3D' },
-    tagline: 'Godot 4 · Blender pipeline · Idle tycoon',
-    description: {
-      es: 'Juego móvil de taller de autos en Godot 4 (en desarrollo). Sus modelos 3D salen de un pipeline con scripts de Blender que escribí con Claude Code: clasifica cada pieza, ajusta triángulos por perfil y verifica el resultado con un render.',
-      en: 'Car-workshop mobile game in Godot 4 (in development). Its 3D models come from a pipeline of Blender scripts I wrote with Claude Code: it classifies every part, budgets triangles per profile and checks the result with a render.',
-    },
-    problem: {
-      es: 'Un juego de colección necesita decenas de autos, personas y máquinas en 3D que corran en un celular. Modelarlos a mano no escala, y los modelos generados por IA llegan con millones de triángulos, sin piezas separadas ni materiales útiles.',
-      en: 'A collection game needs dozens of 3D cars, people and machines that run on a phone. Modeling them by hand doesn’t scale, and AI-generated models arrive with millions of triangles, no separate parts and no usable materials.',
-    },
-    solution: [
-      {
-        es: 'Pipeline de autos: exporto modelos de Meshy separados por pieza, los limpio con glTF-Transform (dequantize, weld, simplify) y un script de Blender en modo headless asigna a cada pieza su rol (carrocería, rin, llanta, espejo, interior).',
-        en: 'Car pipeline: I export Meshy models split by part, clean them with glTF-Transform (dequantize, weld, simplify), and a headless Blender script assigns each part its role (body, rim, tire, mirror, interior).',
-      },
-      {
-        es: 'Dos perfiles con presupuesto propio: 15 autos de taller de ~0.45 MB y 35 de colección de ~1.56 MB, con interior y rines detallados. Rines y llantas van instanciados, así la malla pesa una vez y no cuatro, y la carrocería se pinta aparte.',
-        en: 'Two profiles, each with its own budget: 15 workshop cars at ~0.45 MB and 35 collectible ones at ~1.56 MB, with detailed interiors and rims. Rims and tires are instanced, so the mesh weighs once instead of four times, and the body is painted separately.',
-      },
-      {
-        es: 'Verificación automática: otro script renderiza cada auto y pinta de rojo cualquier pieza mal clasificada, así un error se ve antes de llegar al juego.',
-        en: 'Automatic verification: another script renders each car and paints any misclassified part red, so a mistake shows up before it reaches the game.',
-      },
-      {
-        es: 'Personas, máquinas y utilería también salen de scripts de Blender, no de archivos a mano: una persona base con todas las prendas que cada oficio tiñe por rol, y máquinas que suben de nivel con el juego.',
-        en: 'People, machines and props also come from Blender scripts, not hand-made files: a base person with every garment that each trade tints by role, and machines that level up with the game.',
-      },
-      {
-        es: 'Sistemas del juego: línea de reparación por salas, 47 gerentes con cartas y rarezas, 99 autos coleccionables, 6 garajes, torneos de 52 capítulos y guardado con migraciones de la versión 1 a la 14.',
-        en: 'Game systems: a room-based repair line, 47 managers with cards and rarities, 99 collectible cars, 6 garages, 52-chapter tournaments and saves with migrations from version 1 to 14.',
-      },
-    ],
-    architecturePatterns: ['Procedural Asset Pipeline', 'Data-driven Design', 'Save Migrations', 'Mesh Instancing', 'Automated Visual QA'],
-    highlights: [
-      {
-        title: { es: 'Blender por script', en: 'Scripted Blender' },
-        summary: {
-          es: 'Clasificación de piezas, presupuesto de triángulos por perfil y render de verificación, todo en Python headless y repetible.',
-          en: 'Part classification, per-profile triangle budgets and a verification render, all in headless, repeatable Python.',
-        },
-      },
-      {
-        title: { es: 'Optimizado para móvil', en: 'Built for mobile' },
-        summary: {
-          es: 'De exportaciones de millones de triángulos a autos de ~0.45 MB, con rines y llantas instanciados.',
-          en: 'From exports with millions of triangles to ~0.45 MB cars, with instanced rims and tires.',
-        },
-      },
-      {
-        title: { es: 'Juego completo', en: 'A full game loop' },
-        summary: {
-          es: '47 gerentes, 99 autos, 6 garajes y torneos; guardado con 14 versiones de migración.',
-          en: '47 managers, 99 cars, 6 garages and tournaments; saves with 14 migration versions.',
-        },
-      },
-    ],
-    stack: {
-      backend: ['GDScript', 'Python (Blender bpy)', 'Bash'],
-      frontend: ['Godot 4.7', 'Blender 4.5', 'glTF-Transform', 'Meshy'],
-      cicd: ['Forgejo'],
-    },
-    metrics: [
-      { value: '409', label: { es: 'Commits (jul–oct 2026)', en: 'Commits (Jul–Oct 2026)' } },
-      { value: '99', label: { es: 'Autos coleccionables', en: 'Collectible cars' } },
-      { value: '~0.45 MB', label: { es: 'Por auto de taller', en: 'Per workshop car' } },
-    ],
-    role: {
-      es: 'Autor único · Diseño del juego, programación y pipeline 3D con Claude Code. En desarrollo.',
-      en: 'Sole author · Game design, programming and 3D pipeline with Claude Code. In development.',
-    },
-    demo: { status: 'in-construction' },
-    tech: ['Godot 4.7', 'GDScript', 'Blender', 'Python', 'glTF-Transform', 'Meshy', 'Claude Code'],
-    pdf: false,
   },
 ] as const satisfies readonly ProjectFacts[];
 

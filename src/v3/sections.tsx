@@ -183,6 +183,22 @@ export function SkillsV3({ data: D, lang }: SectionProps) {
         <TitleWords parts={[{ text: t.title }]} />
       </SectionTitle>
 
+      <Reveal><h3 className="eyebrow">{t.featured}</h3></Reveal>
+      <ul className="featured-grid" style={{
+        display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 'clamp(16px, 3vw, 40px)',
+        listStyle: 'none', margin: '0 0 20px', padding: 0,
+      }}>
+        {D.skills.featured.map((f) => (
+          <Reveal as="li" key={f.name} style={{ paddingTop: 16, borderTop: '2px solid var(--accent)' }}>
+            <h4 style={{ fontSize: 19, fontWeight: 650, margin: '0 0 6px', letterSpacing: '-0.01em' }}>{f.name}</h4>
+            <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--fg-muted)', margin: 0 }}>{f.proof}</p>
+          </Reveal>
+        ))}
+      </ul>
+      <Reveal>
+        <p style={{ fontSize: 17, lineHeight: 1.6, margin: '0 0 56px', maxWidth: '70ch' }}>{t.method}</p>
+      </Reveal>
+
       <dl style={{ margin: '0 0 72px', borderBottom: '1px solid var(--line)' }}>
         {D.skills.web.map((cat) => (
           <Reveal key={cat.id} className="skill-row" style={{
@@ -226,6 +242,8 @@ export function SkillsV3({ data: D, lang }: SectionProps) {
       </div>
 
       <style>{`
+        @media (max-width: 1024px) { .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+        @media (max-width: 560px) { .featured-grid { grid-template-columns: 1fr !important; } }
         @media (max-width: 860px) {
           .comp-grid { grid-template-columns: 1fr !important; }
           .lang-grid { grid-template-columns: 1fr !important; }

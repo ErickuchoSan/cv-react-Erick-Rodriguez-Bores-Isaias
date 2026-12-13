@@ -14,39 +14,27 @@ interface HeroProps {
   onNav: (id: string) => void;
 }
 
-const pct = ([passed, total]: readonly [number, number]) => (passed / total) * 100;
-const fraction = ([passed, total]: readonly [number, number], lang: Lang) =>
-  `${passed.toLocaleString(lang === 'es' ? 'es-MX' : 'en-US')}/${total.toLocaleString(lang === 'es' ? 'es-MX' : 'en-US')}`;
-
-/** Paired bars: with the skill (solid) and without it (hatched). The text carries the numbers. */
-function EvalRow({ name, withSkill, without, grown, strong, lang }: {
+/** One domain of the framework: name, its ID prefixes and a bar scaled to the largest domain. The text carries the number. */
+function DomainRow({ name, ids, count, max, grown, index }: {
   name: string;
-  withSkill: readonly [number, number];
-  without: readonly [number, number];
+  ids: string;
+  count: number;
+  max: number;
   grown: boolean;
-  strong?: boolean;
-  lang: Lang;
+  index: number;
 }) {
-  const bar = (value: number, style: CSSProperties, delay: number): CSSProperties => ({
-    height: strong ? 12 : 8, borderRadius: 2,
-    width: grown ? `${value}%` : '0%',
-    transition: `width 900ms cubic-bezier(.2,.8,.2,1) ${delay}ms`,
-    ...style,
-  });
+  const bar: CSSProperties = {
+    height: 6, borderRadius: 2, background: 'var(--accent)',
+    width: grown ? `${(count / max) * 100}%` : '0%',
+    transition: `width 900ms cubic-bezier(.2,.8,.2,1) ${index * 40}ms`,
+  };
   return (
-    <li style={{ display: 'grid', gridTemplateColumns: 'minmax(96px, 9.5em) 1fr', gap: '6px 16px', alignItems: 'center', padding: strong ? '16px 0 0' : '9px 0' }}>
-      <span style={{ fontSize: 14, fontWeight: strong ? 700 : 500 }}>{name}</span>
-      <span aria-hidden="true" style={{ display: 'grid', gap: 4 }}>
-        <span style={bar(pct(withSkill), { background: 'var(--accent)' }, 0)} />
-        <span style={bar(pct(without), {
-          background: 'repeating-linear-gradient(135deg, var(--fail) 0 2px, transparent 2px 5px)',
-          boxShadow: 'inset 0 0 0 1px var(--fail)',
-        }, 120)} />
+    <li style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 2.5em', gap: '4px 12px', alignItems: 'baseline', padding: '6px 0' }}>
+      <span style={{ fontSize: 14, fontWeight: 500 }}>
+        {name} <span style={{ fontFamily: 'var(--font-data)', fontSize: 11, color: 'var(--fg-muted)', whiteSpace: 'nowrap' }}>{ids}</span>
       </span>
-      <span style={{ gridColumn: 2, display: 'flex', gap: 14, fontFamily: 'var(--font-data)', fontSize: 11.5, color: 'var(--fg-muted)' }}>
-        <span style={{ color: 'var(--accent-ink)' }}>{fraction(withSkill, lang)}</span>
-        <span style={{ color: 'var(--fail-ink)' }}>{fraction(without, lang)}</span>
-      </span>
+      <span style={{ fontFamily: 'var(--font-data)', fontSize: 13, textAlign: 'right', color: 'var(--accent-ink)' }}>{count}</span>
+      <span aria-hidden="true" style={{ gridColumn: '1 / -1', display: 'block' }}><span style={{ display: 'block', ...bar }} /></span>
     </li>
   );
 }
@@ -62,8 +50,8 @@ export function HeroV3({ data: D, lang, mode, onNav }: HeroProps) {
   }, []);
   const grown = reduce || started;
 
-  const { sample, total } = D.claude.evals;
-  const legendSwatch = (style: CSSProperties) => <span aria-hidden="true" style={{ width: 14, height: 8, borderRadius: 2, display: 'inline-block', ...style }} />;
+  const { domains, principles } = D.claude.framework;
+  const max = Math.max(...domains.map((d) => d.count));
 
   return (
     <section id="hero" aria-labelledby="hero-name" style={{ padding: 'clamp(104px, 14vh, 150px) clamp(16px, 5vw, 64px) clamp(56px, 8vw, 96px)' }}>
@@ -100,21 +88,18 @@ export function HeroV3({ data: D, lang, mode, onNav }: HeroProps) {
         }}>
           <figcaption>
             <div id="hero-chart-title" style={{ fontSize: 17, fontWeight: 650, marginBottom: 4 }}>{t.chart.title}</div>
-            <div style={{ fontSize: 13, color: 'var(--fg-muted)', marginBottom: 14 }}>{t.chart.sample}</div>
-            <div style={{ display: 'flex', gap: 18, fontSize: 13, color: 'var(--fg-muted)', marginBottom: 6 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{legendSwatch({ background: 'var(--accent)' })}{t.chart.withSkill}</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                {legendSwatch({ background: 'repeating-linear-gradient(135deg, var(--fail) 0 2px, transparent 2px 5px)', boxShadow: 'inset 0 0 0 1px var(--fail)' })}
-                {t.chart.withoutSkill}
-              </span>
-            </div>
+            <div style={{ fontSize: 13, color: 'var(--fg-muted)', marginBottom: 10 }}>{t.chart.sample}</div>
           </figcaption>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-            {sample.map((e) => <EvalRow key={e.name} name={e.name} withSkill={e.with} without={e.without} grown={grown} lang={lang} />)}
+            {domains.map((d, i) => <DomainRow key={d.ids} {...d} max={max} grown={grown} index={i} />)}
           </ul>
-          <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: 0, borderTop: '1px solid var(--line-strong)' }}>
-            <EvalRow name={t.chart.total} withSkill={total.with} without={total.without} grown={grown} strong lang={lang} />
-          </ul>
+          <p style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
+            margin: '8px 0 0', paddingTop: 12, borderTop: '1px solid var(--line-strong)', fontSize: 14, fontWeight: 700,
+          }}>
+            {t.chart.total}
+            <span style={{ fontFamily: 'var(--font-data)', fontSize: 15, color: 'var(--accent-ink)' }}>{principles}</span>
+          </p>
           <p style={{ margin: '16px 0 0', fontSize: 12, color: 'var(--fg-muted)' }}>{t.chart.source}</p>
         </figure>
       </div>

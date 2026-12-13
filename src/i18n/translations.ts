@@ -134,7 +134,7 @@ const es = {
     online: 'En la red',
     phone: 'Teléfono',
     location: 'Ubicación',
-    footerRole: 'Desarrollador Full Stack',
+    footerRole: 'Ingeniero de Software con IA',
   },
   pdf: {
     contact: 'Contacto',
@@ -286,7 +286,7 @@ const en: Translations = {
     online: 'Online',
     phone: 'Phone',
     location: 'Location',
-    footerRole: 'Full Stack Developer',
+    footerRole: 'AI-Native Software Engineer',
   },
   pdf: {
     contact: 'Contact',

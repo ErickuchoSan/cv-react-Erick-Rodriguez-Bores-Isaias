@@ -43,8 +43,8 @@ export const CONTACT = {
 /** `{years}` is replaced with the computed experience, unit included ("3 años" / "3 years"). */
 export const PROFILE = {
   summary: {
-    es: 'Ingeniero de software con {years} de experiencia en sistemas empresariales. En el trabajo destaco C#/.NET 10 + Angular (portal reconstruido y en producción), SQL Server, Python para automatizar procesos y Tauri 2 + Rust (app de escritorio con cifrado AES-256-GCM); en proyectos propios y de clientes, React, Next.js, NestJS, PostgreSQL, Docker y Flutter. Uso la IA como método: mi kit de Claude Code (46 skills de buenas prácticas, hooks y agentes) y 196 principios de código (OWASP Top 10, WCAG 2.2, Core Web Vitals) contra los que reviso cada cambio. Así trabajo con el stack que pida el proyecto y entrego con calidad.',
-    en: 'Software engineer with {years} of experience in enterprise systems. At work I stand out in C#/.NET 10 + Angular (a portal rebuilt and in production), SQL Server, Python for process automation and Tauri 2 + Rust (a desktop app with AES-256-GCM encryption); in my own and client projects, React, Next.js, NestJS, PostgreSQL, Docker and Flutter. AI is my method: my own Claude Code kit (46 best-practice skills, hooks and agents) and 196 code principles (OWASP Top 10, WCAG 2.2, Core Web Vitals) I review every change against. That is how I work in whatever stack a project needs and still deliver quality.',
+    es: 'Ingeniero de software con {years} modernizando sistemas críticos de forma segura, con IA. En un sistema legado en producción bajé los hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos (OAuth2, JWT RS256, SAML 2.0). Como único desarrollador reconstruí un portal de .NET Framework 4.8 + WCF a .NET 10 + Angular 22 y lo puse en producción: ~4.8 M filas migradas, pruebas de 34 a ~1,380 y consulta principal de 9.9 s a 1.95 s. Trabajo con Claude Code, agentes y MCP, y reviso cada cambio contra 196 principios de código. También uso Python, Tauri 2 + Rust, React y Docker.',
+    en: 'Software engineer with {years} modernizing critical systems securely, with AI. On a legacy production system I cut Checkmarx (SAST) findings from 71 to 13, with 0 high (OAuth2, JWT RS256, SAML 2.0). As the sole developer I rebuilt a portal from .NET Framework 4.8 + WCF to .NET 10 + Angular 22 and put it into production: ~4.8M rows migrated, tests from 34 to ~1,380 and the main query from 9.9 s to 1.95 s. I build with Claude Code, agents and MCP, and review every change against 196 code principles. I also use Python, Tauri 2 + Rust, React and Docker.',
   },
   current: {
     es: 'Actualmente como Programador de Auditoría Senior en Grupo Salinas: reconstruí, como único desarrollador, el portal de auditoría y gestión de denuncias con .NET 10, Angular 22 y SQL Server y lo puse en producción, y lidero la remediación de seguridad del sistema legado. En paralelo desarrollo la plataforma Align Designs (freelance) con NestJS 11, Next.js 16, PostgreSQL y Docker, y opero un homelab self-hosted (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
@@ -260,24 +260,28 @@ export const LANGUAGES = [
 
 export const COMPETENCIES = [
   {
-    title: { es: 'Arquitectura Limpia / DDD', en: 'Clean Architecture / DDD' },
-    desc: { es: 'Diseño de soluciones con Clean Architecture y Domain-Driven Design (2 años)', en: 'Solution design with Clean Architecture and Domain-Driven Design (2 years)' },
-  },
-  {
     title: { es: 'Codificación Segura', en: 'Secure Coding' },
     desc: { es: 'Implementación de cifrado AES/RSA, OAuth2, JWT y prácticas de seguridad', en: 'Implementation of AES/RSA encryption, OAuth2, JWT and security practices' },
+  },
+  {
+    title: { es: 'Arquitectura Limpia / DDD', en: 'Clean Architecture / DDD' },
+    desc: { es: 'Diseño de soluciones con Clean Architecture y Domain-Driven Design (2 años)', en: 'Solution design with Clean Architecture and Domain-Driven Design (2 years)' },
   },
   {
     title: { es: 'Optimización SQL', en: 'SQL Optimization' },
     desc: { es: 'Pantallas de un sistema en producción de 1–3 min a menos de 1 min, y consultas de 9.9 s a 1.95 s', en: 'Production screens from 1–3 min to under 1 min, and queries from 9.9 s to 1.95 s' },
   },
   {
-    title: { es: 'Metodología SCRUM', en: 'SCRUM Methodology' },
-    desc: { es: 'Experiencia trabajando con metodologías ágiles: sprints e historias de usuario en Jira', en: 'Experience working with agile methodologies: sprints and user stories in Jira' },
+    title: { es: 'Flujo AI-Assisted', en: 'AI-Assisted Workflow' },
+    desc: { es: 'Kit propio de Claude Code: skills de buenas prácticas por área, hooks que verifican antes de cerrar y cada tarea con implementador y revisor', en: 'My own Claude Code kit: best-practice skills per area, hooks that verify before closing and an implementer plus a reviewer on every task' },
   },
   {
     title: { es: 'Pruebas y QA', en: 'Testing & QA' },
     desc: { es: 'Pruebas unitarias, pruebas de usuario y documentación técnica (Swagger)', en: 'Unit testing, user testing and technical documentation (Swagger)' },
+  },
+  {
+    title: { es: 'Metodología SCRUM', en: 'SCRUM Methodology' },
+    desc: { es: 'Experiencia trabajando con metodologías ágiles: sprints e historias de usuario en Jira', en: 'Experience working with agile methodologies: sprints and user stories in Jira' },
   },
   {
     title: { es: 'Aprendizaje Autodidacta', en: 'Self-Taught Learning' },
@@ -286,10 +290,6 @@ export const COMPETENCIES = [
   {
     title: { es: 'Trabajo en Equipo', en: 'Teamwork' },
     desc: { es: 'Comunicación asertiva, adaptabilidad y colaboración efectiva', en: 'Assertive communication, adaptability and effective collaboration' },
-  },
-  {
-    title: { es: 'Flujo AI-Assisted', en: 'AI-Assisted Workflow' },
-    desc: { es: 'Kit propio de Claude Code: skills de buenas prácticas por área, hooks que verifican antes de cerrar y cada tarea con implementador y revisor', en: 'My own Claude Code kit: best-practice skills per area, hooks that verify before closing and an implementer plus a reviewer on every task' },
   },
 ] as const satisfies readonly { title: Localized; desc: Localized }[];
 

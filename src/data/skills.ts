@@ -11,47 +11,51 @@ import type { Localizable, Localized } from '../i18n/lang';
 import type { YearMonth } from '../lib/format';
 import { CAREER_START } from './cv';
 
-export type SkillCategory = 'backend' | 'frontend' | 'devops' | 'ai';
+export type SkillCategory = 'security' | 'backend' | 'frontend' | 'devops' | 'ai';
 
 /**
- * The most advanced tech used at work, shown first in the web's "Stack" section.
- * Each proof points to a bullet of the current job in `cv.ts`: keep them in sync.
+ * What I solve at work, in order of weight (security, modernization, SQL Server, breadth),
+ * shown first in the web's "Stack" section. Each proof points to a bullet of the current
+ * job in `cv.ts`: keep them in sync.
  */
 export const FEATURED_TECH: readonly { name: string; proof: Localized }[] = [
   {
-    name: 'Tauri 2 + Rust',
-    proof: { es: 'App de escritorio de reconocimiento facial en producción, con cifrado AES-256-GCM en Rust.', en: 'Facial recognition desktop app in production, with AES-256-GCM encryption in Rust.' },
+    name: 'OAuth2 · JWT · SAML 2.0',
+    proof: { es: 'Hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos; app de escritorio en Tauri 2 + Rust con cifrado AES-256-GCM, en producción.', en: 'Checkmarx (SAST) findings from 71 to 13, with 0 high; Tauri 2 + Rust desktop app with AES-256-GCM encryption, in production.' },
   },
   {
     name: '.NET 10 + Angular',
-    proof: { es: 'Portal de auditoría y denuncias reconstruido de punta a punta y en producción: 145 endpoints.', en: 'Audit and complaint portal rebuilt end to end and in production: 145 endpoints.' },
-  },
-  {
-    name: 'Python',
-    proof: { es: 'Automatización de 5+ procesos: ~8 h/semana menos de trabajo manual.', en: 'Automation of 5+ processes: ~8 h/week less manual work.' },
+    proof: { es: 'De .NET Framework 4.8 + WCF a .NET 10 + Angular 22, como único desarrollador y en producción; pruebas de 34 a ~1,380.', en: 'From .NET Framework 4.8 + WCF to .NET 10 + Angular 22, as the sole developer and in production; tests from 34 to ~1,380.' },
   },
   {
     name: 'SQL Server',
     proof: { es: 'Esquema nuevo y migración de ~4.8 M filas; consulta principal de 9.9 s a 1.95 s.', en: 'New schema and a ~4.8M-row migration; main query from 9.9 s to 1.95 s.' },
   },
+  {
+    name: 'Python',
+    proof: { es: 'Automatización de 5+ procesos: ~8 h/semana menos de trabajo manual.', en: 'Automation of 5+ processes: ~8 h/week less manual work.' },
+  },
 ];
 
 /** "Stack" section of the web, one tab per category (tab order = key order). */
 export const WEB_SKILLS: Record<SkillCategory, readonly string[]> = {
+  security: [
+    'OAuth2 / JWT', 'SAML 2.0 / Okta', 'OWASP', 'Checkmarx (SAST)', 'AES / RSA',
+    'SonarQube / SonarCloud', 'Trivy',
+  ],
   backend: [
-    '.NET Core 6/8/10', 'C#', 'SQL Server', 'PostgreSQL', 'Python', 'Rust',
-    'Entity Framework', 'Dapper', 'CQRS / MediatR', 'Stored Procedures', 'REST API', 'Swagger',
-    'Lambda / LINQ', 'Redis', 'Microservices', 'Event-Driven',
+    '.NET Core 6/8/10', 'C#', 'SQL Server', 'Stored Procedures', 'CQRS / MediatR', 'Dapper',
+    'Entity Framework', 'REST API', 'Swagger', 'Lambda / LINQ', 'Microservices', 'Event-Driven',
+    'Python', 'Rust', 'PostgreSQL', 'Redis',
   ],
   frontend: [
-    'React 19', 'Next.js 16', 'TanStack Query', 'React Hook Form', 'Zod',
-    'Framer Motion', 'Vue.js 3', 'Angular 17–22', 'JavaScript ES2024', 'Astro', 'Tauri 2', 'Flutter',
-    'TypeScript 5', 'NestJS 11', 'Tailwind CSS v4', 'Bootstrap 5', 'Chrome Extensions (MV3)',
+    'Angular 17–22', 'TypeScript 5', 'React 19', 'Next.js 16', 'TanStack Query', 'React Hook Form', 'Zod',
+    'Framer Motion', 'Vue.js 3', 'JavaScript ES2024', 'Astro', 'Tauri 2', 'Flutter',
+    'NestJS 11', 'Tailwind CSS v4', 'Bootstrap 5', 'Chrome Extensions (MV3)',
   ],
   devops: [
-    'GitHub / Forgejo Actions', 'CI/CD', 'SonarQube / SonarCloud', 'Docker',
-    'Linux / Ubuntu Server', 'Nginx', 'Cloudflare', 'Tailscale', 'Trivy',
-    'DigitalOcean', 'Git / GitHub', 'OWASP', 'Checkmarx (SAST)', 'SAML 2.0 / Okta', 'SCRUM',
+    'GitHub / Forgejo Actions', 'CI/CD', 'Docker', 'Linux / Ubuntu Server', 'Nginx',
+    'Cloudflare', 'Tailscale', 'DigitalOcean', 'Git / GitHub', 'SCRUM',
   ],
   ai: [
     'Claude Code', 'Skills + Hooks', 'Subagents', 'MCP', 'Evals (LLM-as-judge)',
@@ -75,15 +79,38 @@ const CAREER = CAREER_START;
 
 /** "Technical skills" line of the ATS PDF — the only place that states years per skill. */
 export const ATS_SKILLS: readonly AtsSkill[] = [
+  { name: 'OAuth2 / JWT + Refresh Token Rotation', since: '2024-09' },
+  { name: 'SAML 2.0 (Okta)', since: '2026-10' },
+  { name: 'OWASP Top 10', note: { es: 'aplicado en proyectos', en: 'applied in projects' } },
+  { name: 'Checkmarx — SAST', since: '2026-06' },
+  { name: { es: 'Cifrado AES/RSA', en: 'AES/RSA Encryption' }, since: '2024-05' },
+  { name: 'OTP (bcrypt + SHA-256)', since: '2026-03' },
+  { name: 'CSRF (HMAC-SHA256)', since: '2026-03' },
+  { name: 'Helmet / Security Headers', since: '2026-03' },
   { name: 'C# / .NET Core 6/8/10 · .NET Framework', since: CAREER },
+  { name: { es: 'Arquitectura Limpia / DDD', en: 'Clean Architecture / DDD' }, since: '2024-09' },
+  { name: 'SOLID', since: '2024-09' },
+  { name: 'Dapper · MediatR (CQRS) · FluentValidation · Serilog', since: '2026-07' },
+  { name: 'Entity Framework', since: CAREER },
+  { name: 'REST API', since: CAREER },
+  { name: 'Swagger / OpenAPI', since: '2024-09' },
+  { name: { es: 'Expresiones Lambda / LINQ', en: 'Lambda Expressions / LINQ' }, since: CAREER },
+  { name: 'xUnit · Moq · Testcontainers · Playwright + axe', since: '2026-07' },
+  { name: { es: 'Pruebas Unitarias — Jest + Vitest', en: 'Unit Testing — Jest + Vitest' }, since: '2026-03' },
+  { name: 'Event-Driven Architecture', since: '2026-03' },
+  { name: { es: 'Microservicios', en: 'Microservices' }, since: '2025-09' },
   { name: 'SQL Server / T-SQL', since: CAREER },
   { name: { es: 'Procedimientos Almacenados', en: 'Stored Procedures' }, since: CAREER },
   { name: 'PostgreSQL 15/16', since: '2025-09' },
   { name: 'Redis — Cache', since: '2026-03' },
-  { name: 'Python 3.x', since: '2025-09' },
-  { name: { es: 'Expresiones Lambda / LINQ', en: 'Lambda Expressions / LINQ' }, since: CAREER },
+  { name: 'Prisma ORM', since: '2026-03' },
+  { name: 'Claude Code + MCP (Model Context Protocol) — servidores propios para Jira y Outlook' },
+  { name: { es: 'Ingeniería con IA: skills, hooks, subagentes y evals propios (Claude, Gemini)', en: 'AI engineering: own skills, hooks, subagents and evals (Claude, Gemini)' } },
+  { name: 'Angular 17–22', since: '2025-09' },
+  { name: 'TypeScript 5/6', since: '2025-09' },
   { name: 'React 19', since: '2024-12' },
   { name: 'Next.js 16', since: '2025-10' },
+  { name: 'Python 3.x', since: '2025-09' },
   { name: 'TanStack Query', since: '2026-03' },
   { name: 'React Hook Form + Zod', since: '2026-03' },
   // v4 shipped in Jan 2025; first used on Align Designs.
@@ -91,8 +118,6 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
   { name: 'Framer Motion', since: '2026-03' },
   { name: 'jQuery', since: CAREER },
   { name: 'Vue.js 3', since: '2025-09' },
-  { name: 'Angular 17–22', since: '2025-09' },
-  { name: 'TypeScript 5/6', since: '2025-09' },
   { name: 'JavaScript ES2024', since: CAREER },
   { name: 'Node.js 18/20', since: CAREER },
   { name: 'NestJS 11', since: '2025-10' },
@@ -102,21 +127,6 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
   { name: 'Rust', since: '2026-04' },
   { name: 'Flutter / Dart', note: { es: 'apps propias', en: 'own apps' } },
   { name: { es: 'GSAP / HyperFrames — video por código', en: 'GSAP / HyperFrames — video as code' }, since: '2026-10' },
-  { name: 'REST API', since: CAREER },
-  { name: 'Swagger / OpenAPI', since: '2024-09' },
-  { name: 'Entity Framework', since: CAREER },
-  { name: 'Dapper · MediatR (CQRS) · FluentValidation · Serilog', since: '2026-07' },
-  { name: 'Prisma ORM', since: '2026-03' },
-  { name: 'OAuth2 / JWT + Refresh Token Rotation', since: '2024-09' },
-  { name: 'SAML 2.0 (Okta)', since: '2026-10' },
-  { name: 'OTP (bcrypt + SHA-256)', since: '2026-03' },
-  { name: { es: 'Cifrado AES/RSA', en: 'AES/RSA Encryption' }, since: '2024-05' },
-  { name: 'CSRF (HMAC-SHA256)', since: '2026-03' },
-  { name: 'Helmet / Security Headers', since: '2026-03' },
-  { name: 'Checkmarx — SAST', since: '2026-06' },
-  { name: 'OWASP Top 10', note: { es: 'aplicado en proyectos', en: 'applied in projects' } },
-  { name: { es: 'Pruebas Unitarias — Jest + Vitest', en: 'Unit Testing — Jest + Vitest' }, since: '2026-03' },
-  { name: 'xUnit · Moq · Testcontainers · Playwright + axe', since: '2026-07' },
   { name: 'SonarCloud', since: '2026-03' },
   { name: 'SCRUM', since: '2025-11' },
   { name: 'Docker', since: '2025-09' },
@@ -127,29 +137,23 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
   { name: 'Nginx Proxy Manager / Cloudflare / Tailscale', note: HOMELAB },
   { name: { es: 'Trivy — Escaneo de CVEs', en: 'Trivy — CVE Scanning' }, note: HOMELAB },
   { name: 'Git / GitHub', since: CAREER },
-  { name: 'SOLID', since: '2024-09' },
-  { name: { es: 'Arquitectura Limpia / DDD', en: 'Clean Architecture / DDD' }, since: '2024-09' },
-  { name: 'Event-Driven Architecture', since: '2026-03' },
-  { name: { es: 'Microservicios', en: 'Microservices' }, since: '2025-09' },
   { name: 'pnpm Workspaces — Monorepo', since: '2026-03' },
   { name: 'ApiDog / Postman / Insomnia' },
-  { name: 'Claude Code + MCP (Model Context Protocol) — servidores propios para Jira y Outlook' },
   { name: 'Chrome Extensions (Manifest V3) · Service Workers · Jira Server REST API · JQL · Okta SSO/MFA', note: { es: 'extensión interna en producción', en: 'internal extension in production' } },
-  { name: { es: 'Ingeniería con IA: skills, hooks, subagentes y evals propios (Claude, Gemini)', en: 'AI engineering: own skills, hooks, subagents and evals (Claude, Gemini)' } },
 ];
 
 /** Sidebar pills of the one-page visual PDF. Keep it at 12 so the page doesn't overflow. */
 export const CORE_SKILLS: readonly Localizable[] = [
+  'OAuth2 / JWT / SAML',
+  'OWASP · SAST',
+  { es: 'Cifrado AES / RSA', en: 'AES / RSA Encryption' },
   'C# / .NET Core 6/8/10',
   'Angular 17–22',
+  'Clean Arch / CQRS',
   'SQL Server / T-SQL',
-  'Python',
+  { es: 'Migración de datos', en: 'Data migration' },
+  'Claude Code + MCP',
   'Tauri 2 + Rust',
-  'TypeScript 5/6',
-  'React 19 / Next.js 16',
-  'Entity Framework',
-  'OAuth2 / JWT',
-  { es: 'Cifrado AES / RSA', en: 'AES / RSA Encryption' },
-  'Docker',
-  'SOLID / Clean Arch',
+  'Python',
+  'React / TypeScript',
 ];

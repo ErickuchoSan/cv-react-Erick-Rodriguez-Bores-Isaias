@@ -302,9 +302,9 @@ export const HERO_STACK = ['.NET', 'React', 'PostgreSQL', 'Docker', 'NestJS'] as
 export const TERMINAL_STACK = ['.NET Core 10', 'React 19 · Next.js 16', 'PostgreSQL · SQL Server', 'NestJS 11 · Docker'] as const;
 
 export const CLAUDE_ENGINEERING = {
-  // Kit facts counted on 2026-12-12 (git log + file listing); the case study is PROJECTS 'claude-code-kit'.
+  // Kit facts counted on 2026-12-12 (git log + file listing; skills recounted 2026-12-14); the case study is PROJECTS 'claude-code-kit'.
   capabilities: [
-    { title: 'Skill Engineering', desc: { es: '46 skills propias: 45 rúbricas de expertos con principios de ID estable y una fábrica que investiga en fuentes primarias antes de escribir una nueva.', en: '46 skills of my own: 45 expert rubrics with stable-ID principles, plus a factory skill that checks primary sources before writing a new one.' } },
+    { title: 'Skill Engineering', desc: { es: '56 skills propias: expertos por área con principios de ID estable, una fábrica que investiga en fuentes primarias antes de escribir uno nuevo y un enrutador que elige cuál usar.', en: '56 skills of my own: per-area experts with stable-ID principles, a factory skill that checks primary sources before writing a new one and a router that picks which to use.' } },
     { title: 'Code Principles', desc: { es: 'Escribo y reviso contra 196 principios con ID estable (SEC-003, DB-007…): la revisión cita una regla concreta, no una opinión, y el agente carga solo los dominios que toca.', en: 'I write and review against 196 principles with stable IDs (SEC-003, DB-007…): a review cites a concrete rule, not an opinion, and the agent loads only the domains it touches.' } },
     { title: 'Hook Guardrails', desc: { es: 'Hooks en 8 eventos: bloquean comandos prohibidos y frenan el "listo" sin verificación. Falsas alarmas de 237 a 31 sobre 8,567 prompts reales.', en: 'Hooks on 8 events: they block forbidden commands and stop a "done" without verification. False alarms from 237 to 31 over 8,567 real prompts.' } },
     { title: 'Agent Orchestration', desc: { es: 'Implementador + revisor por tarea, plan revisado en contexto limpio y modelo por tarea: chico para lo mecánico, grande para la revisión final.', en: 'Implementer + reviewer per task, plans reviewed in a fresh context and a model per task: small for mechanical work, large for the final review.' } },
@@ -318,7 +318,7 @@ export const CLAUDE_ENGINEERING = {
    * knowing how to use them matters, not how many.
    */
   evidence: [
-    { value: '46', label: { es: 'skills propias', en: 'skills of my own' }, basis: { es: '45 son rúbricas de buenas prácticas por área', en: '45 are best-practice rubrics, one per area' } },
+    { value: '56', label: { es: 'skills propias', en: 'skills of my own' }, basis: { es: 'más 17 enrutadores, uno por área', en: 'plus 17 routers, one per area' } },
     { value: '237 → 31', label: { es: 'falsas alarmas de los hooks', en: 'hook false alarms' }, basis: { es: 'sobre 8,567 prompts reales', en: 'over 8,567 real prompts' } },
     { value: '1,915', label: { es: 'pruebas automatizadas', en: 'automated tests' }, basis: { es: 'del kit y su instalador', en: 'for the kit and its installer' } },
     { value: '~980', label: { es: 'commits en 7 semanas', en: 'commits in 7 weeks' }, basis: { es: 'según el git log', en: 'per the git log' } },

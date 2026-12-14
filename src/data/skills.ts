@@ -25,7 +25,7 @@ export const FEATURED_TECH: readonly { name: string; proof: Localized }[] = [
   },
   {
     name: '.NET 10 + Angular',
-    proof: { es: 'De .NET Framework 4.8 + WCF a .NET 10 + Angular 22, como único desarrollador y en producción; pruebas de 34 a casi 1,000.', en: 'From .NET Framework 4.8 + WCF to .NET 10 + Angular 22, as the sole developer and in production; tests from 34 to nearly 1,000.' },
+    proof: { es: 'De .NET Framework 4.8 + WCF a .NET 10 + Angular 22, como único desarrollador y en producción; pruebas de 34 a más de 1,000.', en: 'From .NET Framework 4.8 + WCF to .NET 10 + Angular 22, as the sole developer and in production; tests from 34 to more than 1,000.' },
   },
   {
     name: 'SQL Server',

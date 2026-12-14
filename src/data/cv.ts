@@ -187,12 +187,12 @@ export const JOBS = [
         en: 'Cut the rehearsed database package from 10.1 to ~2 min and caught 18 deployment defects in rehearsal, before production.',
       },
       {
-        es: 'Diseñé y apliqué en producción la corrección de datos: 110 scripts en 3 ventanas de cambio y 1,143 casos de prueba retirados con 10,375 filas dependientes en 49 tablas, con respaldo para reverso y validación por consulta.',
-        en: 'Designed and applied the data correction in production: 110 scripts across 3 change windows and 1,143 test cases removed along with 10,375 dependent rows in 49 tables, with a rollback backup and query-based validation.',
+        es: 'Corrección de datos en producción tras la migración: 110 scripts; 1,143 casos de prueba retirados con 10,375 filas dependientes en 49 tablas, con respaldo para reverso y validación por consulta.',
+        en: 'Data correction in production after the migration: 110 scripts; 1,143 test cases removed along with 10,375 dependent rows in 49 tables, with a rollback backup and query-based validation.',
       },
       {
-        es: 'Puse la app de reconocimiento facial en producción (v1.0, jun-2026) tras Checkmarx (13 › 4 hallazgos; los 4 restantes, cerrados como no explotables con evidencia) y una revisión manual de código del equipo de seguridad; decisiones documentadas en 17 ADR.',
-        en: 'Put the facial recognition app into production (v1.0, Jun 2026) after Checkmarx (13 › 4 findings; the remaining 4 closed as non-exploitable with evidence) and a manual code review by the security team; decisions documented in 17 ADRs.',
+        es: 'Puse la app de reconocimiento facial en producción (v1.0, jun-2026). En su revisión de seguridad con Checkmarx corregí 9 de 13 hallazgos y documenté los 4 restantes como no explotables, con evidencia; decisiones documentadas en 17 ADR.',
+        en: 'Put the facial recognition app into production (v1.0, Jun 2026). In its Checkmarx security review I fixed 9 of 13 findings and documented the remaining 4 as non-exploitable, with evidence; decisions documented in 17 ADRs.',
       },
       {
         es: 'Publiqué 51 versiones de la extensión en unas cuatro semanas, con un actualizador de un doble clic y 614 pruebas automatizadas que frenan la compilación si fallan; el guardado en Jira bajó de 10–20 s a ~1–2 s.',

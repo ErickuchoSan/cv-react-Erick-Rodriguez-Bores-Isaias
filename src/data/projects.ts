@@ -131,8 +131,8 @@ export const PROJECTS = [
     kind: { es: 'Ingeniería con IA · Herramientas', en: 'AI engineering · Tooling' },
     tagline: 'Skills · Agents · Hooks · Code principles',
     description: {
-      es: 'Kit propio de Claude Code: 46 skills de buenas prácticas por área, código revisado contra 196 principios con ID, hooks que verifican antes de cerrar e instalador reproducible.',
-      en: 'My own Claude Code kit: 46 best-practice skills per area, code reviewed against 196 principles with IDs, hooks that verify before closing and a reproducible installer.',
+      es: 'Kit propio de Claude Code: 56 skills de buenas prácticas por área, código revisado contra 196 principios con ID, hooks que verifican antes de cerrar e instalador reproducible.',
+      en: 'My own Claude Code kit: 56 best-practice skills per area, code reviewed against 196 principles with IDs, hooks that verify before closing and a reproducible installer.',
     },
     problem: {
       es: 'Un asistente de IA sin reglas repite errores, inventa cifras y declara "listo" sin probar nada. Quería que trabajara con las buenas prácticas de cada área, que lo que no debe pasar no dependa de su memoria y que el mismo flujo funcione en cualquier máquina y para cualquier oficio.',
@@ -140,8 +140,8 @@ export const PROJECTS = [
     },
     solution: [
       {
-        es: 'Escribí 46 skills propias: 45 rúbricas de expertos (código, seguridad, datos, UX, infraestructura, video, contabilidad…) con principios de ID estable, y una fábrica que investiga contra fuentes primarias y verifica cada dato antes de escribir una skill nueva.',
-        en: 'Wrote 46 skills of my own: 45 expert rubrics (code, security, data, UX, infrastructure, video, accounting…) with stable-ID principles, plus a factory skill that researches primary sources and verifies every fact before writing a new skill.',
+        es: 'Escribí 56 skills propias: expertos por área (código, seguridad, datos, UX, infraestructura, video, contabilidad…) con principios de ID estable, una fábrica que investiga contra fuentes primarias y verifica cada dato antes de escribir una skill nueva, y un enrutador que elige cuál usar en cada pedido.',
+        en: 'Wrote 56 skills of my own: per-area experts (code, security, data, UX, infrastructure, video, accounting…) with stable-ID principles, a factory skill that researches primary sources and verifies every fact before writing a new skill, and a router that picks which to use for each request.',
       },
       {
         es: 'El código se escribe y se revisa contra 196 principios de diseño con ID estable, severidad y excepciones válidas (fundamentos, arquitectura, datos, APIs, seguridad OWASP 2025, frontend y WCAG 2.2, performance, testing, infraestructura e IA). Cada tarea carga solo los dominios que toca y la revisión cita la regla (SEC-003, DB-007…).',
@@ -196,7 +196,7 @@ export const PROJECTS = [
     },
     metrics: [
       { value: '196', label: { es: 'Principios de código con ID', en: 'Code principles with IDs' } },
-      { value: '46', label: { es: 'Skills propias', en: 'Skills of my own' } },
+      { value: '56', label: { es: 'Skills propias', en: 'Skills of my own' } },
       { value: '~980', label: { es: 'Commits en 7 semanas', en: 'Commits in 7 weeks' } },
     ],
     role: {

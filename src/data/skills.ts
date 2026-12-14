@@ -21,19 +21,19 @@ export type SkillCategory = 'security' | 'backend' | 'frontend' | 'devops' | 'ai
 export const FEATURED_TECH: readonly { name: string; proof: Localized }[] = [
   {
     name: 'OAuth2 · JWT · SAML 2.0',
-    proof: { es: 'Hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos; app de escritorio en Tauri 2 + Rust con cifrado AES-256-GCM, en producción.', en: 'Checkmarx (SAST) findings from 71 to 13, with 0 high; Tauri 2 + Rust desktop app with AES-256-GCM encryption, in production.' },
+    proof: { es: 'Hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos; app de escritorio en Tauri 2 en producción, con cifrado AES-256-GCM en el backend.', en: 'Checkmarx (SAST) findings from 71 to 13, with 0 high; Tauri 2 desktop app in production, with AES-256-GCM encryption on the backend.' },
   },
   {
     name: '.NET 10 + Angular',
-    proof: { es: 'De .NET Framework 4.8 + WCF a .NET 10 + Angular 22, como único desarrollador y en producción; pruebas de 34 a ~1,380.', en: 'From .NET Framework 4.8 + WCF to .NET 10 + Angular 22, as the sole developer and in production; tests from 34 to ~1,380.' },
+    proof: { es: 'De .NET Framework 4.8 + WCF a .NET 10 + Angular 22, como único desarrollador y en producción; pruebas de 34 a casi 1,000.', en: 'From .NET Framework 4.8 + WCF to .NET 10 + Angular 22, as the sole developer and in production; tests from 34 to nearly 1,000.' },
   },
   {
     name: 'SQL Server',
-    proof: { es: 'Esquema nuevo y migración de ~4.8 M filas; consulta principal de 9.9 s a 1.95 s.', en: 'New schema and a ~4.8M-row migration; main query from 9.9 s to 1.95 s.' },
+    proof: { es: 'Esquema nuevo y migración de ~2.8 M filas; consulta principal de 9.9 s a 1.95 s.', en: 'New schema and a ~2.8M-row migration; main query from 9.9 s to 1.95 s.' },
   },
   {
     name: 'Python',
-    proof: { es: 'Automatización de 5+ procesos: ~8 h/semana menos de trabajo manual.', en: 'Automation of 5+ processes: ~8 h/week less manual work.' },
+    proof: { es: 'Automaticé 3 procesos y creé 2 herramientas de línea de comandos; el alta de empleados retoma desde el paso que falló.', en: 'Automated 3 processes and built 2 command-line tools; employee onboarding resumes from the step that failed.' },
   },
 ];
 
@@ -139,7 +139,7 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
   { name: 'Git / GitHub', since: CAREER },
   { name: 'pnpm Workspaces — Monorepo', since: '2026-03' },
   { name: 'ApiDog / Postman / Insomnia' },
-  { name: 'Chrome Extensions (Manifest V3) · Service Workers · Jira Server REST API · JQL · Okta SSO/MFA', note: { es: 'extensión interna en producción', en: 'internal extension in production' } },
+  { name: 'Chrome Extensions (Manifest V3) · Service Workers · Jira Server REST API · JQL · Okta SSO/MFA', note: { es: 'extensión interna que usa el equipo', en: 'internal extension used by the team' } },
 ];
 
 /** Sidebar pills of the one-page visual PDF. Keep it at 12 so the page doesn't overflow. */
@@ -153,7 +153,7 @@ export const CORE_SKILLS: readonly Localizable[] = [
   'SQL Server / T-SQL',
   { es: 'Migración de datos', en: 'Data migration' },
   'Claude Code + MCP',
-  'Tauri 2 + Rust',
+  'Tauri 2',
   'Python',
   'React / TypeScript',
 ];

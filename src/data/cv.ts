@@ -43,8 +43,8 @@ export const CONTACT = {
 /** `{years}` is replaced with the computed experience, unit included ("3 años" / "3 years"). */
 export const PROFILE = {
   summary: {
-    es: 'Ingeniero de software con {years} modernizando sistemas críticos de forma segura, con IA. En un sistema legado en producción bajé los hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos (OAuth2, JWT RS256, SAML 2.0). Como único desarrollador reconstruí un portal de .NET Framework 4.8 + WCF a .NET 10 + Angular 22 y lo puse en producción: ~4.8 M filas migradas, pruebas de 34 a ~1,380 y consulta principal de 9.9 s a 1.95 s. Trabajo con Claude Code, agentes y MCP, y reviso cada cambio contra 196 principios de código. También uso Python, Tauri 2 + Rust, React y Docker.',
-    en: 'Software engineer with {years} modernizing critical systems securely, with AI. On a legacy production system I cut Checkmarx (SAST) findings from 71 to 13, with 0 high (OAuth2, JWT RS256, SAML 2.0). As the sole developer I rebuilt a portal from .NET Framework 4.8 + WCF to .NET 10 + Angular 22 and put it into production: ~4.8M rows migrated, tests from 34 to ~1,380 and the main query from 9.9 s to 1.95 s. I build with Claude Code, agents and MCP, and review every change against 196 code principles. I also use Python, Tauri 2 + Rust, React and Docker.',
+    es: 'Ingeniero de software con {years} modernizando sistemas críticos de forma segura, con IA. En un sistema legado en producción bajé los hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos (OAuth2, JWT RS256, SAML 2.0). Como único desarrollador reconstruí un portal de .NET Framework 4.8 + WCF a .NET 10 + Angular 22 y lo puse en producción: ~2.8 M filas migradas, pruebas de 34 a casi 1,000 y consulta principal de 9.9 s a 1.95 s. Trabajo con Claude Code, agentes y MCP, y reviso cada cambio contra 196 principios de código. También uso Python, Tauri 2, React y Docker.',
+    en: 'Software engineer with {years} modernizing critical systems securely, with AI. On a legacy production system I cut Checkmarx (SAST) findings from 71 to 13, with 0 high (OAuth2, JWT RS256, SAML 2.0). As the sole developer I rebuilt a portal from .NET Framework 4.8 + WCF to .NET 10 + Angular 22 and put it into production: ~2.8M rows migrated, tests from 34 to nearly 1,000 and the main query from 9.9 s to 1.95 s. I build with Claude Code, agents and MCP, and review every change against 196 code principles. I also use Python, Tauri 2, React and Docker.',
   },
   current: {
     es: 'Actualmente como Programador de Auditoría Senior en Grupo Salinas: reconstruí, como único desarrollador, el portal de auditoría y gestión de denuncias con .NET 10, Angular 22 y SQL Server y lo puse en producción, y lidero la remediación de seguridad del sistema legado. En paralelo desarrollo la plataforma Align Designs (freelance) con NestJS 11, Next.js 16, PostgreSQL y Docker, y opero un homelab self-hosted (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
@@ -59,13 +59,12 @@ export const PROFILE = {
 
 /** Headline numbers reused by the stats strip, the hero terminal and the Align Designs case study. */
 export const METRICS = {
-  automatedTests: '~1,380',
-  rowsMigrated: '4.8M',
-  portalEndpoints: 145,
+  automatedTests: '~1,000',
+  rowsMigrated: '2.8M',
+  portalEndpoints: 151,
   sastFindings: '71 → 13',
   /** Align Designs: 47 unit test files + 19 E2E specs. */
   testSuites: '66',
-  weeklyHoursSaved: '8h',
 } as const;
 
 export interface Bullet extends Localized {
@@ -109,20 +108,20 @@ export const JOBS = [
     functions: [
       {
         highlight: true,
-        es: 'Reconstruí de punta a punta, como único desarrollador, el portal de auditoría y gestión de denuncias del área, y lo puse en producción. El sistema anterior (.NET Framework 4.8 + WCF + jQuery) se había creado clonando otro sistema y arrastraba tablas, columnas, métodos y pantallas que nunca se usaron. El nuevo usa .NET 10 + Angular 22 + SQL Server, con Clean Architecture, CQRS y Dapper: 145 endpoints, 134 handlers CQRS y 63 validadores; 55 componentes Angular, todos con OnPush.',
-        en: 'Rebuilt end to end, as the sole developer, the department’s audit and complaint-management portal, and put it into production. The previous system (.NET Framework 4.8 + WCF + jQuery) had been created by cloning another system and carried tables, columns, methods and screens that were never used. The new one runs on .NET 10 + Angular 22 + SQL Server, with Clean Architecture, CQRS and Dapper: 145 endpoints, 134 CQRS handlers and 63 validators; 55 Angular components, all OnPush.',
+        es: 'Reconstruí de punta a punta, como único desarrollador, el portal de auditoría y gestión de denuncias del área, y lo puse en producción. El sistema anterior (.NET Framework 4.8 + WCF + jQuery) se había creado clonando otro sistema y arrastraba tablas, columnas, métodos y pantallas que nunca se usaron. El nuevo usa .NET 10 + Angular 22 + SQL Server, con Clean Architecture, CQRS y Dapper: 151 endpoints, 134 handlers CQRS y 63 validadores; 66 componentes Angular, todos con OnPush.',
+        en: 'Rebuilt end to end, as the sole developer, the department’s audit and complaint-management portal, and put it into production. The previous system (.NET Framework 4.8 + WCF + jQuery) had been created by cloning another system and carried tables, columns, methods and screens that were never used. The new one runs on .NET 10 + Angular 22 + SQL Server, with Clean Architecture, CQRS and Dapper: 151 endpoints, 134 CQRS handlers and 63 validators; 66 Angular components, all OnPush.',
       },
       {
-        es: 'Diseñé el nuevo esquema, con 108 procedimientos, y la migración de ~4.8 millones de filas de 201 tablas: retiré 112 tablas, 234 columnas y 134 procedimientos sin uso. Dejé 0 tablas sin llave primaria (antes 31), 71 restricciones CHECK y 0 vistas heredadas (antes 244). El ensayo completo corre en ~7 minutos.',
-        en: 'Designed the new schema, with 108 procedures, and the migration of ~4.8 million rows from 201 tables: I removed 112 tables, 234 columns and 134 procedures that were never used. I left 0 tables without a primary key (31 before), 71 CHECK constraints and 0 legacy views (244 before). The full rehearsal runs in ~7 minutes.',
+        es: 'Diseñé el nuevo esquema, con 108 procedimientos, y la migración de 201 tablas (4.9 M filas de origen, 2.8 M migradas): retiré 112 tablas, 234 columnas y 134 procedimientos sin uso. Dejé 0 tablas sin llave primaria (antes 31), 71 restricciones CHECK y 0 vistas heredadas (antes 244). El ensayo completo corre en ~2 minutos.',
+        en: 'Designed the new schema, with 108 procedures, and the migration of 201 tables (4.9M source rows, 2.8M migrated): I removed 112 tables, 234 columns and 134 procedures that were never used. I left 0 tables without a primary key (31 before), 71 CHECK constraints and 0 legacy views (244 before). The full rehearsal runs in ~2 minutes.',
       },
       {
         es: 'Integré al portal un módulo de documentación: cada pantalla tiene su guía de uso (qué hace y qué hacer), y hay diagramas entidad-relación interactivos y exportables. Así los usuarios ya no dependen de capacitación verbal.',
         en: 'Built a documentation module into the portal: every screen has its user guide (what it does and what the user must do), plus interactive, exportable entity-relationship diagrams. Users no longer depend on verbal training.',
       },
       {
-        es: 'Desarrollé la API en .NET 10 que integra el portal con el sistema de denuncias del grupo financiero a través de su API gateway (JWT RS256, OAuth2), y reimplementé su cifrado híbrido RSA-OAEP + AES-256 + HMAC-SHA256, compatible byte a byte con el componente anterior.',
-        en: 'Built the .NET 10 API that connects the portal to the financial group’s complaint system through its API gateway (JWT RS256, OAuth2), and reimplemented its hybrid RSA-OAEP + AES-256 + HMAC-SHA256 encryption, byte-for-byte compatible with the legacy component.',
+        es: 'Desarrollé la API en .NET 10 que integra el portal con el sistema de denuncias del grupo financiero a través de su API gateway (JWT RS256, OAuth2), y reimplementé su cifrado (RSA-OAEP para datos personales; AES-256 + HMAC-SHA256 para texto libre), compatible con el componente anterior.',
+        en: 'Built the .NET 10 API that connects the portal to the financial group’s complaint system through its API gateway (JWT RS256, OAuth2), and reimplemented its encryption (RSA-OAEP for personal data; AES-256 + HMAC-SHA256 for free text), compatible with the legacy component.',
       },
       {
         es: 'Implementé autorización por expediente validada en el servidor en cada petición: solo el equipo del caso accede, con 5 roles, JWT, límite de peticiones, HSTS/CSP y bitácora de cada escritura.',
@@ -135,8 +134,8 @@ export const JOBS = [
       },
       {
         highlight: true,
-        es: 'Creé una extensión de Chrome/Edge (JavaScript, Manifest V3) para el trabajo diario en Jira Server: empezó como herramienta personal y el equipo de TI la adoptó formalmente en julio de 2026 (en producción desde agosto). Reúne consulta, edición en línea, creación en tanda, paso al sprint y recordatorios de higiene del trabajo.',
-        en: 'Created a Chrome/Edge extension (JavaScript, Manifest V3) for daily work in Jira Server: it started as a personal tool and the IT team formally adopted it in July 2026 (in production since August). It brings together search, inline editing, batch creation, sprint planning and work-hygiene reminders.',
+        es: 'Creé una extensión de Chrome/Edge (JavaScript, Manifest V3) para el trabajo diario en Jira Server: empezó como herramienta personal, la presenté a los líderes y a TI en agosto de 2026 y la usa el equipo. Reúne consulta, edición en línea, creación en tanda, paso al sprint y recordatorios de higiene del trabajo.',
+        en: 'Created a Chrome/Edge extension (JavaScript, Manifest V3) for daily work in Jira Server: it started as a personal tool; I presented it to the leads and IT in August 2026, and the team uses it. It brings together search, inline editing, batch creation, sprint planning and work-hygiene reminders.',
       },
       {
         es: 'Construí un servidor MCP en Node.js con 20 herramientas para que Claude Code consulte y actualice Jira con la sesión SSO (Okta) del navegador como proxy, sin credenciales extra, y otro de 14 en Python para Outlook.',
@@ -147,20 +146,20 @@ export const JOBS = [
         en: 'I build with Claude Code (my own skills, agents and hooks, plus the Jira MCP for user stories); the workflow blocks accidental edits to the live system and checks every figure against the database.',
       },
       {
-        es: 'Automaticé 5+ procesos repetitivos con Python 3.10+ (pandas, pywin32/COM, pyodbc, Selenium): ingesta desde Outlook, extracción Excel, generación SQL transaccional y portales web internos, ~8 h/semana menos de trabajo manual. El alta de empleados corre en un pipeline de 7 pasos (aprobación con SSO, extracción desde Outlook, Selenium, pandas, registro en el sistema y correo de bienvenida) que retoma desde el paso que falló.',
-        en: 'Automated 5+ repetitive processes with Python 3.10+ (pandas, pywin32/COM, pyodbc, Selenium): Outlook ingestion, Excel extraction, transactional SQL generation and internal web portals, ~8 h/week less manual work. Employee onboarding runs as a 7-step pipeline (SSO approval, Outlook extraction, Selenium, pandas, system registration and welcome email) that resumes from the step that failed.',
+        es: 'Automaticé 3 procesos repetitivos y creé 2 herramientas de línea de comandos con Python 3.10+ (pandas, pywin32/COM, pyodbc, Selenium): ingesta desde Outlook, extracción Excel, generación de SQL y portales web internos. El alta de empleados corre en un pipeline (aprobación con SSO, extracción desde Outlook, Selenium, pandas, registro en el sistema y correo de bienvenida) que retoma desde el paso que falló.',
+        en: 'Automated 3 repetitive processes and built 2 command-line tools with Python 3.10+ (pandas, pywin32/COM, pyodbc, Selenium): Outlook ingestion, Excel extraction, SQL generation and internal web portals. Employee onboarding runs as a pipeline (SSO approval, Outlook extraction, Selenium, pandas, system registration and welcome email) that resumes from the step that failed.',
       },
       {
         es: 'Desarrollé APIs REST con .NET Core 6 (OAuth2, JWT, Swagger, Postman/Insomnia), entre ellas desde cero la API v2 del sistema de denuncias (6 endpoints principales), y frontend responsivo con HTML, JavaScript y Bootstrap.',
         en: 'Built REST APIs with .NET Core 6 (OAuth2, JWT, Swagger, Postman/Insomnia), including the complaint system’s v2 API from scratch (6 core endpoints), and responsive frontends with HTML, JavaScript and Bootstrap.',
       },
       {
-        es: 'Diseñé y desarrollé aplicación de escritorio Windows (Tauri 2.x + React 19 + TypeScript), con backend ASP.NET .NET 10 en IIS y autenticación por OTP, para el área de fraudes: reconocimiento facial contra tres bases internas (general, listas rojas, empleados) vía la API de identidad digital del grupo. En el cliente, cifrado AES-256-GCM en Rust para las imágenes biométricas en tránsito y descifrado RSA-OAEP SHA-256 de los IDs retornados.',
-        en: 'Designed and developed a Windows desktop application (Tauri 2.x + React 19 + TypeScript), with an ASP.NET .NET 10 backend on IIS and OTP authentication, for the fraud team: facial recognition against three internal databases (general, blacklists, employees) via the group’s digital identity API. On the client, AES-256-GCM encryption in Rust for biometric images in transit and RSA-OAEP SHA-256 decryption of returned IDs.',
+        es: 'Diseñé y desarrollé aplicación de escritorio Windows (Tauri 2.x + React 19 + TypeScript), con backend ASP.NET .NET 10 en IIS y autenticación por OTP, para el área de fraudes: reconocimiento facial contra tres bases internas (general, listas rojas, empleados) vía la API de identidad digital del grupo. En el backend, cifrado AES-256-GCM de las imágenes en tránsito y descifrado RSA-OAEP SHA-256 de los IDs; las llaves nunca salen del servidor.',
+        en: 'Designed and developed a Windows desktop application (Tauri 2.x + React 19 + TypeScript), with an ASP.NET .NET 10 backend on IIS and OTP authentication, for the fraud team: facial recognition against three internal databases (general, blacklists, employees) via the group’s digital identity API. On the backend, AES-256-GCM encryption of images in transit and RSA-OAEP SHA-256 decryption of the IDs; the keys never leave the server.',
       },
       {
-        es: 'Produje con código un video de capacitación de 13 minutos: guion de 26 escenas, narración TTS (Gemini), capturas automatizadas con Playwright y subtítulos sincronizados por palabra, renderizado con HTML + GSAP y ffmpeg.',
-        en: 'Produced a 13-minute training video in code: a 26-scene script, TTS narration (Gemini), automated Playwright screenshots and word-synced subtitles, rendered with HTML + GSAP and ffmpeg.',
+        es: 'Produje con código un video de capacitación de 13 minutos: 26 escenas HTML + GSAP sobre capturas reales, narración TTS (Gemini) verificada por transcripción y render con ffmpeg.',
+        en: 'Produced a 13-minute training video in code: 26 HTML + GSAP scenes over real screenshots, TTS narration (Gemini) verified by transcription, rendered with ffmpeg.',
       },
       {
         es: 'Mantengo el sitio corporativo bilingüe de una firma del grupo (Astro 7, Tailwind 4, TypeScript, Vitest + Playwright). Después de actualizar el servidor, el recorrido automatizado de 193 páginas dio 0 recursos con error; quedó con TLS 1.3 + HTTP/2 y con análisis de CVEs de Node.',
@@ -170,13 +169,13 @@ export const JOBS = [
     achievements: [
       {
         highlight: true,
-        es: 'Optimicé de punta a punta el sistema legado en producción (frontend, backend y base de datos): pantallas que tardaban de 1 a 3 minutos en cargar ahora cargan en menos de 1 minuto, y la optimización de procedimientos almacenados bajó 40% el tiempo de las consultas críticas.',
-        en: 'Optimized the legacy production system end to end (frontend, backend and database): screens that took 1 to 3 minutes to load now load in under 1 minute, and stored procedure optimization cut critical query time by 40%.',
+        es: 'Optimicé de punta a punta el sistema legado en producción (frontend, backend y base de datos), con foco en la carga de pantallas y en los procedimientos almacenados de las consultas críticas.',
+        en: 'Optimized the legacy production system end to end (frontend, backend and database), focusing on screen load times and the stored procedures behind critical queries.',
       },
       {
         highlight: true,
-        es: 'Subí las pruebas automatizadas del portal de 34 a ~1,380: xUnit, Vitest, Playwright + axe e integración contra SQL Server real con Testcontainers.',
-        en: 'Grew the portal’s automated tests from 34 to ~1,380: xUnit, Vitest, Playwright + axe and integration tests against a real SQL Server with Testcontainers.',
+        es: 'Subí las pruebas automatizadas del portal de 34 a casi 1,000: xUnit, Vitest, Playwright + axe e integración contra SQL Server real con Testcontainers.',
+        en: 'Grew the portal’s automated tests from 34 to nearly 1,000: xUnit, Vitest, Playwright + axe and integration tests against a real SQL Server with Testcontainers.',
       },
       {
         es: 'Bajé la consulta principal de la API del portal de 9.9 s a 1.95 s (95% menos lecturas lógicas, salida idéntica) y eliminé un N+1 de ~110 viajes a la base dentro de una transacción.',
@@ -195,8 +194,8 @@ export const JOBS = [
         en: 'Put the facial recognition app into production (v1.0, Jun 2026). In its Checkmarx security review I fixed 9 of 13 findings and documented the remaining 4 as non-exploitable, with evidence; decisions documented in 17 ADRs.',
       },
       {
-        es: 'Publiqué 51 versiones de la extensión en unas cuatro semanas, con un actualizador de un doble clic y 614 pruebas automatizadas que frenan la compilación si fallan; el guardado en Jira bajó de 10–20 s a ~1–2 s.',
-        en: 'Shipped 51 versions of the extension in about four weeks, with a one-double-click updater and 614 automated tests that stop the build when they fail; saving to Jira dropped from 10–20 s to ~1–2 s.',
+        es: 'Publiqué 76 versiones de la extensión en unas 14 semanas, con un actualizador de un doble clic y 1,358 pruebas automatizadas que frenan la compilación si fallan; el guardado en Jira bajó de 10–20 s a ~1–2 s.',
+        en: 'Shipped 76 versions of the extension in about 14 weeks, with a one-double-click updater and 1,358 automated tests that stop the build when they fail; saving to Jira dropped from 10–20 s to ~1–2 s.',
       },
     ],
   },
@@ -269,7 +268,7 @@ export const COMPETENCIES = [
   },
   {
     title: { es: 'Optimización SQL', en: 'SQL Optimization' },
-    desc: { es: 'Pantallas de un sistema en producción de 1–3 min a menos de 1 min, y consultas de 9.9 s a 1.95 s', en: 'Production screens from 1–3 min to under 1 min, and queries from 9.9 s to 1.95 s' },
+    desc: { es: 'Consultas de 9.9 s a 1.95 s (95 % menos lecturas lógicas)', en: 'Queries from 9.9 s to 1.95 s (95% fewer logical reads)' },
   },
   {
     title: { es: 'Flujo AI-Assisted', en: 'AI-Assisted Workflow' },
@@ -297,7 +296,7 @@ export const COMPETENCIES = [
 export const STATS = [
   { value: METRICS.automatedTests, label: { es: 'Pruebas automatizadas', en: 'Automated tests' } },
   { value: METRICS.rowsMigrated, label: { es: 'Filas migradas', en: 'Rows migrated' } },
-  { value: METRICS.weeklyHoursSaved, label: { es: 'Horas/semana ahorradas', en: 'Hours/week saved' } },
+  { value: METRICS.sastFindings, label: { es: 'Hallazgos SAST', en: 'SAST findings' } },
 ] as const satisfies readonly { value: string; label: Localized }[];
 
 /** Tech strip in the hero. */

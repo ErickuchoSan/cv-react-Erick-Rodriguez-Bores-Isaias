@@ -43,8 +43,8 @@ export const CONTACT = {
 /** `{years}` is replaced with the computed experience, unit included ("3 años" / "3 years"). */
 export const PROFILE = {
   summary: {
-    es: 'Ingeniero de software con {years} modernizando sistemas críticos de forma segura, con IA. En un sistema legado en producción bajé los hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos (OAuth2, JWT RS256, SAML 2.0). Como único desarrollador reconstruí un portal de .NET Framework 4.8 + WCF a .NET 10 + Angular 22 y lo puse en producción: ~2.8 M filas migradas, pruebas de 34 a casi 1,000 y consulta principal de 9.9 s a 1.95 s. Trabajo con Claude Code, agentes y MCP, y reviso cada cambio contra 196 principios de código. También uso Python, Tauri 2, React y Docker.',
-    en: 'Software engineer with {years} modernizing critical systems securely, with AI. On a legacy production system I cut Checkmarx (SAST) findings from 71 to 13, with 0 high (OAuth2, JWT RS256, SAML 2.0). As the sole developer I rebuilt a portal from .NET Framework 4.8 + WCF to .NET 10 + Angular 22 and put it into production: ~2.8M rows migrated, tests from 34 to nearly 1,000 and the main query from 9.9 s to 1.95 s. I build with Claude Code, agents and MCP, and review every change against 196 code principles. I also use Python, Tauri 2, React and Docker.',
+    es: 'Ingeniero de software con {years} modernizando sistemas críticos de forma segura, con IA. En un sistema legado en producción bajé los hallazgos de Checkmarx (SAST) de 71 a 13, con 0 altos (OAuth2, JWT RS256, SAML 2.0). Como único desarrollador reconstruí un portal de .NET Framework 4.8 + WCF a .NET 10 + Angular 22 y lo puse en producción: ~2.8 M filas migradas, pruebas de 34 a más de 1,000 y consulta principal de 9.9 s a 1.95 s. Trabajo con Claude Code, agentes y MCP, y reviso cada cambio contra 196 principios de código. También uso Python, Tauri 2, React y Docker.',
+    en: 'Software engineer with {years} modernizing critical systems securely, with AI. On a legacy production system I cut Checkmarx (SAST) findings from 71 to 13, with 0 high (OAuth2, JWT RS256, SAML 2.0). As the sole developer I rebuilt a portal from .NET Framework 4.8 + WCF to .NET 10 + Angular 22 and put it into production: ~2.8M rows migrated, tests from 34 to more than 1,000 and the main query from 9.9 s to 1.95 s. I build with Claude Code, agents and MCP, and review every change against 196 code principles. I also use Python, Tauri 2, React and Docker.',
   },
   current: {
     es: 'Actualmente como Programador de Auditoría Senior en Grupo Salinas: reconstruí, como único desarrollador, el portal de auditoría y gestión de denuncias con .NET 10, Angular 22 y SQL Server y lo puse en producción, y lidero la remediación de seguridad del sistema legado. En paralelo desarrollo la plataforma Align Designs (freelance) con NestJS 11, Next.js 16, PostgreSQL y Docker, y opero un homelab self-hosted (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
@@ -59,7 +59,7 @@ export const PROFILE = {
 
 /** Headline numbers reused by the stats strip, the hero terminal and the Align Designs case study. */
 export const METRICS = {
-  automatedTests: '~1,000',
+  automatedTests: '1,000+',
   rowsMigrated: '2.8M',
   portalEndpoints: 151,
   sastFindings: '71 → 13',
@@ -104,7 +104,7 @@ export const JOBS = [
       es: 'Líder técnico responsable de la arquitectura, desarrollo y evolución de sistemas críticos de auditoría interna y gestión de denuncias, y de aplicaciones de atención a fraudes.',
       en: 'Technical lead responsible for the architecture, development and evolution of critical internal audit and complaint-management systems and fraud-response applications.',
     },
-    stack: ['.NET 10', 'ASP.NET Core', 'Angular 22', 'SQL Server', 'Dapper', 'C#', '.NET Core 6', 'Entity Framework', 'OAuth2/JWT', 'SAML 2.0', 'Checkmarx (SAST)', 'xUnit', 'Playwright', 'Python 3.10+', 'Tauri 2.x', 'React 19', 'Astro', 'HTML/Bootstrap'],
+    stack: ['.NET 10', 'ASP.NET Core', 'Angular 22', 'SQL Server', 'Dapper', 'C#', 'OAuth2/JWT', 'SAML 2.0', 'Checkmarx (SAST)', 'xUnit', 'Playwright', 'Python 3.10+', 'Tauri 2.x', 'React 19', 'Astro', 'HTML/Bootstrap'],
     functions: [
       {
         highlight: true,
@@ -150,10 +150,6 @@ export const JOBS = [
         en: 'Automated 3 repetitive processes and built 2 command-line tools with Python 3.10+ (pandas, pywin32/COM, pyodbc, Selenium): Outlook ingestion, Excel extraction, SQL generation and internal web portals. Employee onboarding runs as a pipeline (SSO approval, Outlook extraction, Selenium, pandas, system registration and welcome email) that resumes from the step that failed.',
       },
       {
-        es: 'Desarrollé APIs REST con .NET Core 6 (OAuth2, JWT, Swagger, Postman/Insomnia), entre ellas desde cero la API v2 del sistema de denuncias (6 endpoints principales), y frontend responsivo con HTML, JavaScript y Bootstrap.',
-        en: 'Built REST APIs with .NET Core 6 (OAuth2, JWT, Swagger, Postman/Insomnia), including the complaint system’s v2 API from scratch (6 core endpoints), and responsive frontends with HTML, JavaScript and Bootstrap.',
-      },
-      {
         es: 'Diseñé y desarrollé aplicación de escritorio Windows (Tauri 2.x + React 19 + TypeScript), con backend ASP.NET .NET 10 en IIS y autenticación por OTP, para el área de fraudes: reconocimiento facial contra tres bases internas (general, listas rojas, empleados) vía la API de identidad digital del grupo. En el backend, cifrado AES-256-GCM de las imágenes en tránsito y descifrado RSA-OAEP SHA-256 de los IDs; las llaves nunca salen del servidor.',
         en: 'Designed and developed a Windows desktop application (Tauri 2.x + React 19 + TypeScript), with an ASP.NET .NET 10 backend on IIS and OTP authentication, for the fraud team: facial recognition against three internal databases (general, blacklists, employees) via the group’s digital identity API. On the backend, AES-256-GCM encryption of images in transit and RSA-OAEP SHA-256 decryption of the IDs; the keys never leave the server.',
       },
@@ -174,8 +170,8 @@ export const JOBS = [
       },
       {
         highlight: true,
-        es: 'Subí las pruebas automatizadas del portal de 34 a casi 1,000: xUnit, Vitest, Playwright + axe e integración contra SQL Server real con Testcontainers.',
-        en: 'Grew the portal’s automated tests from 34 to nearly 1,000: xUnit, Vitest, Playwright + axe and integration tests against a real SQL Server with Testcontainers.',
+        es: 'Subí las pruebas automatizadas del portal de 34 a más de 1,000: xUnit, Vitest, Playwright + axe e integración contra SQL Server real con Testcontainers.',
+        en: 'Grew the portal’s automated tests from 34 to more than 1,000: xUnit, Vitest, Playwright + axe and integration tests against a real SQL Server with Testcontainers.',
       },
       {
         es: 'Bajé la consulta principal de la API del portal de 9.9 s a 1.95 s (95% menos lecturas lógicas, salida idéntica) y eliminé un N+1 de ~110 viajes a la base dentro de una transacción.',

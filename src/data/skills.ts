@@ -46,7 +46,7 @@ export const WEB_SKILLS: Record<SkillCategory, readonly string[]> = {
   backend: [
     '.NET Core 6/8/10', 'C#', 'SQL Server', 'Stored Procedures', 'CQRS / MediatR', 'Dapper',
     'Entity Framework', 'REST API', 'Swagger', 'Lambda / LINQ', 'Microservices', 'Event-Driven',
-    'Python', 'Rust', 'PostgreSQL', 'Redis',
+    'Python', 'PostgreSQL', 'Redis',
   ],
   frontend: [
     'Angular 17–22', 'TypeScript 5', 'React 19', 'Next.js 16', 'TanStack Query', 'React Hook Form', 'Zod',
@@ -123,8 +123,6 @@ export const ATS_SKILLS: readonly AtsSkill[] = [
   { name: 'NestJS 11', since: '2025-10' },
   { name: 'Astro', since: '2026-10' },
   { name: 'Tauri 2', since: '2026-04' },
-  // The facial recognition app's client-side AES-256-GCM module.
-  { name: 'Rust', since: '2026-04' },
   { name: 'Flutter / Dart', note: { es: 'apps propias', en: 'own apps' } },
   { name: { es: 'GSAP / HyperFrames — video por código', en: 'GSAP / HyperFrames — video as code' }, since: '2026-10' },
   { name: 'SonarCloud', since: '2026-03' },

@@ -104,7 +104,7 @@ export const JOBS = [
       es: 'Líder técnico responsable de la arquitectura, desarrollo y evolución de sistemas críticos de auditoría interna y gestión de denuncias, y de aplicaciones de atención a fraudes.',
       en: 'Technical lead responsible for the architecture, development and evolution of critical internal audit and complaint-management systems and fraud-response applications.',
     },
-    stack: ['.NET 10', 'ASP.NET Core', 'Angular 22', 'SQL Server', 'Dapper', 'C#', 'OAuth2/JWT', 'SAML 2.0', 'Checkmarx (SAST)', 'xUnit', 'Playwright', 'Python 3.10+', 'Tauri 2.x', 'React 19', 'Astro', 'HTML/Bootstrap'],
+    stack: ['.NET 10', 'ASP.NET Core', 'Angular 22', 'SQL Server', 'Dapper', 'C#', '.NET Core 6', 'Entity Framework', 'OAuth2/JWT', 'SAML 2.0', 'Checkmarx (SAST)', 'xUnit', 'Playwright', 'Python 3.10+', 'Tauri 2.x', 'React 19', 'Astro', 'HTML/Bootstrap'],
     functions: [
       {
         highlight: true,

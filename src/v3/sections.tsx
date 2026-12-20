@@ -350,7 +350,6 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
                 fontSize: 'clamp(28px, 3.2vw, 40px)', fontWeight: 600, fontStretch: '85%',
                 lineHeight: 1.08, letterSpacing: '-0.02em', margin: '0 0 16px',
               }}>{p.name}</h3>
-              <ProjectVisual project={p} lang={lang} />
               <p style={{ fontSize: 16.5, lineHeight: 1.65, margin: '0 0 24px' }}>{p.description}</p>
               <ul aria-label="Stack" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 }}>
                 {p.tech.map((tg) => <li key={tg} className="tag">{tg}</li>)}
@@ -364,6 +363,8 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
                   ? <a href={p.demo.url} target="_blank" rel="noopener noreferrer" className="btn-secondary">{t.viewDemo}</a>
                   : <DemoBadge demo={p.demo} lang={lang} />}
               </div>
+              {/* Last: above the text it pushed the description and the buttons out of a quick read. */}
+              <ProjectVisual project={p} lang={lang} />
             </div>
           )}
         </div>
@@ -385,7 +386,7 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
 function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
   const [failed, setFailed] = useState(false);
   return (
-    <div style={{ marginBottom: 24 }}>
+    <div style={{ marginTop: 28 }}>
       {p.image && !failed ? (
         <div className="shot">
           <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />

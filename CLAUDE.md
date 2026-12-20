@@ -120,10 +120,10 @@ src/
 - **Solo se animan `transform` y `opacity`**; las barras van con `scaleX` (clase `.bar`), nunca con `width`.
 - **Estado final sin scroll extra** con movimiento reducido o menos de 500 px de alto. La condición está dos veces, en `LegacyStack.tsx` (`STATIC_QUERY`) y en `index.css`: se cambian juntas. No subir de 500: en un iPhone SE, Safari pasa de 553 a 628 px al esconder su barra y el hero cambiaría de modo a mitad del scroll.
 - **No medir el DOM al montar el hero**: la primera medición espera al primer `requestAnimationFrame`. En el efecto de montaje forzaba un layout y Lighthouse móvil bajaba de 100 a 97.
-- **Barras**: cada fila usa `useGrow` y arranca cuando esa fila está en pantalla; con un solo disparo por lista crecían fuera de la vista.
+- **Barras**: cada fila usa `useGrow` y arranca cuando esa fila está en pantalla; con un solo disparo por lista crecían fuera de la vista. En celular los 196 principios son texto, sin barras.
 - **Menú de descarga**: abre hacia arriba si abajo no cabe (`lib/menuPosition.ts`), porque con el hero fijo bajar la página ya no lo descubre.
 - **SAST 71 › 13 es del sistema legado**: nunca en las capas ni en las cifras del portal (lo cuida `tests/cvData.test.ts`).
-- **Capturas de proyectos**: 1200 px de ancho, WebP, con la analítica bloqueada y revisadas a ojo: sin precios, direcciones, teléfonos, nombres de dueños ni caras. Con `image: null` la tarjeta muestra sus `metrics`.
+- **Capturas de proyectos**: 1200 px de ancho, WebP, con la analítica bloqueada y revisadas a ojo: sin precios, direcciones, teléfonos, nombres de dueños ni caras. Con `image: null` la tarjeta muestra sus `metrics`. Va al final de la tarjeta: arriba empujaba la descripción y los botones.
 - **`public/og.png`** (1200 × 630) es una captura del hero en su estado final, en oscuro y sin barra ni botones: se rehace si cambian el nombre, la frase, las capas o las cifras.
 - **Experiencia**: a la vista van el resumen, las viñetas con `highlight` y el stack; el resto queda en «Ver el detalle completo».
 

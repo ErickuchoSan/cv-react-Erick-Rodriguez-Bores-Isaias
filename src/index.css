@@ -346,6 +346,16 @@ em {
 .domain-chart small { font: 400 11px var(--font-data); color: var(--fg-muted); white-space: nowrap; }
 .domain-count { font: 400 13px var(--font-data); color: var(--accent-ink); }
 .domain-chart .bar { grid-column: 1 / -1; }
+/* Phones: eleven bars are a long detour for a secondary figure, so the same list reads as one line of text. */
+@media (max-width: 640px) {
+  .domain-chart { display: block; line-height: 1.6; }
+  .domain-chart li { display: inline; font-weight: 400; color: var(--fg-muted); }
+  .domain-chart small, .domain-chart .bar { display: none; }
+  .domain-count { font: inherit; color: inherit; }
+  .domain-count::before { content: ' ('; }
+  .domain-count::after { content: '), '; }
+  .domain-chart li:last-child .domain-count::after { content: ').'; }
+}
 
 /* Before and after: a label, then one row per bar (name, bar, figure). */
 .before-after {

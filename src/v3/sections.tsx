@@ -191,6 +191,8 @@ export function ExperienceV3({ data: D, lang }: SectionProps) {
           width: fit-content; padding: 10px 0; cursor: pointer; font-weight: 600; font-size: 15px;
           text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong);
         }
+        /* Inside the edge: the job panel clips what sticks out. */
+        .job-detail > summary:focus-visible { outline-offset: -2px; }
         .job-detail[open] > summary { margin-bottom: 16px; }
         @media (max-width: 640px) {
           .job-head { grid-template-columns: minmax(0, 1fr) 28px !important; }
@@ -331,7 +333,7 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
         </ul>
 
         <div ref={previewRef} id="project-preview" className="proj-preview" style={{
-          position: 'sticky', top: 84, alignSelf: 'start', scrollMarginTop: 76,
+          position: 'sticky', top: 84, alignSelf: 'start',
           background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: 12,
           padding: 'clamp(24px, 3vw, 40px)',
           opacity: previewIn ? 1 : 0,

@@ -45,6 +45,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keyboard focus and scrollIntoView never land under the fixed top bar. */
+  scroll-padding-top: 76px;
   background: var(--bg);
   color: var(--fg);
 }
@@ -215,7 +217,7 @@ em {
   .hero-copy { position: static; height: auto; padding: clamp(36px, 7svh, 72px) 0 24px; }
 }
 /* Reduced motion or a short window: nothing pinned, no extra scroll (LegacyStack uses the same query). */
-@media (prefers-reduced-motion: reduce), (max-height: 559px) {
+@media (prefers-reduced-motion: reduce), (max-height: 499px) {
   .hero { align-items: center; }
   .hero-track { min-height: 0; }
   .hero-pin { position: static; height: auto; }
@@ -258,7 +260,8 @@ em {
 .legacy-layer--2 { --new: #2c9467; }
 .legacy-layer--3 { --new: #4fb987; }
 .legacy-layer > div { position: absolute; }
-.legacy-layer i { position: absolute; inset: 0; font-style: normal; opacity: 0; transition: opacity 450ms ease; }
+.legacy-layer i { position: absolute; inset: 0; font-style: normal; opacity: 0; }
+.legacy.is-live .legacy-layer i { transition: opacity 450ms ease; }
 .legacy-layer.is-new i { opacity: 1; }
 .legacy-top { inset: 0; transform: translateZ(2.5em); background: var(--old-top); }
 .legacy-top i { background: var(--new); }
@@ -309,8 +312,8 @@ em {
   border-top: 2px solid var(--accent);
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 400ms ease, transform 400ms cubic-bezier(.2, .8, .2, 1);
 }
+.legacy.is-live .legacy-proofs > div { transition: opacity 400ms ease, transform 400ms cubic-bezier(.2, .8, .2, 1); }
 .legacy-proofs > .is-on { opacity: 1; transform: none; }
 .legacy-proofs dt { font-size: 13px; line-height: 1.35; color: var(--fg-muted); }
 .legacy-proofs dd { margin: 0 0 4px; font-family: var(--font-data); letter-spacing: -0.03em; }

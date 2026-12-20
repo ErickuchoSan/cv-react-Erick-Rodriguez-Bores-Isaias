@@ -21,7 +21,7 @@
 
 ## Review Focus
 
-1. Celular acostado o ventana baja (< 560 px de alto): el hero no se fija; muestra el estado final.
+1. Celular acostado o ventana baja (< 500 px de alto; eran 560 hasta la Task 6): el hero no se fija; muestra el estado final.
 2. Entrar por un enlace o recargar a mitad de página: las capas aparecen en el estado de ese punto, no en el inicial.
 3. Scroll hacia arriba: la animación se deshace igual que se hizo.
 4. Empleo sin responsabilidades (Rizosu): sin título vacío ni desplegable vacío.
@@ -82,9 +82,9 @@
 
 ### Task 6: Verificar
 
-- [ ] 375, 768 y 1440 px, claro y oscuro, es y en, movimiento reducido, celular acostado, teclado y consola limpia.
-- [ ] Lighthouse móvil de `master` contra la rama. Los 4 PDFs: visual de 1 página y ATS de 3.
-- [ ] Agente `code-reviewer` y juez «¿se lee mejor, igual o peor?».
+- [x] 375, 768 y 1440 px, claro y oscuro, es y en, movimiento reducido, celular acostado, teclado y consola limpia.
+- [x] Lighthouse móvil de `master` contra la rama. Los 4 PDFs: visual de 1 página y ATS de 3.
+- [x] Agente `code-reviewer` y juez «¿se lee mejor, igual o peor?».
 
 ## Decisiones de construcción (Claude, se pueden revisar)
 

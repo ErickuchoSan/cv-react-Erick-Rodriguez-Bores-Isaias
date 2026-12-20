@@ -190,6 +190,133 @@ em {
   color: var(--fg);
 }
 
+/* ─── Hero: two tall tracks side by side, each with its content pinned under the top bar ─── */
+.hero {
+  --bar: 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0 clamp(24px, 4vw, 64px);
+  padding: var(--bar) max(clamp(16px, 5vw, 64px), calc((100% - 1240px) / 2)) clamp(40px, 6vw, 80px);
+}
+.hero-track { min-height: 220svh; }
+.hero-pin {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* One column: the copy is plain flow, complete and with its buttons; only the drawing is pinned. */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-track { min-height: 180svh; }
+  .hero-track:has(> .hero-copy) { min-height: 0; }
+  .hero-copy { position: static; height: auto; padding: clamp(36px, 7svh, 72px) 0 24px; }
+}
+/* Reduced motion or a short window: nothing pinned, no extra scroll (LegacyStack uses the same query). */
+@media (prefers-reduced-motion: reduce), (max-height: 559px) {
+  .hero { align-items: center; }
+  .hero-track { min-height: 0; }
+  .hero-pin { position: static; height: auto; }
+  .hero-copy { padding: 40px 0 24px; }
+  .hero .legacy { height: 620px; }
+  .legacy-bar { display: none; }
+}
+
+/* The portal as a stack of layers (LegacyStack.tsx). Sizes are em of .legacy-stack. */
+.legacy {
+  --old-top: #cdd4da;
+  --old-face: #b4bdc5;
+  --old-side: #98a3ad;
+  --old-ink: #2b333c;
+  margin: 0;
+  gap: 12px;
+  padding: 16px 0;
+}
+[data-theme="dark"] .legacy {
+  --old-top: #46525f;
+  --old-face: #35404b;
+  --old-side: #28313a;
+  --old-ink: #d5dce3;
+}
+.legacy-caption { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; color: var(--fg-muted); }
+.legacy-caption strong { color: var(--fg); font-weight: 600; }
+.legacy-bar { flex: 0 0 72px; height: 4px; border-radius: 4px; overflow: hidden; background: var(--line-strong); }
+.legacy-bar > span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.legacy-stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.legacy-stack {
+  position: relative;
+  width: 16em;
+  height: 16em;
+  font-size: min(3.8cqi, 2.9cqb);
+  transform-style: preserve-3d;
+}
+.legacy-layer { position: absolute; inset: 0; transform-style: preserve-3d; }
+.legacy-layer--0 { --new: #14513b; }
+.legacy-layer--1 { --new: #1f7a52; }
+.legacy-layer--2 { --new: #2c9467; }
+.legacy-layer--3 { --new: #4fb987; }
+.legacy-layer > div { position: absolute; }
+.legacy-layer i { position: absolute; inset: 0; font-style: normal; opacity: 0; transition: opacity 450ms ease; }
+.legacy-layer.is-new i { opacity: 1; }
+.legacy-top { inset: 0; transform: translateZ(2.5em); background: var(--old-top); }
+.legacy-top i { background: var(--new); }
+.legacy-face {
+  left: 0;
+  bottom: 0;
+  width: 16em;
+  height: 2.5em;
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+  background: var(--old-face);
+  color: var(--old-ink);
+}
+.legacy-face > * {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.6em;
+  font-size: 1.3em;
+  font-weight: 600;
+  font-stretch: 80%;
+  white-space: nowrap;
+}
+/* Dark enough for white text: 4.5:1 or more on the four greens. */
+.legacy-face i { background: color-mix(in srgb, var(--new) 70%, #000); color: #fff; }
+.legacy-side {
+  left: 100%;
+  top: 0;
+  width: 2.5em;
+  height: 16em;
+  transform: rotateY(-90deg);
+  transform-origin: left;
+  background: var(--old-side);
+}
+.legacy-side i { background: color-mix(in srgb, var(--new) 50%, #000); }
+
+.legacy-proofs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px clamp(12px, 2vw, 24px);
+  margin: 0;
+}
+.legacy-proofs > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 2px solid var(--accent);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 400ms ease, transform 400ms cubic-bezier(.2, .8, .2, 1);
+}
+.legacy-proofs > .is-on { opacity: 1; transform: none; }
+.legacy-proofs dt { font-size: 13px; line-height: 1.35; color: var(--fg-muted); }
+.legacy-proofs dd { margin: 0 0 4px; font-family: var(--font-data); letter-spacing: -0.03em; }
+.legacy-proofs dd span { display: block; font-size: 13px; color: var(--fg-muted); }
+.legacy-proofs dd strong { font-size: clamp(18px, 2vw, 26px); font-weight: 500; line-height: 1.2; color: var(--accent-ink); }
+
 /* Mobile perf: kill expensive backdrop-filter, simplify shadows */
 @media (max-width: 768px), (pointer: coarse) {
   *, *::before, *::after {

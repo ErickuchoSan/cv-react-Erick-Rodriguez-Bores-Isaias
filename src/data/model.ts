@@ -6,8 +6,8 @@ import { pick, type Lang, type Localizable, type Localized } from '../i18n/lang'
 import { translations } from '../i18n/translations';
 import { fill, formatExperience, formatJobDuration, formatPeriod, formatYearRange, monthsBetween, plural } from '../lib/format';
 import {
-  CAREER_START, CLAUDE_ENGINEERING, COMPETENCIES, CONTACT, EDUCATION, HERO_STACK, JOBS, LANGUAGES,
-  METRICS, PERSON, PROFILE, STATS, TERMINAL_STACK, type Bullet, type JobId,
+  CAREER_START, CLAUDE_ENGINEERING, COMPETENCIES, CONTACT, EDUCATION, HERO_LAYERS, HERO_PROOFS, HERO_STACK, JOBS, LANGUAGES,
+  METRICS, PERSON, PROFILE, STATS, TERMINAL_STACK, type Bullet, type ComparisonFacts, type JobId,
 } from './cv';
 import { PROJECTS, STACK_GROUPS, type DemoState, type ProjectId, type StackGroup } from './projects';
 import { ATS_SKILLS, CORE_SKILLS, FEATURED_TECH, WEB_SKILLS, type SkillCategory } from './skills';
@@ -58,6 +58,11 @@ export interface ProfileLink {
   display: string;
 }
 
+/** A measured before and after; `value` scales the bars. */
+export interface Comparison extends Omit<ComparisonFacts, 'label'> {
+  label: string;
+}
+
 export interface CV {
   lang: Lang;
   name: { first: string; display: string; full: string; lines: readonly [string, string] };
@@ -84,6 +89,8 @@ export interface CV {
   summary: string;
   current: string;
   heroStack: readonly string[];
+  /** The portal's rebuild, animated in the hero. Layers go from the bottom up. */
+  modernization: { layers: { before: string; after: string }[]; proofs: Comparison[] };
   terminal: { stack: readonly string[]; log: string[] };
   stats: { value: string; label: string }[];
   experience: Job[];
@@ -151,6 +158,7 @@ function currentEmployer(): string {
 export function buildCV(lang: Lang, now = new Date()): CV {
   const t = translations[lang];
   const tr = (value: Localized) => value[lang];
+  const compare = (c: ComparisonFacts): Comparison => ({ ...c, label: tr(c.label) });
   const years = yearsOfExperience(now);
   const yearsText = `${years} ${plural(lang, years, t.time.years)}`;
   const align = PROJECTS[0];
@@ -184,6 +192,10 @@ export function buildCV(lang: Lang, now = new Date()): CV {
     summary: fill(tr(PROFILE.summary), { years: yearsText }),
     current: tr(PROFILE.current),
     heroStack: HERO_STACK,
+    modernization: {
+      layers: HERO_LAYERS.map((l) => ({ before: pick(l.before, lang), after: pick(l.after, lang) })),
+      proofs: HERO_PROOFS.map(compare),
+    },
     terminal: {
       stack: TERMINAL_STACK,
       log: [

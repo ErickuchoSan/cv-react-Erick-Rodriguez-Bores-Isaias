@@ -67,6 +67,52 @@ export const METRICS = {
   testSuites: '66',
 } as const;
 
+/** A measured before and after. `value` is the number in `text`: the bars are drawn to scale from it. */
+export interface ComparisonFacts {
+  label: Localized;
+  before: { text: string; value: number };
+  after: { text: string; value: number };
+}
+
+export const COMPARISONS = {
+  mainQuery: {
+    label: { es: 'Consulta principal del portal', en: 'Portal’s main query' },
+    before: { text: '9.9 s', value: 9.9 },
+    after: { text: '1.95 s', value: 1.95 },
+  },
+  portalTests: {
+    label: { es: 'Pruebas automatizadas del portal', en: 'Portal’s automated tests' },
+    before: { text: '34', value: 34 },
+    after: { text: METRICS.automatedTests, value: 1000 },
+  },
+  tablesWithoutKey: {
+    label: { es: 'Tablas sin llave primaria', en: 'Tables without a primary key' },
+    before: { text: '31', value: 31 },
+    after: { text: '0', value: 0 },
+  },
+  // The legacy system still in operation, not the rebuilt portal: never next to the portal's layers.
+  sast: {
+    label: { es: 'Hallazgos SAST del sistema legado', en: 'SAST findings in the legacy system' },
+    before: { text: '71', value: 71 },
+    after: { text: '13', value: 13 },
+  },
+  databasePackage: {
+    label: { es: 'Ensayo del paquete de base de datos', en: 'Database package rehearsal' },
+    before: { text: '10.1 min', value: 10.1 },
+    after: { text: '~2 min', value: 2 },
+  },
+} as const satisfies Record<string, ComparisonFacts>;
+
+/** The rebuilt audit portal in the hero: what each layer was and what it is now, from the bottom up. */
+export const HERO_LAYERS = [
+  { before: { es: 'Base heredada · 244 vistas', en: 'Legacy DB · 244 views' }, after: { es: 'SQL Server · 2.8 M filas', en: 'SQL Server · 2.8M rows' } },
+  { before: '.NET Framework 4.8', after: 'CQRS · 134 handlers' },
+  { before: { es: 'Servicios WCF', en: 'WCF services' }, after: `API .NET 10 · ${METRICS.portalEndpoints} endpoints` },
+  { before: 'jQuery', after: { es: 'Angular 22 · 66 componentes', en: 'Angular 22 · 66 components' } },
+] as const satisfies readonly { before: Localizable; after: Localizable }[];
+
+export const HERO_PROOFS = [COMPARISONS.mainQuery, COMPARISONS.portalTests, COMPARISONS.tablesWithoutKey] as const;
+
 export interface Bullet extends Localized {
   /** Shown on the one-page visual PDF (3 functions + 2 achievements per job). */
   highlight?: true;

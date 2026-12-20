@@ -41,10 +41,10 @@
   `proofs` nunca bajan al crecer `p`; ninguna prueba sale antes de `lit === 4`; `trackProgress` se queda en 0..1 y da 1 si
   `height <= viewport`. Correr `pnpm test`: falla porque no existe el módulo.
 - [x] Implementar `heroMotion.ts`. `pnpm test` pasa.
-- [ ] Datos `HERO_LAYERS` y `HERO_PROOFS` con los valores de la spec; textos de los 4 pasos en `translations.hero.steps`.
-- [ ] `LegacyStack`: pista de 220svh en escritorio y 180svh en celular; en celular el texto va antes, sin fijarse.
+- [x] Datos `HERO_LAYERS` y `HERO_PROOFS` con los valores de la spec; textos de los 4 pasos en `translations.hero.steps`.
+- [x] `LegacyStack`: pista de 220svh en escritorio y 180svh en celular; en celular el texto va antes, sin fijarse.
   Estático con `(prefers-reduced-motion: reduce), (max-height: 559px)`. Dibujo `aria-hidden` y lista `sr-only`.
-- [ ] `pnpm test && pnpm run lint && pnpm run build`; capturas. Commit.
+- [x] `pnpm test && pnpm run lint && pnpm run build`; capturas. Commit.
 
 ### Task 2: Gráfica en IA
 

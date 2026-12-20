@@ -39,6 +39,14 @@ const es = {
     ctaEvidence: 'Ver la evidencia',
     ctaContact: 'Escribirme',
     status: 'Abierto a nuevos retos. Híbrido o remoto.',
+    /** Captions of the hero animation, one per `heroFrame().step`. */
+    steps: [
+      { title: 'El portal heredado.', text: '.NET Framework 4.8 + WCF + jQuery' },
+      { title: 'Se separa.', text: 'Cada capa se reconstruye por su lado' },
+      { title: 'Así quedó.', text: '.NET 10 + Angular 22, en producción' },
+      { title: 'Con evidencia.', text: 'Cada cambio con pruebas y plan de reverso' },
+    ],
+    layersLabel: 'Portal de auditoría, capa por capa: antes y después',
     chart: {
       title: 'Los principios contra los que escribo y reviso código',
       sample: 'Cada uno con ID estable, severidad y excepciones válidas',
@@ -191,6 +199,13 @@ const en: Translations = {
     ctaEvidence: 'See the evidence',
     ctaContact: 'Email me',
     status: 'Open to new challenges. Hybrid or remote.',
+    steps: [
+      { title: 'The legacy portal.', text: '.NET Framework 4.8 + WCF + jQuery' },
+      { title: 'It comes apart.', text: 'Each layer is rebuilt on its own' },
+      { title: 'The result.', text: '.NET 10 + Angular 22, in production' },
+      { title: 'With evidence.', text: 'Every change with tests and a rollback plan' },
+    ],
+    layersLabel: 'Audit portal, layer by layer: before and after',
     chart: {
       title: 'The principles I write and review code against',
       sample: 'Each one with a stable ID, a severity and its valid exceptions',

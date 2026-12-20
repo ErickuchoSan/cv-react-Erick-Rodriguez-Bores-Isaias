@@ -45,6 +45,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keyboard focus and scrollIntoView never land under the fixed top bar. */
+  scroll-padding-top: 76px;
   background: var(--bg);
   color: var(--fg);
 }
@@ -188,6 +190,213 @@ em {
   border-radius: 6px;
   font: 500 13px/1.4 var(--font-sans);
   color: var(--fg);
+}
+
+/* ─── Hero: two tall tracks side by side, each with its content pinned under the top bar ─── */
+.hero {
+  --bar: 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0 clamp(24px, 4vw, 64px);
+  padding: var(--bar) max(clamp(16px, 5vw, 64px), calc((100% - 1240px) / 2)) clamp(40px, 6vw, 80px);
+}
+.hero-track { min-height: 220svh; }
+.hero-pin {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* One column: the copy is plain flow, complete and with its buttons; only the drawing is pinned. */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-track { min-height: 180svh; }
+  .hero-track:has(> .hero-copy) { min-height: 0; }
+  .hero-copy { position: static; height: auto; padding: clamp(36px, 7svh, 72px) 0 24px; }
+}
+/* Reduced motion or a short window: nothing pinned, no extra scroll (LegacyStack uses the same query). */
+@media (prefers-reduced-motion: reduce), (max-height: 499px) {
+  .hero { align-items: center; }
+  .hero-track { min-height: 0; }
+  .hero-pin { position: static; height: auto; }
+  .hero-copy { padding: 40px 0 24px; }
+  .hero .legacy { height: 620px; }
+  .legacy-bar { display: none; }
+}
+
+/* The portal as a stack of layers (LegacyStack.tsx). Sizes are em of .legacy-stack. */
+.legacy {
+  --old-top: #cdd4da;
+  --old-face: #b4bdc5;
+  --old-side: #98a3ad;
+  --old-ink: #2b333c;
+  margin: 0;
+  gap: 12px;
+  padding: 16px 0;
+}
+[data-theme="dark"] .legacy {
+  --old-top: #46525f;
+  --old-face: #35404b;
+  --old-side: #28313a;
+  --old-ink: #d5dce3;
+}
+.legacy-caption { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; color: var(--fg-muted); }
+.legacy-caption strong { color: var(--fg); font-weight: 600; }
+.legacy-bar { flex: 0 0 72px; height: 4px; border-radius: 4px; overflow: hidden; background: var(--line-strong); }
+.legacy-bar > span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.legacy-stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+.legacy-stack {
+  position: relative;
+  width: 16em;
+  height: 16em;
+  font-size: min(3.8cqi, 2.9cqb);
+  transform-style: preserve-3d;
+}
+.legacy-layer { position: absolute; inset: 0; transform-style: preserve-3d; }
+.legacy-layer--0 { --new: #14513b; }
+.legacy-layer--1 { --new: #1f7a52; }
+.legacy-layer--2 { --new: #2c9467; }
+.legacy-layer--3 { --new: #4fb987; }
+.legacy-layer > div { position: absolute; }
+.legacy-layer i { position: absolute; inset: 0; font-style: normal; opacity: 0; }
+.legacy.is-live .legacy-layer i { transition: opacity 450ms ease; }
+.legacy-layer.is-new i { opacity: 1; }
+.legacy-top { inset: 0; transform: translateZ(2.5em); background: var(--old-top); }
+.legacy-top i { background: var(--new); }
+.legacy-face {
+  left: 0;
+  bottom: 0;
+  width: 16em;
+  height: 2.5em;
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+  background: var(--old-face);
+  color: var(--old-ink);
+}
+.legacy-face > * {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.6em;
+  font-size: 1.3em;
+  font-weight: 600;
+  font-stretch: 80%;
+  white-space: nowrap;
+}
+/* Dark enough for white text: 4.5:1 or more on the four greens. */
+.legacy-face i { background: color-mix(in srgb, var(--new) 70%, #000); color: #fff; }
+.legacy-side {
+  left: 100%;
+  top: 0;
+  width: 2.5em;
+  height: 16em;
+  transform: rotateY(-90deg);
+  transform-origin: left;
+  background: var(--old-side);
+}
+.legacy-side i { background: color-mix(in srgb, var(--new) 50%, #000); }
+
+.legacy-proofs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px clamp(12px, 2vw, 24px);
+  margin: 0;
+}
+.legacy-proofs > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 10px;
+  border-top: 2px solid var(--accent);
+  opacity: 0;
+  transform: translateY(10px);
+}
+.legacy.is-live .legacy-proofs > div { transition: opacity 400ms ease, transform 400ms cubic-bezier(.2, .8, .2, 1); }
+.legacy-proofs > .is-on { opacity: 1; transform: none; }
+.legacy-proofs dt { font-size: 13px; line-height: 1.35; color: var(--fg-muted); }
+.legacy-proofs dd { margin: 0 0 4px; font-family: var(--font-data); letter-spacing: -0.03em; }
+.legacy-proofs dd span { display: block; font-size: 13px; color: var(--fg-muted); }
+.legacy-proofs dd strong { font-size: clamp(18px, 2vw, 26px); font-weight: 500; line-height: 1.2; color: var(--accent-ink); }
+
+/* A bar to scale: full width, shrunk with scaleX so only transform animates. */
+.bar {
+  display: block;
+  height: 6px;
+  transform-origin: left;
+  transition: transform 900ms cubic-bezier(.2, .8, .2, 1);
+}
+.domain-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 14px clamp(24px, 4vw, 48px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.domain-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 500;
+}
+.domain-chart small { font: 400 11px var(--font-data); color: var(--fg-muted); white-space: nowrap; }
+.domain-count { font: 400 13px var(--font-data); color: var(--accent-ink); }
+.domain-chart .bar { grid-column: 1 / -1; }
+/* Phones: eleven bars are a long detour for a secondary figure, so the same list reads as one line of text. */
+@media (max-width: 640px) {
+  .domain-chart { display: block; line-height: 1.6; }
+  .domain-chart li { display: inline; font-weight: 400; color: var(--fg-muted); }
+  .domain-chart small, .domain-chart .bar { display: none; }
+  .domain-count { font: inherit; color: inherit; }
+  .domain-count::before { content: ' ('; }
+  .domain-count::after { content: '), '; }
+  .domain-chart li:last-child .domain-count::after { content: ').'; }
+}
+
+/* Before and after: a label, then one row per bar (name, bar, figure). */
+.before-after {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 44px) clamp(28px, 6vw, 88px);
+  list-style: none;
+  margin: 0 0 clamp(48px, 6vw, 80px);
+  padding: 0;
+}
+.before-after h4 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+.before-after p {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 6.5em;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+.before-after .bar { height: 14px; border-radius: 2px; }
+.before-after-value { font: 400 15px var(--font-data); letter-spacing: -0.03em; text-align: right; white-space: nowrap; }
+strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
+@media (max-width: 760px) { .before-after { grid-template-columns: minmax(0, 1fr); } }
+
+/* In a project card the figures share a narrower row: one size, never split in two lines. */
+.proj-preview .figure-value { font-size: 26px; white-space: nowrap; }
+
+/* Capture of a site: its top, sliding down to the end of the page under the pointer. */
+.shot {
+  aspect-ratio: 16 / 10;
+  container-type: size;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+.shot img { display: block; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shot img { transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+  .shot:hover img { transform: translateY(calc(-100% + 100cqh)); transition: transform 5s ease-in-out 150ms; }
 }
 
 /* Mobile perf: kill expensive backdrop-filter, simplify shadows */

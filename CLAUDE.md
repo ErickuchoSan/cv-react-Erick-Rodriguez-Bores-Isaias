@@ -35,7 +35,10 @@ Publicado en **<https://eboresi.com>** (dominio en Vercel; cada push a `master` 
 | Resumen del perfil (PDFs) y disponibilidad | `src/data/cv.ts` → `PROFILE` |
 | Trabajos: fechas, stack, rol, bullets, logros | `src/data/cv.ts` → `JOBS` |
 | Educación, idiomas, competencias | `src/data/cv.ts` → `EDUCATION`, `LANGUAGES`, `COMPETENCIES` |
-| Números destacados (pruebas, filas, SAST, endpoints) | `src/data/cv.ts` → `METRICS`, `STATS` |
+| Números destacados (pruebas, SAST, endpoints) | `src/data/cv.ts` → `METRICS` |
+| Antes y después medidos (hero y Experiencia) | `src/data/cv.ts` → `COMPARISONS`, `HERO_PROOFS`, `BEFORE_AFTER` |
+| Capas del portal en el hero (de abajo hacia arriba) | `src/data/cv.ts` → `HERO_LAYERS` |
+| Captura de cada proyecto | `src/data/projects.ts` → `image` (archivo en `public/assets/projects/`) |
 | Stack del hero y de la terminal | `src/data/cv.ts` → `HERO_STACK`, `TERMINAL_STACK` |
 | Proyectos del showcase + case studies | `src/data/projects.ts` → `PROJECTS` |
 | Skills (web, ATS con años, 12 del PDF visual) | `src/data/skills.ts` → `WEB_SKILLS`, `ATS_SKILLS`, `CORE_SKILLS` |
@@ -77,9 +80,13 @@ src/
 ├── index.css                       # Tokens base, foco visible, cursor, reduced motion
 └── v3/
     ├── AppV3.tsx                   # SECTION_ORDER, temas, scroll-spy
-    ├── Hero.tsx                    # Shader WebGL + terminal
+    ├── Hero.tsx                    # Nombre, frase y botones, junto a LegacyStack
+    ├── LegacyStack.tsx             # Portal heredado que se separa en capas con el scroll
+    ├── heroMotion.ts               # Línea de tiempo del hero (funciones puras, con pruebas)
+    ├── DomainChart.tsx             # Barras de los 196 principios (sección IA)
     ├── sections.tsx                # About, Experience, Skills, Projects, Contact
     ├── sections/ClaudeEngineering.tsx
+    ├── sections/BeforeAfter.tsx    # Comparaciones con barras a escala (Experiencia)
     ├── chrome.tsx                  # Cursor, Nav, CornerTools, BottomHUD, Marquee
     ├── primitives.tsx              # Reveal, MaskReveal, TitleWords, Counter, Magnetic, Parallax, Tilt
     ├── hooks.ts                    # useInView, useMediaQuery, useReducedMotion, useScrollProgress
@@ -108,6 +115,18 @@ src/
 - **Sin `content-visibility` en las secciones**: con alturas estimadas, el menú aterrizaba cientos de px antes de la sección.
 - **Accesibilidad**: controles con `<button>`, `aria-expanded`/`aria-pressed`, paneles ocultos con `inert`, nombres accesibles que contienen el texto visible (WCAG 2.5.3), foco visible global.
 
+### Hero animado y capturas
+
+- **Solo se animan `transform` y `opacity`**; las barras van con `scaleX` (clase `.bar`), nunca con `width`.
+- **Estado final sin scroll extra** con movimiento reducido o menos de 500 px de alto. La condición está dos veces, en `LegacyStack.tsx` (`STATIC_QUERY`) y en `index.css`: se cambian juntas. No subir de 500: en un iPhone SE, Safari pasa de 553 a 628 px al esconder su barra y el hero cambiaría de modo a mitad del scroll.
+- **No medir el DOM al montar el hero**: la primera medición espera al primer `requestAnimationFrame`. En el efecto de montaje forzaba un layout y Lighthouse móvil bajaba de 100 a 97.
+- **Barras**: cada fila usa `useGrow` y arranca cuando esa fila está en pantalla; con un solo disparo por lista crecían fuera de la vista. En celular los 196 principios son texto, sin barras.
+- **Menú de descarga**: abre hacia arriba si abajo no cabe (`lib/menuPosition.ts`), porque con el hero fijo bajar la página ya no lo descubre.
+- **SAST 71 › 13 es del sistema legado**: nunca en las capas ni en las cifras del portal (lo cuida `tests/cvData.test.ts`).
+- **Capturas de proyectos**: 1200 px de ancho, WebP, con la analítica bloqueada y revisadas a ojo: sin precios, direcciones, teléfonos, nombres de dueños ni caras. Con `image: null` la tarjeta muestra sus `metrics`. Va al final de la tarjeta: arriba empujaba la descripción y los botones.
+- **`public/og.png`** (1200 × 630) es una captura del hero en su estado final, en oscuro y sin barra ni botones: se rehace si cambian el nombre, la frase, las capas o las cifras.
+- **Experiencia**: a la vista van el resumen, las viñetas con `highlight` y el stack; el resto queda en «Ver el detalle completo».
+
 ## Reglas de contenido
 
 - **Experiencia**: Grupo Salinas (Mayo 2024 – actual) y Rizosu IT (Dic 2023 – May 2024: apoyo a un sistema de gestión de empleados; me colocó en Grupo Salinas). Rizosu IT no lleva bullets ni `highlight`: en el PDF visual es una línea. Align Designs (freelance) ya no es empleo: vive solo en Proyectos (dic-2026). Digital Solutions ya no se lista ni cuenta. Las duraciones se calculan.
@@ -125,7 +144,7 @@ src/
 - **Kit de Claude Code** (`claude-code-kit`): cifras contadas el 2026-12-12 (git log y archivos): ~980 commits en 7 semanas, 56 skills propias (recontadas el 2026-12-14: 48 de eb-skills + 8 del kit, sin contar los 17 enrutadores por área), 5 agentes, 17 áreas, 1,915 pruebas, falsas alarmas 237 › 31 en 8,567 prompts. Repos privados. Nunca costos (plan, créditos de API, tope semanal) ni las skills del empleador.
 - **No publicar**: ningún cliente, proyecto o demo que no esté en `projects.ts` o en `JOBS` (la lista privada vive fuera del repo, en el plan del CV); de Ginx Estudio y SOS Sistemas solo lo técnico, sin dueños, socios, precios, dirección ni cifras de Search Console; del homelab, ni IPs, ni puertos, ni horarios de respaldo, ni topología.
 - **Homelab DevSecOps**: 23 contenedores (2026-12-07), CVE críticos 34 › 23 (2026-12-08) y "más de 160" ejecuciones de CI (el 166 es de 2026-09-22; actualizar con la API de Forgejo). Se actualizan a mano. La propuesta DevSecOps es para un empleador: publicar solo el diseño genérico (herramientas y flujo), **nunca** nombres de empresa o personas, costos, topología interna ni nada de la carpeta "NO compartir". No presentarla como implementada.
-- **Marco de buenas prácticas** (gráfica del hero y sección IA): se menciona el marco (196 principios de diseño, los IDs únicos del índice de `eb-code-principles` al 2026-12-12, + 40 de proceso) sin atribuir autoría. El conteo por dominio de `CLAUDE_ENGINEERING.framework.domains` debe sumar `principles`.
+- **Marco de buenas prácticas** (gráfica de la sección IA): se menciona el marco (196 principios de diseño, los IDs únicos del índice de `eb-code-principles` al 2026-12-12, + 40 de proceso) sin atribuir autoría. El conteo por dominio de `CLAUDE_ENGINEERING.framework.domains` debe sumar `principles`.
 
 ## Flujo de Trabajo
 
@@ -170,6 +189,7 @@ pnpm install      # dependencias (npm está bloqueado en esta máquina)
 pnpm run dev      # desarrollo
 pnpm run build    # tsc + vite build (obligatorio antes de commit)
 pnpm run lint     # debe quedar en 0 problemas
+pnpm test         # node --test: línea de tiempo del hero, cifras y viñetas
 pnpm run preview  # servir el build
 ```
 

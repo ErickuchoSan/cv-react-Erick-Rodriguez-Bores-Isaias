@@ -38,9 +38,10 @@ export function ProjectModal({ project, lang, onClose }: Props) {
         const last = focusables[focusables.length - 1];
         if (!first || !last) return;
         const active = document.activeElement;
-        if (e.shiftKey && active === first) {
+        const outside = !sheetRef.current.contains(active);
+        if (e.shiftKey && (outside || active === first)) {
           e.preventDefault(); last.focus();
-        } else if (!e.shiftKey && active === last) {
+        } else if (!e.shiftKey && (outside || active === last)) {
           e.preventDefault(); first.focus();
         }
       }

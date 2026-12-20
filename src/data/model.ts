@@ -4,10 +4,11 @@
  */
 import { pick, type Lang, type Localizable, type Localized } from '../i18n/lang';
 import { translations } from '../i18n/translations';
+import { splitBullets } from '../lib/bullets';
 import { fill, formatExperience, formatJobDuration, formatPeriod, formatYearRange, monthsBetween, plural } from '../lib/format';
 import {
-  CAREER_START, CLAUDE_ENGINEERING, COMPETENCIES, CONTACT, EDUCATION, HERO_STACK, JOBS, LANGUAGES,
-  METRICS, PERSON, PROFILE, STATS, TERMINAL_STACK, type Bullet, type JobId,
+  BEFORE_AFTER, CAREER_START, CLAUDE_ENGINEERING, COMPETENCIES, CONTACT, EDUCATION, HERO_LAYERS, HERO_PROOFS, HERO_STACK, JOBS, LANGUAGES,
+  METRICS, PERSON, PROFILE, TERMINAL_STACK, type ComparisonFacts, type JobId,
 } from './cv';
 import { PROJECTS, STACK_GROUPS, type DemoState, type ProjectId, type StackGroup } from './projects';
 import { ATS_SKILLS, CORE_SKILLS, FEATURED_TECH, WEB_SKILLS, type SkillCategory } from './skills';
@@ -23,8 +24,10 @@ export interface Job {
   summary: string;
   functions: string[];
   achievements: string[];
-  /** What the one-page visual PDF shows for this job. */
+  /** What the one-page visual PDF shows for this job, and the web before opening the detail. */
   featured: { functions: string[]; achievements: string[] };
+  /** Everything that isn't featured: the web's full detail. */
+  rest: { functions: string[]; achievements: string[] };
   stack: readonly string[];
 }
 
@@ -45,6 +48,8 @@ export interface Project {
   metrics: { value: string; label: string }[];
   role: string;
   demo: DemoState;
+  /** Capture of the public site, or null to show the metrics instead. */
+  image: string | null;
   tech: readonly string[];
   /** Listed in both PDFs. */
   pdf: boolean;
@@ -56,6 +61,11 @@ export interface ProfileLink {
   handle: string;
   /** URL without the protocol, as printed on the ATS PDF. */
   display: string;
+}
+
+/** A measured before and after; `value` scales the bars. */
+export interface Comparison extends Omit<ComparisonFacts, 'label'> {
+  label: string;
 }
 
 export interface CV {
@@ -84,8 +94,10 @@ export interface CV {
   summary: string;
   current: string;
   heroStack: readonly string[];
+  /** The portal's rebuild, animated in the hero. Layers go from the bottom up. */
+  modernization: { layers: { before: string; after: string }[]; proofs: Comparison[] };
   terminal: { stack: readonly string[]; log: string[] };
-  stats: { value: string; label: string }[];
+  beforeAfter: Comparison[];
   experience: Job[];
   skills: {
     featured: { name: string; proof: string }[];
@@ -108,11 +120,6 @@ export interface CV {
 // With two jobs, 3 + 2 bullets each fill the one-page PDF without overflowing it.
 const FEATURED_FUNCTIONS = 3;
 const FEATURED_ACHIEVEMENTS = 2;
-
-function featured(bullets: readonly Bullet[], count: number): readonly Bullet[] {
-  const flagged = bullets.filter((b) => b.highlight);
-  return (flagged.length > 0 ? flagged : bullets).slice(0, count);
-}
 
 function stackOf(
   stack: Partial<Record<StackGroup, readonly Localizable[]>>,
@@ -151,6 +158,7 @@ function currentEmployer(): string {
 export function buildCV(lang: Lang, now = new Date()): CV {
   const t = translations[lang];
   const tr = (value: Localized) => value[lang];
+  const compare = (c: ComparisonFacts): Comparison => ({ ...c, label: tr(c.label) });
   const years = yearsOfExperience(now);
   const yearsText = `${years} ${plural(lang, years, t.time.years)}`;
   const align = PROJECTS[0];
@@ -184,6 +192,10 @@ export function buildCV(lang: Lang, now = new Date()): CV {
     summary: fill(tr(PROFILE.summary), { years: yearsText }),
     current: tr(PROFILE.current),
     heroStack: HERO_STACK,
+    modernization: {
+      layers: HERO_LAYERS.map((l) => ({ before: pick(l.before, lang), after: pick(l.after, lang) })),
+      proofs: HERO_PROOFS.map(compare),
+    },
     terminal: {
       stack: TERMINAL_STACK,
       log: [
@@ -193,25 +205,24 @@ export function buildCV(lang: Lang, now = new Date()): CV {
         `7c4f912 test: ${METRICS.automatedTests} automated tests`,
       ],
     },
-    stats: [
-      { value: String(years), label: t.about.yearsStat },
-      ...STATS.map((s) => ({ value: s.value, label: tr(s.label) })),
-    ],
-    experience: JOBS.map((job) => ({
-      id: job.id,
-      role: tr(job.role),
-      company: job.company,
-      period: formatPeriod(lang, job.start, job.end),
-      duration: formatJobDuration(lang, job.start, job.end, now),
-      summary: tr(job.summary),
-      functions: job.functions.map(tr),
-      achievements: job.achievements.map(tr),
-      featured: {
-        functions: featured(job.functions, FEATURED_FUNCTIONS).map(tr),
-        achievements: featured(job.achievements, FEATURED_ACHIEVEMENTS).map(tr),
-      },
-      stack: job.stack,
-    })),
+    beforeAfter: BEFORE_AFTER.map(compare),
+    experience: JOBS.map((job) => {
+      const functions = splitBullets(job.functions, FEATURED_FUNCTIONS);
+      const achievements = splitBullets(job.achievements, FEATURED_ACHIEVEMENTS);
+      return {
+        id: job.id,
+        role: tr(job.role),
+        company: job.company,
+        period: formatPeriod(lang, job.start, job.end),
+        duration: formatJobDuration(lang, job.start, job.end, now),
+        summary: tr(job.summary),
+        functions: job.functions.map(tr),
+        achievements: job.achievements.map(tr),
+        featured: { functions: functions.featured.map(tr), achievements: achievements.featured.map(tr) },
+        rest: { functions: functions.rest.map(tr), achievements: achievements.rest.map(tr) },
+        stack: job.stack,
+      };
+    }),
     skills: {
       featured: FEATURED_TECH.map((f) => ({ name: f.name, proof: tr(f.proof) })),
       web: (Object.keys(WEB_SKILLS) as SkillCategory[]).map((id) => ({
@@ -255,6 +266,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       metrics: p.metrics.map((m) => ({ value: m.value, label: tr(m.label) })),
       role: tr(p.role),
       demo: p.demo,
+      image: p.image,
       tech: p.tech,
       pdf: p.pdf,
     })),

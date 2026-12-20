@@ -5,6 +5,7 @@ import { THEMES, type ThemeName } from './theme';
 import type { PdfTheme } from '../components/PDF/leafStyles';
 import type { Lang } from '../i18n/lang';
 import { translations } from '../i18n/translations';
+import { menuPosition, type MenuPosition } from '../lib/menuPosition';
 
 const PdfMenu = lazy(() => import('./PdfMenu'));
 
@@ -28,7 +29,7 @@ function toPdfTheme(name: ThemeName): PdfTheme {
 
 export function DownloadV3({ lang, themeName, accent }: Props) {
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState<{ left: number; top: number; width: number } | null>(null);
+  const [pos, setPos] = useState<MenuPosition | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
@@ -42,10 +43,7 @@ export function DownloadV3({ lang, themeName, accent }: Props) {
     if (!open || !btn) return;
     let raf = 0;
     const measure = () => {
-      const r = btn.getBoundingClientRect();
-      const width = Math.min(Math.max(r.width, 280), window.innerWidth - 24);
-      const left = Math.max(12, Math.min(r.left, window.innerWidth - width - 12));
-      setPos({ left, top: r.bottom + 8, width });
+      setPos(menuPosition(btn.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight }));
     };
     measure();
     const onScroll = () => {
@@ -109,7 +107,8 @@ export function DownloadV3({ lang, themeName, accent }: Props) {
           id={MENU_ID}
           style={{
             position: 'fixed',
-            left: pos.left, top: pos.top, minWidth: pos.width,
+            left: pos.left, top: pos.top, bottom: pos.bottom, minWidth: pos.width,
+            maxHeight: pos.maxHeight, overflowY: 'auto',
             zIndex: LAYER.overlay,
           }}
         >

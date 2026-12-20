@@ -81,21 +81,31 @@ function queueReveal(el: Element, slot: number): number {
  * useInView for reveals: also returns how long to wait before starting, fixed the moment the
  * element comes into view. `slot` is how long it holds the queue (null: don't queue, wait 0).
  */
-export function useReveal<T extends Element = HTMLElement>(slot: number | null) {
+export function useReveal<T extends Element = HTMLElement>(slot: number | null, rootMargin = REVEAL.rootMargin) {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState(() => ({ shown: typeof IntersectionObserver === 'undefined', wait: 0 }));
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = observerFor(REVEAL.threshold, REVEAL.rootMargin);
+    const io = observerFor(REVEAL.threshold, rootMargin);
     callbacks.set(el, () => setState({ shown: true, wait: slot === null ? 0 : queueReveal(el, slot) }));
     io.observe(el);
     return () => {
       io.unobserve(el);
       callbacks.delete(el);
     };
-  }, [slot]);
+  }, [slot, rootMargin]);
 
   return [ref, state.shown, state.wait] as const;
+}
+
+/**
+ * For a row with a bar that grows: it starts once that row is on screen, so the growth is seen.
+ * With reduced motion the bar has its final size from the start.
+ */
+export function useGrow<T extends Element>() {
+  const [ref, shown] = useReveal<T>(null, '0px 0px -10% 0px');
+  const reduced = useReducedMotion();
+  return [ref, shown || reduced] as const;
 }

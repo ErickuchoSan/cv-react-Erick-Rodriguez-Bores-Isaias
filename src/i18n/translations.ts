@@ -39,12 +39,14 @@ const es = {
     ctaEvidence: 'Ver la evidencia',
     ctaContact: 'Escribirme',
     status: 'Abierto a nuevos retos. Híbrido o remoto.',
-    chart: {
-      title: 'Los principios contra los que escribo y reviso código',
-      sample: 'Cada uno con ID estable, severidad y excepciones válidas',
-      total: 'Principios en total',
-      source: 'Conteo del índice del marco, diciembre de 2026',
-    },
+    /** Captions of the hero animation, one per `heroFrame().step`. */
+    steps: [
+      { title: 'El portal heredado.', text: '.NET Framework 4.8 + WCF + jQuery' },
+      { title: 'Se separa.', text: 'Cada capa se reconstruye por su lado' },
+      { title: 'Así quedó.', text: '.NET 10 + Angular 22, en producción' },
+      { title: 'Con evidencia.', text: 'Cada cambio con pruebas y plan de reverso' },
+    ],
+    layersLabel: 'Portal de auditoría, capa por capa: antes y después',
   },
   download: {
     cta: 'Descargar CV',
@@ -69,13 +71,16 @@ const es = {
     location: 'Ubicación',
     scheduleLabel: 'Jornada',
     scheduleValue: 'Tiempo completo',
-    yearsStat: 'Años de experiencia',
   },
   experience: {
     label: 'Experiencia',
     title: 'Dónde he trabajado.',
+    comparisons: 'Antes y después, medido',
+    before: 'Antes',
+    after: 'Después',
     responsibilities: 'Responsabilidades',
     achievements: 'Logros',
+    fullDetail: 'Ver el detalle completo',
   },
   skills: {
     label: 'Stack técnico',
@@ -95,7 +100,8 @@ const es = {
     capabilitiesLabel: 'Cómo trabajo con la IA',
     frameworkLabel: 'Marco de buenas prácticas',
     frameworkUnit: 'principios de diseño, cada uno con ID y severidad',
-    frameworkDomains: 'Dominios del marco',
+    frameworkDomains: 'Principios por dominio',
+    frameworkSource: 'Conteo del índice del marco, diciembre de 2026',
   },
   projects: {
     label: 'Proyectos',
@@ -106,6 +112,7 @@ const es = {
     demoInConstruction: 'En desarrollo',
     privateInfra: 'Proyecto privado',
     viewDemo: 'Ver el sitio en producción',
+    screenshotOf: (name: string) => `Captura del sitio de ${name}`,
   },
   caseStudy: {
     close: 'Cerrar',
@@ -191,12 +198,13 @@ const en: Translations = {
     ctaEvidence: 'See the evidence',
     ctaContact: 'Email me',
     status: 'Open to new challenges. Hybrid or remote.',
-    chart: {
-      title: 'The principles I write and review code against',
-      sample: 'Each one with a stable ID, a severity and its valid exceptions',
-      total: 'Principles in total',
-      source: 'Counted from the framework’s index, December 2026',
-    },
+    steps: [
+      { title: 'The legacy portal.', text: '.NET Framework 4.8 + WCF + jQuery' },
+      { title: 'It comes apart.', text: 'Each layer is rebuilt on its own' },
+      { title: 'The result.', text: '.NET 10 + Angular 22, in production' },
+      { title: 'With evidence.', text: 'Every change with tests and a rollback plan' },
+    ],
+    layersLabel: 'Audit portal, layer by layer: before and after',
   },
   download: {
     cta: 'Download CV',
@@ -221,13 +229,16 @@ const en: Translations = {
     location: 'Location',
     scheduleLabel: 'Schedule',
     scheduleValue: 'Full-time',
-    yearsStat: 'Years of experience',
   },
   experience: {
     label: 'Experience',
     title: 'Where I’ve worked.',
+    comparisons: 'Before and after, measured',
+    before: 'Before',
+    after: 'After',
     responsibilities: 'Responsibilities',
     achievements: 'Achievements',
+    fullDetail: 'See the full detail',
   },
   skills: {
     label: 'Tech stack',
@@ -247,7 +258,8 @@ const en: Translations = {
     capabilitiesLabel: 'How I work with AI',
     frameworkLabel: 'Best-practices framework',
     frameworkUnit: 'design principles, each with an ID and a severity',
-    frameworkDomains: 'Framework domains',
+    frameworkDomains: 'Principles per domain',
+    frameworkSource: 'Counted from the framework’s index, December 2026',
   },
   projects: {
     label: 'Projects',
@@ -258,6 +270,7 @@ const en: Translations = {
     demoInConstruction: 'In development',
     privateInfra: 'Private project',
     viewDemo: 'Visit the live site',
+    screenshotOf: (name: string) => `Screenshot of the ${name} site`,
   },
   caseStudy: {
     close: 'Close',

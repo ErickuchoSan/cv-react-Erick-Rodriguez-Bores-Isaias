@@ -1,5 +1,6 @@
 import { Reveal, TitleWords } from '../primitives';
 import { Figures, SectionTitle } from '../chrome';
+import { DomainChart } from '../DomainChart';
 import type { CV } from '../../data/model';
 import type { Lang } from '../../i18n/lang';
 import { translations } from '../../i18n/translations';
@@ -9,7 +10,7 @@ interface Props {
   lang: Lang;
 }
 
-/** How AI is the working method: counted figures, how the kit works, and the framework charted in the hero. */
+/** How AI is the working method: counted figures, how the kit works, and the framework, charted by domain. */
 export function ClaudeEngineeringV3({ data, lang }: Props) {
   const t = translations[lang].claudeEngineering;
   const { framework } = data.claude;
@@ -58,11 +59,9 @@ export function ClaudeEngineeringV3({ data, lang }: Props) {
             <div style={{ fontSize: 14, color: 'var(--fg-muted)', marginTop: 8 }}>{t.frameworkUnit}</div>
           </div>
           <div>
-            <p style={{ fontSize: 16, lineHeight: 1.65, margin: '0 0 16px', maxWidth: '68ch' }}>{framework.summary}</p>
-            <p style={{ fontSize: 14, lineHeight: 1.6, color: 'var(--fg-muted)', margin: 0 }}>
-              <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>{t.frameworkDomains}: </strong>
-              {framework.domains.map((d) => `${d.name} (${d.count})`).join(', ')}.
-            </p>
+            <p style={{ fontSize: 16, lineHeight: 1.65, margin: '0 0 24px', maxWidth: '68ch' }}>{framework.summary}</p>
+            <DomainChart domains={framework.domains} label={t.frameworkDomains} />
+            <p style={{ fontSize: 13, color: 'var(--fg-muted)', margin: '16px 0 0' }}>{t.frameworkSource}</p>
           </div>
         </div>
       </Reveal>

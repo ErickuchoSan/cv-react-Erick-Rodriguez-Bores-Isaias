@@ -1,10 +1,11 @@
-import { useState, type CSSProperties } from 'react';
+import { useCallback, useState, type CSSProperties } from 'react';
 import { Reveal, TitleWords } from './primitives';
 import { useReveal } from './hooks';
 import { Figures, SectionTitle } from './chrome';
+import { BeforeAfter } from './sections/BeforeAfter';
 import { ProjectModal } from './projects/ProjectModal';
 import { demoCopy } from './projects/demoCopy';
-import type { CV } from '../data/model';
+import type { CV, Project } from '../data/model';
 import type { DemoState, ProjectId } from '../data/projects';
 import type { Lang } from '../i18n/lang';
 import { translations } from '../i18n/translations';
@@ -62,10 +63,6 @@ export function AboutV3({ data: D, lang }: SectionProps) {
         </Reveal>
       </div>
 
-      <Reveal style={{ marginTop: 'clamp(48px, 7vw, 88px)' }}>
-        <Figures items={D.stats} />
-      </Reveal>
-
       <style>{`
         @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr !important; } }
       `}</style>
@@ -74,6 +71,31 @@ export function AboutV3({ data: D, lang }: SectionProps) {
 }
 
 // ═══ EXPERIENCE ═══════════════════════════════════════════════════════════
+/** Responsibilities and achievements of a job; a title only shows when it has something under it. */
+function JobBullets({ functions, achievements, lang }: { functions: string[]; achievements: string[]; lang: Lang }) {
+  const t = translations[lang].experience;
+  return (
+    <>
+      {functions.length > 0 && (
+        <>
+          <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.responsibilities}</h3>
+          <ul className="job-list">
+            {functions.map((b) => <li key={b}>{b}</li>)}
+          </ul>
+        </>
+      )}
+      {achievements.length > 0 && (
+        <>
+          <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.achievements}</h3>
+          <ul className="job-list job-list--wins">
+            {achievements.map((a) => <li key={a}>{a}</li>)}
+          </ul>
+        </>
+      )}
+    </>
+  );
+}
+
 export function ExperienceV3({ data: D, lang }: SectionProps) {
   const [open, setOpen] = useState(0);
   const t = translations[lang].experience;
@@ -83,6 +105,11 @@ export function ExperienceV3({ data: D, lang }: SectionProps) {
       <SectionTitle>
         <TitleWords parts={[{ text: t.title }]} />
       </SectionTitle>
+
+      <Reveal>
+        <h3 className="eyebrow">{t.comparisons}</h3>
+        <BeforeAfter items={D.beforeAfter} labels={t} />
+      </Reveal>
 
       <ol style={{ listStyle: 'none', margin: 0, padding: 0, borderBottom: '1px solid var(--line-strong)' }}>
         {D.experience.map((job, i) => {
@@ -134,23 +161,18 @@ export function ExperienceV3({ data: D, lang }: SectionProps) {
                   <div style={{ maxWidth: 860, paddingBottom: 32 }}>
                     <p style={{ fontSize: 17, lineHeight: 1.6, margin: '0 0 24px' }}>{job.summary}</p>
 
-                    <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.responsibilities}</h3>
-                    <ul className="job-list">
-                      {job.functions.map((b) => <li key={b}>{b}</li>)}
-                    </ul>
-
-                    {job.achievements.length > 0 && (
-                      <>
-                        <h3 className="eyebrow" style={{ marginBottom: 8 }}>{t.achievements}</h3>
-                        <ul className="job-list job-list--wins">
-                          {job.achievements.map((a) => <li key={a}>{a}</li>)}
-                        </ul>
-                      </>
-                    )}
+                    <JobBullets {...job.featured} lang={lang} />
 
                     <ul aria-label="Stack" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 }}>
                       {job.stack.map((s) => <li key={s} className="tag">{s}</li>)}
                     </ul>
+
+                    {job.rest.functions.length + job.rest.achievements.length > 0 && (
+                      <details className="job-detail">
+                        <summary>{t.fullDetail}</summary>
+                        <JobBullets {...job.rest} lang={lang} />
+                      </details>
+                    )}
                   </div>
                 </div>
               </div>
@@ -164,6 +186,14 @@ export function ExperienceV3({ data: D, lang }: SectionProps) {
         .job-list li { margin-bottom: 8px; padding-left: 4px; }
         .job-list li::marker { color: var(--fg-dim); }
         .job-list--wins li::marker { color: var(--accent); }
+        .job-detail { margin-top: 24px; }
+        .job-detail > summary {
+          width: fit-content; padding: 10px 0; cursor: pointer; font-weight: 600; font-size: 15px;
+          text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong);
+        }
+        /* Inside the edge: the job panel clips what sticks out. */
+        .job-detail > summary:focus-visible { outline-offset: -2px; }
+        .job-detail[open] > summary { margin-bottom: 16px; }
         @media (max-width: 640px) {
           .job-head { grid-template-columns: minmax(0, 1fr) 28px !important; }
           .job-period { grid-column: 1; grid-row: 2; text-align: left !important; }
@@ -258,6 +288,8 @@ export function SkillsV3({ data: D, lang }: SectionProps) {
 export function ProjectsV3({ data: D, lang }: SectionProps) {
   const [active, setActive] = useState(0);
   const [openId, setOpenId] = useState<ProjectId | null>(null);
+  // Stable: the modal gives the focus back when this changes, and the page re-renders while it scrolls.
+  const closeProject = useCallback(() => setOpenId(null), []);
   const openProject = openId ? D.projects.find((p) => p.id === openId) ?? null : null;
   const t = translations[lang].projects;
   // Revealed in place: wrapping the sticky preview in <Reveal> would pin it to the wrapper.
@@ -303,7 +335,7 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
         </ul>
 
         <div ref={previewRef} id="project-preview" className="proj-preview" style={{
-          position: 'sticky', top: 84, alignSelf: 'start', scrollMarginTop: 76,
+          position: 'sticky', top: 84, alignSelf: 'start',
           background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: 12,
           padding: 'clamp(24px, 3vw, 40px)',
           opacity: previewIn ? 1 : 0,
@@ -333,6 +365,8 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
                   ? <a href={p.demo.url} target="_blank" rel="noopener noreferrer" className="btn-secondary">{t.viewDemo}</a>
                   : <DemoBadge demo={p.demo} lang={lang} />}
               </div>
+              {/* Last: above the text it pushed the description and the buttons out of a quick read. */}
+              <ProjectVisual project={p} lang={lang} />
             </div>
           )}
         </div>
@@ -345,8 +379,22 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
         }
       `}</style>
 
-      <ProjectModal project={openProject} lang={lang} onClose={() => setOpenId(null)} />
+      <ProjectModal project={openProject} lang={lang} onClose={closeProject} />
     </section>
+  );
+}
+
+/** The project at a glance: a capture of its public site, or its figures when there is none (or it fails to load). */
+function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div style={{ marginTop: 28 }}>
+      {p.image && !failed ? (
+        <div className="shot">
+          <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        </div>
+      ) : <Figures items={p.metrics} />}
+    </div>
   );
 }
 

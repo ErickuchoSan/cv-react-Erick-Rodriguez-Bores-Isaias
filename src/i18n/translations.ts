@@ -47,12 +47,6 @@ const es = {
       { title: 'Con evidencia.', text: 'Cada cambio con pruebas y plan de reverso' },
     ],
     layersLabel: 'Portal de auditoría, capa por capa: antes y después',
-    chart: {
-      title: 'Los principios contra los que escribo y reviso código',
-      sample: 'Cada uno con ID estable, severidad y excepciones válidas',
-      total: 'Principios en total',
-      source: 'Conteo del índice del marco, diciembre de 2026',
-    },
   },
   download: {
     cta: 'Descargar CV',
@@ -103,7 +97,8 @@ const es = {
     capabilitiesLabel: 'Cómo trabajo con la IA',
     frameworkLabel: 'Marco de buenas prácticas',
     frameworkUnit: 'principios de diseño, cada uno con ID y severidad',
-    frameworkDomains: 'Dominios del marco',
+    frameworkDomains: 'Principios por dominio',
+    frameworkSource: 'Conteo del índice del marco, diciembre de 2026',
   },
   projects: {
     label: 'Proyectos',
@@ -206,12 +201,6 @@ const en: Translations = {
       { title: 'With evidence.', text: 'Every change with tests and a rollback plan' },
     ],
     layersLabel: 'Audit portal, layer by layer: before and after',
-    chart: {
-      title: 'The principles I write and review code against',
-      sample: 'Each one with a stable ID, a severity and its valid exceptions',
-      total: 'Principles in total',
-      source: 'Counted from the framework’s index, December 2026',
-    },
   },
   download: {
     cta: 'Download CV',
@@ -262,7 +251,8 @@ const en: Translations = {
     capabilitiesLabel: 'How I work with AI',
     frameworkLabel: 'Best-practices framework',
     frameworkUnit: 'design principles, each with an ID and a severity',
-    frameworkDomains: 'Framework domains',
+    frameworkDomains: 'Principles per domain',
+    frameworkSource: 'Counted from the framework’s index, December 2026',
   },
   projects: {
     label: 'Projects',

@@ -57,10 +57,9 @@ export const PROFILE = {
   },
 } satisfies Record<string, Localized>;
 
-/** Headline numbers reused by the stats strip, the hero terminal and the Align Designs case study. */
+/** Headline numbers reused by the hero, its terminal and the Align Designs case study. */
 export const METRICS = {
   automatedTests: '1,000+',
-  rowsMigrated: '2.8M',
   portalEndpoints: 151,
   sastFindings: '71 → 13',
   /** Align Designs: 47 unit test files + 19 E2E specs. */
@@ -113,8 +112,11 @@ export const HERO_LAYERS = [
 
 export const HERO_PROOFS = [COMPARISONS.mainQuery, COMPARISONS.portalTests, COMPARISONS.tablesWithoutKey] as const;
 
+/** Above the jobs in Experience. */
+export const BEFORE_AFTER = [COMPARISONS.mainQuery, COMPARISONS.portalTests, COMPARISONS.sast, COMPARISONS.databasePackage] as const;
+
 export interface Bullet extends Localized {
-  /** Shown on the one-page visual PDF (3 functions + 2 achievements per job). */
+  /** Shown on the one-page visual PDF and up front on the web (3 functions + 2 achievements per job). */
   highlight?: true;
 }
 
@@ -333,13 +335,6 @@ export const COMPETENCIES = [
     desc: { es: 'Comunicación asertiva, adaptabilidad y colaboración efectiva', en: 'Assertive communication, adaptability and effective collaboration' },
   },
 ] as const satisfies readonly { title: Localized; desc: Localized }[];
-
-/** Stats strip under "About" — the first stat (years) is computed and prepended by the model. */
-export const STATS = [
-  { value: METRICS.automatedTests, label: { es: 'Pruebas automatizadas', en: 'Automated tests' } },
-  { value: METRICS.rowsMigrated, label: { es: 'Filas migradas', en: 'Rows migrated' } },
-  { value: METRICS.sastFindings, label: { es: 'Hallazgos SAST', en: 'SAST findings' } },
-] as const satisfies readonly { value: string; label: Localized }[];
 
 /** Tech strip in the hero. */
 export const HERO_STACK = ['.NET', 'React', 'PostgreSQL', 'Docker', 'NestJS'] as const;

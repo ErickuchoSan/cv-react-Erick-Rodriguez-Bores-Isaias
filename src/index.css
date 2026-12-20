@@ -344,6 +344,30 @@ em {
 .domain-count { font: 400 13px var(--font-data); color: var(--accent-ink); }
 .domain-chart .bar { grid-column: 1 / -1; }
 
+/* Before and after: a label, then one row per bar (name, bar, figure). */
+.before-after {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 44px) clamp(28px, 6vw, 88px);
+  list-style: none;
+  margin: 0 0 clamp(48px, 6vw, 80px);
+  padding: 0;
+}
+.before-after h4 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+.before-after p {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 6.5em;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--fg-muted);
+}
+.before-after .bar { height: 14px; border-radius: 2px; }
+.before-after-value { font: 400 15px var(--font-data); letter-spacing: -0.03em; text-align: right; white-space: nowrap; }
+strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
+@media (max-width: 760px) { .before-after { grid-template-columns: minmax(0, 1fr); } }
+
 /* Mobile perf: kill expensive backdrop-filter, simplify shadows */
 @media (max-width: 768px), (pointer: coarse) {
   *, *::before, *::after {

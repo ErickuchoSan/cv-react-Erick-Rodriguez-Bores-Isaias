@@ -50,9 +50,9 @@
 
 **Files:** Create `src/v3/DomainChart.tsx` (sale de `Hero.tsx`); Modify `src/v3/sections/ClaudeEngineering.tsx`, `translations.ts`.
 
-- [ ] `DomainChart({ domains, lang })`: barras con `scaleX` al entrar (`useReveal`). Reemplaza el párrafo de dominios; se borran
+- [x] `DomainChart({ domains, lang })`: barras con `scaleX` al entrar (`useReveal`). Reemplaza el párrafo de dominios; se borran
   `hero.chart.total`, `hero.chart.title` y `frameworkDomains` si nadie los usa.
-- [ ] Lint y build. Commit.
+- [x] Lint y build. Commit.
 
 ### Task 3: Experiencia
 
@@ -61,10 +61,10 @@
 **Interfaces (produce):** `CV.beforeAfter: { label: string; before: { text: string; value: number }; after: { text: string; value: number } }[]`;
 `Job.rest: { functions: string[]; achievements: string[] }` = lo que no está en `featured`.
 
-- [ ] `BeforeAfter`: la barra de «después» arranca al tamaño de «antes» y llega al suyo.
-- [ ] Cada empleo muestra `featured`; `rest` en un `<details>` nativo. Títulos solo si hay elementos.
-- [ ] Quitar la tira de cifras de Perfil y lo que quede sin uso (`STATS`, `CV.stats`, `about.yearsStat`).
-- [ ] Comprobar que `featured` + `rest` suman todos los textos del empleo. Lint y build. Commit.
+- [x] `BeforeAfter`: la barra de «después» arranca al tamaño de «antes» y llega al suyo.
+- [x] Cada empleo muestra `featured`; `rest` en un `<details>` nativo. Títulos solo si hay elementos.
+- [x] Quitar la tira de cifras de Perfil y lo que quede sin uso (`STATS`, `CV.stats`, `about.yearsStat`).
+- [x] Comprobar que `featured` + `rest` suman todos los textos del empleo. Lint y build. Commit.
 
 ### Task 4: Proyectos
 

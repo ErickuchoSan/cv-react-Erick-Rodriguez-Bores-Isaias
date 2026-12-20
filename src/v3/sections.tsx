@@ -384,7 +384,7 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
   );
 }
 
-/** The project at a glance: a capture of its public site, or its figures when there is none (or it fails to load). */
+/** The project at a glance: a capture of its public site, or its figures when there is none (or it fails to load), with its clip if it has one. */
 function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -394,6 +394,14 @@ function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
           <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />
         </div>
       ) : <Figures items={p.metrics} />}
+      {p.video && !failed && (
+        // Keyed: a <video> keeps playing the old language when only its sources change.
+        <video key={p.video.src} className="clip" controls muted playsInline preload="none"
+          poster={`${p.video.src}.webp`} aria-label={p.video.alt}>
+          <source src={`${p.video.src}.webm`} type="video/webm" />
+          <source src={`${p.video.src}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
+        </video>
+      )}
     </div>
   );
 }

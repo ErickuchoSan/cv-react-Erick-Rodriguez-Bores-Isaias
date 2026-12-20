@@ -246,6 +246,8 @@ export function makeLeafStyles(theme: PdfTheme, accent: string) {
       lineHeight: 1.35,
       marginBottom: 3,
     },
+    projectPart: { marginBottom: 4 },
+    projectPartName: { fontWeight: 700, color: bodyFg },
     techRow: {
       flexDirection: 'row' as const,
       flexWrap: 'wrap' as const,

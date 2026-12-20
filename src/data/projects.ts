@@ -47,6 +47,8 @@ export interface ProjectFacts {
    */
   video: { src: string; alt: Localized } | null;
   tech: readonly string[];
+  /** Built for a business: the PDFs list these together, as one project with a part each. */
+  client: boolean;
   /** Listed in both PDFs. The visual PDF is one page and the ATS one fills 3: measure before adding. */
   pdf: boolean;
 }
@@ -133,6 +135,7 @@ export const PROJECTS = [
     image: '/assets/projects/align-designs.webp',
     video: null,
     tech: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma', 'Redis', 'Docker', 'DigitalOcean', 'JWT/OTP'],
+    client: true,
     // Not a job any more: the PDFs list it here, as a project.
     pdf: true,
   },
@@ -226,6 +229,7 @@ export const PROJECTS = [
       },
     },
     tech: ['Claude Code', 'Skills', 'Hooks', 'Subagents', 'MCP', 'Python', 'pytest'],
+    client: false,
     pdf: true,
   },
   {
@@ -313,7 +317,8 @@ export const PROJECTS = [
     image: '/assets/projects/ginx-estudio.webp',
     video: null,
     tech: ['React 19', 'Vite', 'Node.js', 'SQLite', 'nginx', 'Cloudflare', 'Forgejo Actions', 'Gemini TTS'],
-    pdf: false,
+    client: true,
+    pdf: true,
   },
   {
     id: 'sos-sistemas',
@@ -400,7 +405,8 @@ export const PROJECTS = [
     image: '/assets/projects/sos-sistemas.webp',
     video: null,
     tech: ['React 19', 'Vite', 'Hono', 'SQLite', 'Playwright', 'nginx', 'Cloudflare', 'SonarQube'],
-    pdf: false,
+    client: true,
+    pdf: true,
   },
   {
     id: 'homelab-devsecops',
@@ -496,6 +502,7 @@ export const PROJECTS = [
       },
     },
     tech: ['Docker Compose', 'Forgejo Actions', 'SonarQube', 'Trivy', 'Nginx', 'Cloudflare Tunnel', 'Tailscale', 'Ubuntu Server'],
+    client: false,
     pdf: true,
   },
 ] as const satisfies readonly ProjectFacts[];

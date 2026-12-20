@@ -177,6 +177,15 @@ const styles = StyleSheet.create({
         color: '#000000',
         marginBottom: 2,
     },
+    projectPart: {
+        paddingLeft: 8,
+    },
+    projectPartName: {
+        fontSize: 9.5,
+        fontFamily: 'Helvetica-Bold',
+        color: '#000000',
+        marginBottom: 1,
+    },
     projectDesc: {
         fontSize: 9.5,
         fontFamily: 'Helvetica',
@@ -229,6 +238,7 @@ interface Props {
 export function CVDocumentATS({ lang }: Props) {
     const cv = useMemo(() => buildCV(lang), [lang]);
     const t = translations[lang].pdf;
+    const projects = cv.projects.filter((p) => p.pdf);
     const { contact } = cv;
 
     return (
@@ -334,7 +344,17 @@ export function CVDocumentATS({ lang }: Props) {
 
                 {/* ===== FEATURED PROJECTS ===== */}
                 <SectionTitle>{t.atsProjects}</SectionTitle>
-                {cv.projects.filter((p) => p.pdf).map((project) => (
+                <View wrap={false}>
+                    <Text style={styles.projectTitle}>{t.clientProjects}</Text>
+                    {projects.filter((p) => p.client).map((project) => (
+                        <View key={project.id} style={[styles.projectItem, styles.projectPart]}>
+                            <Text style={styles.projectPartName}>{project.name}</Text>
+                            <Text style={styles.projectDesc}>{project.description}</Text>
+                            <Text style={styles.projectTech}>{t.atsTechnologies} {project.tech.join(', ')}</Text>
+                        </View>
+                    ))}
+                </View>
+                {projects.filter((p) => !p.client).map((project) => (
                     <View key={project.id} style={styles.projectItem} wrap={false}>
                         <Text style={styles.projectTitle}>{project.name}</Text>
                         <Text style={styles.projectDesc}>{project.description}</Text>

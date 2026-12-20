@@ -53,6 +53,8 @@ export interface Project {
   /** Silent clip in this language, without its extension, or null. */
   video: { src: string; alt: string } | null;
   tech: readonly string[];
+  /** Listed in the PDFs as a part of the businesses project. */
+  client: boolean;
   /** Listed in both PDFs. */
   pdf: boolean;
 }
@@ -271,6 +273,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       image: p.image,
       video: p.video && { src: `${p.video.src}-${lang}`, alt: tr(p.video.alt) },
       tech: p.tech,
+      client: p.client,
       pdf: p.pdf,
     })),
     claude: {

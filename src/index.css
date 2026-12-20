@@ -384,8 +384,13 @@ strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
 /* In a project card the figures share a narrower row: one size, never split in two lines. */
 .proj-preview .figure-value { font-size: 26px; white-space: nowrap; }
 
-/* Capture of a site: its top, sliding down to the end of the page under the pointer. */
+/* Capture of a site: its top, sliding down to the end of the page under the pointer or when pressed. */
 .shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
   aspect-ratio: 16 / 10;
   container-type: size;
   overflow: hidden;
@@ -402,8 +407,29 @@ strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
   border-radius: 8px;
   background: var(--bg-2);
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+/* Touch screens get no hover preview, so they are told the capture can be tapped; it goes once tapped. */
+.shot-hint {
+  display: none;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 500 13px var(--font-sans);
+  color: var(--fg);
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  border: 1px solid var(--line-strong);
+}
+@media (hover: none) { .shot-hint { display: block; } }
+.shot[aria-pressed='true'] .shot-hint { opacity: 0; }
+/* Pressed, it shows the end on any screen; with reduced motion it jumps there instead of sliding. */
+.shot[aria-pressed='true'] img { transform: translateY(calc(-100% + 100cqh)); }
+@media (prefers-reduced-motion: no-preference) {
   .shot img { transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+  .shot[aria-pressed='true'] img { transition: transform 5s ease-in-out 150ms; }
+  .shot-hint { transition: opacity 300ms; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .shot:hover img { transform: translateY(calc(-100% + 100cqh)); transition: transform 5s ease-in-out 150ms; }
 }
 

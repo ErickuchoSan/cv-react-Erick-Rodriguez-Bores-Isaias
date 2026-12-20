@@ -123,7 +123,7 @@ src/
 - **Barras**: cada fila usa `useGrow` y arranca cuando esa fila está en pantalla; con un solo disparo por lista crecían fuera de la vista. En celular los 196 principios son texto, sin barras.
 - **Menú de descarga**: abre hacia arriba si abajo no cabe (`lib/menuPosition.ts`), porque con el hero fijo bajar la página ya no lo descubre.
 - **SAST 71 › 13 es del sistema legado**: nunca en las capas ni en las cifras del portal (lo cuida `tests/cvData.test.ts`).
-- **Capturas de proyectos**: 1200 px de ancho, WebP, con la analítica bloqueada y revisadas a ojo: sin precios, direcciones, teléfonos, nombres de dueños ni caras. Con `image: null` la tarjeta muestra sus `metrics`. Va al final de la tarjeta: arriba empujaba la descripción y los botones.
+- **Capturas de proyectos**: 1200 px de ancho, WebP, con la analítica bloqueada y revisadas a ojo: sin precios, direcciones, teléfonos, nombres de dueños ni caras. Con `image: null` la tarjeta muestra sus `metrics`. Lo que no se puede publicar y está arriba en la página se difumina (SOS: nombre del dueño y teléfono); Ginx se corta antes de las fotos con caras y los precios. La captura es un botón: baja con el puntero, al tocarla o con Enter, y en táctil lleva el aviso «Toca para ver toda la página». Va al final de la tarjeta: arriba empujaba la descripción y los botones.
 - **`public/og.png`** (1200 × 630) es una captura del hero en su estado final, en oscuro y sin barra ni botones: se rehace si cambian el nombre, la frase, las capas o las cifras.
 - **Experiencia**: a la vista van el resumen, las viñetas con `highlight` y el stack; el resto queda en «Ver el detalle completo».
 

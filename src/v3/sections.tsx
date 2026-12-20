@@ -395,6 +395,7 @@ function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
         <button type="button" className="shot" aria-pressed={scrolled} onClick={() => setScrolled(s => !s)}
           aria-label={translations[lang].projects.scrollShot(p.name)}>
           <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+          <span className="shot-hint" aria-hidden="true">{translations[lang].projects.tapToScroll}</span>
         </button>
       ) : <Figures items={p.metrics} />}
       {p.video && !failed && (

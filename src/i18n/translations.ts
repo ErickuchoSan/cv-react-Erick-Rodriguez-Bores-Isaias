@@ -114,6 +114,7 @@ const es = {
     viewDemo: 'Ver el sitio en producción',
     screenshotOf: (name: string) => `Captura del sitio de ${name}`,
     scrollShot: (name: string) => `Recorrer la captura del sitio de ${name}`,
+    tapToScroll: 'Toca para ver toda la página ↓',
     silentClip: (seconds: number) => `Video sin sonido · ${seconds} s`,
   },
   caseStudy: {
@@ -275,6 +276,7 @@ const en: Translations = {
     viewDemo: 'Visit the live site',
     screenshotOf: (name: string) => `Screenshot of the ${name} site`,
     scrollShot: (name: string) => `Scroll through the screenshot of the ${name} site`,
+    tapToScroll: 'Tap to see the whole page ↓',
     silentClip: (seconds: number) => `Silent video · ${seconds} s`,
   },
   caseStudy: {

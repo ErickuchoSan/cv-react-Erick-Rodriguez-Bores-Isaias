@@ -48,6 +48,8 @@ export interface Project {
   metrics: { value: string; label: string }[];
   role: string;
   demo: DemoState;
+  /** Capture of the public site, or null to show the metrics instead. */
+  image: string | null;
   tech: readonly string[];
   /** Listed in both PDFs. */
   pdf: boolean;
@@ -264,6 +266,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       metrics: p.metrics.map((m) => ({ value: m.value, label: tr(m.label) })),
       role: tr(p.role),
       demo: p.demo,
+      image: p.image,
       tech: p.tech,
       pdf: p.pdf,
     })),

@@ -1,11 +1,11 @@
 import { useState, type CSSProperties } from 'react';
 import { Reveal, TitleWords } from './primitives';
 import { useReveal } from './hooks';
-import { SectionTitle } from './chrome';
+import { Figures, SectionTitle } from './chrome';
 import { BeforeAfter } from './sections/BeforeAfter';
 import { ProjectModal } from './projects/ProjectModal';
 import { demoCopy } from './projects/demoCopy';
-import type { CV } from '../data/model';
+import type { CV, Project } from '../data/model';
 import type { DemoState, ProjectId } from '../data/projects';
 import type { Lang } from '../i18n/lang';
 import { translations } from '../i18n/translations';
@@ -348,6 +348,7 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
                 fontSize: 'clamp(28px, 3.2vw, 40px)', fontWeight: 600, fontStretch: '85%',
                 lineHeight: 1.08, letterSpacing: '-0.02em', margin: '0 0 16px',
               }}>{p.name}</h3>
+              <ProjectVisual project={p} lang={lang} />
               <p style={{ fontSize: 16.5, lineHeight: 1.65, margin: '0 0 24px' }}>{p.description}</p>
               <ul aria-label="Stack" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, listStyle: 'none', margin: 0, padding: 0 }}>
                 {p.tech.map((tg) => <li key={tg} className="tag">{tg}</li>)}
@@ -375,6 +376,20 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
 
       <ProjectModal project={openProject} lang={lang} onClose={() => setOpenId(null)} />
     </section>
+  );
+}
+
+/** The project at a glance: a capture of its public site, or its figures when there is none (or it fails to load). */
+function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div style={{ marginBottom: 24 }}>
+      {p.image && !failed ? (
+        <div className="shot">
+          <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        </div>
+      ) : <Figures items={p.metrics} />}
+    </div>
   );
 }
 

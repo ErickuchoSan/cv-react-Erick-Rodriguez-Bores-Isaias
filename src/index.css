@@ -368,6 +368,24 @@ em {
 strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
 @media (max-width: 760px) { .before-after { grid-template-columns: minmax(0, 1fr); } }
 
+/* In a project card the figures share a narrower row: one size, never split in two lines. */
+.proj-preview .figure-value { font-size: 26px; white-space: nowrap; }
+
+/* Capture of a site: its top, sliding down to the end of the page under the pointer. */
+.shot {
+  aspect-ratio: 16 / 10;
+  container-type: size;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+.shot img { display: block; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shot img { transition: transform 900ms cubic-bezier(.2, .8, .2, 1); }
+  .shot:hover img { transform: translateY(calc(-100% + 100cqh)); transition: transform 5s ease-in-out 150ms; }
+}
+
 /* Mobile perf: kill expensive backdrop-filter, simplify shadows */
 @media (max-width: 768px), (pointer: coarse) {
   *, *::before, *::after {

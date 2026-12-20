@@ -112,6 +112,7 @@ const es = {
     demoInConstruction: 'En desarrollo',
     privateInfra: 'Proyecto privado',
     viewDemo: 'Ver el sitio en producción',
+    screenshotOf: (name: string) => `Captura del sitio de ${name}`,
   },
   caseStudy: {
     close: 'Cerrar',
@@ -269,6 +270,7 @@ const en: Translations = {
     demoInConstruction: 'In development',
     privateInfra: 'Private project',
     viewDemo: 'Visit the live site',
+    screenshotOf: (name: string) => `Screenshot of the ${name} site`,
   },
   caseStudy: {
     close: 'Close',

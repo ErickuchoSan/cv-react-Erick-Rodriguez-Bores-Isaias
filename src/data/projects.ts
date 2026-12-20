@@ -35,6 +35,11 @@ export interface ProjectFacts {
   metrics: readonly { value: string; label: Localized }[];
   role: Localized;
   demo: DemoState;
+  /**
+   * Capture of the public site, 1200px wide and checked by eye: no prices, addresses, phones or
+   * faces. `null` shows `metrics` instead (private work, or a client who prefers not to appear).
+   */
+  image: string | null;
   tech: readonly string[];
   /** Listed in both PDFs. The visual PDF is one page and the ATS one fills 3: measure before adding. */
   pdf: boolean;
@@ -119,6 +124,7 @@ export const PROJECTS = [
     },
     // The production domain (the site's canonical); the -dev.org host is staging.
     demo: { status: 'live', url: 'https://aligndesignsllc.com/' },
+    image: '/assets/projects/align-designs.webp',
     tech: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma', 'Redis', 'Docker', 'DigitalOcean', 'JWT/OTP'],
     // Not a job any more: the PDFs list it here, as a project.
     pdf: true,
@@ -204,6 +210,7 @@ export const PROJECTS = [
       en: 'Sole author · Kit design, skills, hooks and installer. Private repositories.',
     },
     demo: { status: 'private' },
+    image: null,
     tech: ['Claude Code', 'Skills', 'Hooks', 'Subagents', 'MCP', 'Python', 'pytest'],
     pdf: true,
   },
@@ -289,6 +296,7 @@ export const PROJECTS = [
       en: 'Sole developer · Website, panel, deployment, SEO, brand and video.',
     },
     demo: { status: 'live', url: 'https://ginxestudio.com' },
+    image: '/assets/projects/ginx-estudio.webp',
     tech: ['React 19', 'Vite', 'Node.js', 'SQLite', 'nginx', 'Cloudflare', 'Forgejo Actions', 'Gemini TTS'],
     pdf: false,
   },
@@ -374,6 +382,7 @@ export const PROJECTS = [
       en: 'Sole developer · Website, panel, local SEO and automation.',
     },
     demo: { status: 'live', url: 'https://sossistemags.com' },
+    image: '/assets/projects/sos-sistemas.webp',
     tech: ['React 19', 'Vite', 'Hono', 'SQLite', 'Playwright', 'nginx', 'Cloudflare', 'SonarQube'],
     pdf: false,
   },
@@ -462,6 +471,7 @@ export const PROJECTS = [
       en: 'Solo · End-to-end · Server architecture, setup, hardening and operations; author of the DevSecOps proposal.',
     },
     demo: { status: 'private' },
+    image: null,
     tech: ['Docker Compose', 'Forgejo Actions', 'SonarQube', 'Trivy', 'Nginx', 'Cloudflare Tunnel', 'Tailscale', 'Ubuntu Server'],
     pdf: true,
   },

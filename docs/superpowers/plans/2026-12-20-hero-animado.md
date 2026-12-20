@@ -70,15 +70,15 @@
 
 **Files:** Create `public/assets/projects/{align-designs,ginx-estudio,sos-sistemas}.webp`; Modify `projects.ts`, `model.ts`, `sections.tsx`.
 
-- [ ] Capturas de 1200 px de ancho con la analítica bloqueada; revisarlas a ojo: sin precios, direcciones, teléfonos ni caras.
-- [ ] `ProjectFacts.image?: string`; con imagen, marco 16:10 que se desliza al pasar el cursor; sin imagen, `Figures` con `metrics`.
-- [ ] Lint y build. Commit.
+- [x] Capturas de 1200 px de ancho con la analítica bloqueada; revisarlas a ojo: sin precios, direcciones, teléfonos ni caras.
+- [x] `ProjectFacts.image?: string`; con imagen, marco 16:10 que se desliza al pasar el cursor; sin imagen, `Figures` con `metrics`.
+- [x] Lint y build. Commit.
 
 ### Task 5: Compartir el enlace y documentación
 
 **Files:** Create `public/og.png` (1200 × 630); Modify `index.html`, `CLAUDE.md`.
 
-- [ ] `og:image` absoluto con ancho, alto y texto alternativo, y `twitter:card=summary_large_image`. Commit.
+- [x] `og:image` absoluto con ancho, alto y texto alternativo, y `twitter:card=summary_large_image`. Commit.
 
 ### Task 6: Verificar
 

@@ -26,11 +26,20 @@ interface Props {
   accent: string;
 }
 
+function TechRow({ tech, s }: { tech: readonly string[]; s: ReturnType<typeof makeLeafStyles> }) {
+  return (
+    <View style={s.techRow}>
+      {tech.slice(0, FEATURED_TECH_LIMIT).map((tag) => <Text key={tag} style={s.techBadge}>{tag}</Text>)}
+    </View>
+  );
+}
+
 /** One-page visual CV. Inherits the theme and accent active on the web. */
 export function CVDocumentLeaf({ lang, theme, accent }: Props) {
   const cv = useMemo(() => buildCV(lang), [lang]);
   const s = useMemo(() => makeLeafStyles(theme, accent), [theme, accent]);
   const t = translations[lang].pdf;
+  const projects = cv.projects.filter((p) => p.pdf);
   const profileImage = `${window.location.origin}${cv.photo}`;
 
   return (
@@ -112,15 +121,20 @@ export function CVDocumentLeaf({ lang, theme, accent }: Props) {
           ))}
 
           <Text style={s.bodySectionTitle}>{t.featuredProjects}</Text>
-          {cv.projects.filter((p) => p.pdf).map((project) => (
+          <View style={s.projectCard}>
+            <Text style={s.projectTitle}>{t.clientProjects}</Text>
+            {projects.filter((p) => p.client).map((project) => (
+              <View key={project.id} style={s.projectPart}>
+                <Text style={s.projectDesc}><Text style={s.projectPartName}>{project.name}. </Text>{project.description}</Text>
+                <TechRow tech={project.tech} s={s} />
+              </View>
+            ))}
+          </View>
+          {projects.filter((p) => !p.client).map((project) => (
             <View key={project.id} style={s.projectCard}>
               <Text style={s.projectTitle}>{project.name}</Text>
               <Text style={s.projectDesc}>{project.description}</Text>
-              <View style={s.techRow}>
-                {project.tech.slice(0, FEATURED_TECH_LIMIT).map((tag) => (
-                  <Text key={tag} style={s.techBadge}>{tag}</Text>
-                ))}
-              </View>
+              <TechRow tech={project.tech} s={s} />
             </View>
           ))}
         </View>

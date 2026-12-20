@@ -398,7 +398,6 @@ strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  margin-top: 24px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: var(--bg-2);

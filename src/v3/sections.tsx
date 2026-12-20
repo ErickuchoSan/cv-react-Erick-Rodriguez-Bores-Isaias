@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useCallback, useState, type CSSProperties } from 'react';
 import { Reveal, TitleWords } from './primitives';
 import { useReveal } from './hooks';
 import { Figures, SectionTitle } from './chrome';
@@ -288,6 +288,8 @@ export function SkillsV3({ data: D, lang }: SectionProps) {
 export function ProjectsV3({ data: D, lang }: SectionProps) {
   const [active, setActive] = useState(0);
   const [openId, setOpenId] = useState<ProjectId | null>(null);
+  // Stable: the modal gives the focus back when this changes, and the page re-renders while it scrolls.
+  const closeProject = useCallback(() => setOpenId(null), []);
   const openProject = openId ? D.projects.find((p) => p.id === openId) ?? null : null;
   const t = translations[lang].projects;
   // Revealed in place: wrapping the sticky preview in <Reveal> would pin it to the wrapper.
@@ -377,7 +379,7 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
         }
       `}</style>
 
-      <ProjectModal project={openProject} lang={lang} onClose={() => setOpenId(null)} />
+      <ProjectModal project={openProject} lang={lang} onClose={closeProject} />
     </section>
   );
 }

@@ -396,11 +396,17 @@ function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
       ) : <Figures items={p.metrics} />}
       {p.video && !failed && (
         // Keyed: a <video> keeps playing the old language when only its sources change.
-        <video key={p.video.src} className="clip" controls muted playsInline preload="none"
-          poster={`${p.video.src}.webp`} aria-label={p.video.alt}>
-          <source src={`${p.video.src}.webm`} type="video/webm" />
-          <source src={`${p.video.src}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
-        </video>
+        <figure key={p.video.src} style={{ margin: '24px 0 0' }}>
+          <video className="clip" controls muted playsInline preload="none"
+            poster={`${p.video.src}.webp`} aria-label={p.video.alt}>
+            <source src={`${p.video.src}.webm`} type="video/webm" />
+            <source src={`${p.video.src}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
+          </video>
+          {/* The player shows its sound off, which reads as a fault unless the page says so. */}
+          <figcaption style={{ marginTop: 8, fontSize: 14, color: 'var(--fg-muted)' }}>
+            {translations[lang].projects.silentClip(p.video.seconds)}
+          </figcaption>
+        </figure>
       )}
     </div>
   );

@@ -51,7 +51,7 @@ export interface Project {
   /** Capture of the public site, or null to show the metrics instead. */
   image: string | null;
   /** Silent clip in this language, without its extension, or null. */
-  video: { src: string; alt: string } | null;
+  video: { src: string; seconds: number; alt: string } | null;
   tech: readonly string[];
   /** Listed in the PDFs as a part of the businesses project. */
   client: boolean;
@@ -271,7 +271,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       role: tr(p.role),
       demo: p.demo,
       image: p.image,
-      video: p.video && { src: `${p.video.src}-${lang}`, alt: tr(p.video.alt) },
+      video: p.video && { src: `${p.video.src}-${lang}`, seconds: p.video.seconds, alt: tr(p.video.alt) },
       tech: p.tech,
       client: p.client,
       pdf: p.pdf,

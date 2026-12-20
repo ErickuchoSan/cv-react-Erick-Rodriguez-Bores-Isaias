@@ -45,7 +45,7 @@ export interface ProjectFacts {
    * `src` has no language or extension: `<src>-es.webm`, `.mp4` and `.webp` (poster), and the same for `-en`.
    * `alt` says what it shows, for whoever can't see it.
    */
-  video: { src: string; alt: Localized } | null;
+  video: { src: string; seconds: number; alt: Localized } | null;
   tech: readonly string[];
   /** Built for a business: the PDFs list these together, as one project with a part each. */
   client: boolean;
@@ -223,6 +223,7 @@ export const PROJECTS = [
     image: null,
     video: {
       src: '/assets/projects/claude-code-kit',
+      seconds: 42,
       alt: {
         es: 'Video sin sonido: una IA dice «listo» sin probar nada; con el kit, el «listo» se detiene hasta que pasan las pruebas, y las falsas alarmas de los avisos automáticos bajan de 237 a 31.',
         en: 'Silent video: an AI says “done” without testing anything; with the kit, “done” is held back until the tests pass, and false alarms from the automatic checks drop from 237 to 31.',
@@ -496,6 +497,7 @@ export const PROJECTS = [
     image: null,
     video: {
       src: '/assets/projects/homelab-devsecops',
+      seconds: 45,
       alt: {
         es: 'Video sin sonido: un cambio va del git push a producción, pasa por SonarQube y, si falla, la versión anterior vuelve sola. Después se ven las capas de seguridad y el respaldo cifrado que se restaura cada semana.',
         en: 'Silent video: a change goes from git push to production, through SonarQube, and if it fails the previous version returns on its own. Then come the security layers and the encrypted backup that is restored every week.',

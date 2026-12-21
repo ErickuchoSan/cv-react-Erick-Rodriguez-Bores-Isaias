@@ -407,9 +407,9 @@ strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
   border-radius: 8px;
   background: var(--bg-2);
 }
+.tour-clip { aspect-ratio: 16 / 10; object-fit: cover; }
 /* Touch screens get no hover preview, so they are told the capture can be tapped; it goes once tapped. */
-.shot-hint {
-  display: none;
+.shot-hint, .tour-toggle {
   position: absolute;
   right: 10px;
   bottom: 10px;
@@ -420,6 +420,10 @@ strong.before-after-value { font-weight: 500; color: var(--accent-ink); }
   background: color-mix(in oklab, var(--bg) 88%, transparent);
   border: 1px solid var(--line-strong);
 }
+.shot-hint { display: none; }
+.tour-toggle { min-width: 40px; min-height: 40px; cursor: pointer; }
+/* On a phone the word covers the drawing; the button keeps it in its accessible name. */
+@media (max-width: 560px) { .tour-action { display: none; } }
 @media (hover: none) { .shot-hint { display: block; } }
 .shot[aria-pressed='true'] .shot-hint { opacity: 0; }
 /* Pressed, it shows the end on any screen; with reduced motion it jumps there instead of sliding. */

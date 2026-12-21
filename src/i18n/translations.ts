@@ -115,6 +115,9 @@ const es = {
     screenshotOf: (name: string) => `Captura del sitio de ${name}`,
     scrollShot: (name: string) => `Recorrer la captura del sitio de ${name}`,
     tapToScroll: 'Toca para ver toda la página ↓',
+    pauseTour: 'Pausar',
+    playTour: 'Reproducir',
+    tourOf: (name: string) => `el recorrido de ${name}`,
     silentClip: (seconds: number) => `Video sin sonido · ${seconds} s`,
   },
   caseStudy: {
@@ -277,6 +280,9 @@ const en: Translations = {
     screenshotOf: (name: string) => `Screenshot of the ${name} site`,
     scrollShot: (name: string) => `Scroll through the screenshot of the ${name} site`,
     tapToScroll: 'Tap to see the whole page ↓',
+    pauseTour: 'Pause',
+    playTour: 'Play',
+    tourOf: (name: string) => `the walk through ${name}`,
     silentClip: (seconds: number) => `Silent video · ${seconds} s`,
   },
   caseStudy: {

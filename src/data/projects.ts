@@ -41,6 +41,11 @@ export interface ProjectFacts {
    */
   image: string | null;
   /**
+   * What the looping walk down the public site shows. It plays in place of `image`, from the `.webm` and `.mp4`
+   * of the same name; `image` is its first frame. All three come from `scripts/record_site.py`.
+   */
+  tour: Localized | null;
+  /**
    * Silent clip for private work, drawn and checked by eye: no code, names, addresses or real screens.
    * `src` has no language or extension: `<src>-es.webm`, `.mp4` and `.webp` (poster), and the same for `-en`.
    * `alt` says what it shows, for whoever can't see it.
@@ -133,6 +138,7 @@ export const PROJECTS = [
     // The production domain (the site's canonical); the -dev.org host is staging.
     demo: { status: 'live', url: 'https://aligndesignsllc.com/' },
     image: '/assets/projects/align-designs.webp',
+    tour: null,
     video: null,
     tech: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma', 'Redis', 'Docker', 'DigitalOcean', 'JWT/OTP'],
     client: true,
@@ -221,6 +227,7 @@ export const PROJECTS = [
     },
     demo: { status: 'private' },
     image: null,
+    tour: null,
     video: {
       src: '/assets/projects/claude-code-kit',
       seconds: 42,
@@ -316,6 +323,10 @@ export const PROJECTS = [
     },
     demo: { status: 'live', url: 'https://ginxestudio.com' },
     image: '/assets/projects/ginx-estudio.webp',
+    tour: {
+      es: 'Recorrido sin sonido por el inicio de Ginx Estudio: los dibujos caen en una caja de regalo que se cierra con un moño; siguen los servicios, los paquetes, la galería y la cotización, hasta el pie. Las caras, los precios y los datos de contacto van difuminados.',
+      en: 'Silent walk down the Ginx Estudio home page: drawings drop into a gift box that closes with a bow; then come the services, packages, gallery and quote form, down to the footer. Faces, prices and contact details are blurred.',
+    },
     video: null,
     tech: ['React 19', 'Vite', 'Node.js', 'SQLite', 'nginx', 'Cloudflare', 'Forgejo Actions', 'Gemini TTS'],
     client: true,
@@ -404,6 +415,10 @@ export const PROJECTS = [
     },
     demo: { status: 'live', url: 'https://sossistemags.com' },
     image: '/assets/projects/sos-sistemas.webp',
+    tour: {
+      es: 'Recorrido sin sonido por el inicio de SOS Sistemas: una laptop desarmada se limpia, se arma y se enciende, y su pantalla muestra los servicios de software; siguen las reparaciones, las opiniones y el contacto, hasta el pie. Los nombres, las reseñas y los datos de contacto van difuminados.',
+      en: 'Silent walk down the SOS Sistemas home page: a laptop in pieces is cleaned, put together and turned on, and its screen shows the software services; then come the repairs, reviews and contact form, down to the footer. Names, reviews and contact details are blurred.',
+    },
     video: null,
     tech: ['React 19', 'Vite', 'Hono', 'SQLite', 'Playwright', 'nginx', 'Cloudflare', 'SonarQube'],
     client: true,
@@ -495,6 +510,7 @@ export const PROJECTS = [
     },
     demo: { status: 'private' },
     image: null,
+    tour: null,
     video: {
       src: '/assets/projects/homelab-devsecops',
       seconds: 45,

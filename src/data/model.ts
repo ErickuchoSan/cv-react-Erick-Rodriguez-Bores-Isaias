@@ -50,6 +50,8 @@ export interface Project {
   demo: DemoState;
   /** Capture of the public site, or null to show the metrics instead. */
   image: string | null;
+  /** What the looping walk down the site shows, or null to show `image` alone. */
+  tour: string | null;
   /** Silent clip in this language, without its extension, or null. */
   video: { src: string; seconds: number; alt: string } | null;
   tech: readonly string[];
@@ -271,6 +273,7 @@ export function buildCV(lang: Lang, now = new Date()): CV {
       role: tr(p.role),
       demo: p.demo,
       image: p.image,
+      tour: p.tour && tr(p.tour),
       video: p.video && { src: `${p.video.src}-${lang}`, seconds: p.video.seconds, alt: tr(p.video.alt) },
       tech: p.tech,
       client: p.client,

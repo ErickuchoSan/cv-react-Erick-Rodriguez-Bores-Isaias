@@ -1,6 +1,6 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Reveal, TitleWords } from './primitives';
-import { useReveal } from './hooks';
+import { useReducedMotion, useReveal } from './hooks';
 import { Figures, SectionTitle } from './chrome';
 import { BeforeAfter } from './sections/BeforeAfter';
 import { ProjectModal } from './projects/ProjectModal';
@@ -384,14 +384,16 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
   );
 }
 
-/** The project at a glance: a capture of its public site, or its figures when there is none (or it fails to load), with its clip if it has one. */
+/** The project at a glance: its public site (a walk down it, or a capture), or its figures when there is none (or it fails to load), with its clip if it has one. */
 function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
   const [failed, setFailed] = useState(false);
   // A tap (or Enter) scrolls it too: touch screens have no hover, and the keyboard none either.
   const [scrolled, setScrolled] = useState(false);
   return (
     <div style={{ marginTop: 28 }}>
-      {p.image && !failed ? (
+      {p.image && p.tour && !failed ? (
+        <SiteTour image={p.image} tour={p.tour} name={p.name} lang={lang} onFail={() => setFailed(true)} />
+      ) : p.image && !failed ? (
         <button type="button" className="shot" aria-pressed={scrolled} onClick={() => setScrolled(s => !s)}
           aria-label={translations[lang].projects.scrollShot(p.name)}>
           <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />
@@ -412,6 +414,54 @@ function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
           </figcaption>
         </figure>
       )}
+    </div>
+  );
+}
+
+/**
+ * A walk down the public site, looping while it is on screen. It downloads nothing but its poster until then,
+ * waits for the button with reduced motion, and leaves the poster as a plain image if the video fails.
+ */
+function SiteTour({ image, tour, name, lang, onFail }: { image: string; tour: string; name: string; lang: Lang; onFail: () => void }) {
+  const t = translations[lang].projects;
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const [broken, setBroken] = useState(false);
+  // What the visitor asked for with the button; until then, it plays unless they prefer less motion.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const on = choice ?? !reduced;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!on || !visible) { el.pause(); return; }
+    // Some phones refuse to autoplay (low power mode): the button then offers to play.
+    el.play().catch((e: DOMException) => { if (e.name === 'NotAllowedError') setChoice(false); });
+  }, [on, visible]);
+
+  if (broken) return <img className="clip tour-clip" src={image} alt={t.screenshotOf(name)} onError={onFail} />;
+  const base = image.replace(/\.webp$/, '');
+  const action = on ? t.pauseTour : t.playTour;
+  return (
+    <div style={{ position: 'relative' }}>
+      <video ref={ref} className="clip tour-clip" muted loop playsInline preload="none" poster={image} aria-label={tour}
+        // React also hands it the errors of its sources, and a WebM that fails still leaves the MP4.
+        onError={(e) => { if (e.target === e.currentTarget) setBroken(true); }}>
+        <source src={`${base}.webm`} type="video/webm" />
+        <source src={`${base}.mp4`} type="video/mp4" onError={() => setBroken(true)} />
+      </video>
+      <button type="button" className="tour-toggle" onClick={() => setChoice(!on)} aria-label={`${action} ${t.tourOf(name)}`}>
+        <span aria-hidden="true">{on ? '❚❚' : '▶'}</span> <span className="tour-action">{action}</span>
+      </button>
     </div>
   );
 }

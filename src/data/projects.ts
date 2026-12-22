@@ -36,13 +36,13 @@ export interface ProjectFacts {
   role: Localized;
   demo: DemoState;
   /**
-   * Capture of the public site, 1200px wide and checked by eye: no prices, addresses, phones or
-   * faces. `null` shows `metrics` instead (private work, or a client who prefers not to appear).
+   * First frame of `tour`, 1200px wide: its poster, and what stays if the video fails. `null` shows
+   * `metrics` instead (private work, or a client who prefers not to appear).
    */
   image: string | null;
   /**
-   * What the looping walk down the public site shows. It plays in place of `image`, from the `.webm` and `.mp4`
-   * of the same name; `image` is its first frame. All three come from `scripts/record_site.py`.
+   * What the looping walk down the public site shows, checked by eye: no prices, addresses, phones or faces.
+   * It plays from the `.webm` and `.mp4` named like `image`; `scripts/record_site.py` makes all three.
    */
   tour: Localized | null;
   /**
@@ -138,7 +138,10 @@ export const PROJECTS = [
     // The production domain (the site's canonical); the -dev.org host is staging.
     demo: { status: 'live', url: 'https://aligndesignsllc.com/' },
     image: '/assets/projects/align-designs.webp',
-    tour: null,
+    tour: {
+      es: 'Recorrido sin sonido por el inicio de Align Designs: el plano de una casa se levanta, se vuelve fachada y se ilumina de noche; siguen los estilos de cocina, los proyectos, la galería 3D que corre de lado, los recorridos virtuales y el contacto, hasta el pie. Los nombres, las direcciones y los datos de contacto van difuminados.',
+      en: 'Silent walk down the Align Designs home page: a floor plan rises into a house and lights up at night; then come the kitchen styles, the projects, the 3D gallery that moves sideways, the virtual tours and the contact form, down to the footer. Names, addresses and contact details are blurred.',
+    },
     video: null,
     tech: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma', 'Redis', 'Docker', 'DigitalOcean', 'JWT/OTP'],
     client: true,

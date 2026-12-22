@@ -38,7 +38,7 @@ Publicado en **<https://eboresi.com>** (dominio en Vercel; cada push a `master` 
 | Números destacados (pruebas, SAST, endpoints) | `src/data/cv.ts` → `METRICS` |
 | Antes y después medidos (hero y Experiencia) | `src/data/cv.ts` → `COMPARISONS`, `HERO_PROOFS`, `BEFORE_AFTER` |
 | Capas del portal en el hero (de abajo hacia arriba) | `src/data/cv.ts` → `HERO_LAYERS` |
-| Captura de cada proyecto | `src/data/projects.ts` → `image` (archivo en `public/assets/projects/`) |
+| Recorrido de cada sitio | `src/data/projects.ts` → `tour` e `image`, su póster (archivos en `public/assets/projects/`) |
 | Stack del hero y de la terminal | `src/data/cv.ts` → `HERO_STACK`, `TERMINAL_STACK` |
 | Proyectos del showcase + case studies | `src/data/projects.ts` → `PROJECTS` |
 | Skills (web, ATS con años, 12 del PDF visual) | `src/data/skills.ts` → `WEB_SKILLS`, `ATS_SKILLS`, `CORE_SKILLS` |
@@ -115,7 +115,7 @@ src/
 - **Sin `content-visibility` en las secciones**: con alturas estimadas, el menú aterrizaba cientos de px antes de la sección.
 - **Accesibilidad**: controles con `<button>`, `aria-expanded`/`aria-pressed`, paneles ocultos con `inert`, nombres accesibles que contienen el texto visible (WCAG 2.5.3), foco visible global.
 
-### Hero animado y capturas
+### Hero animado y recorridos
 
 - **Solo se animan `transform` y `opacity`**; las barras van con `scaleX` (clase `.bar`), nunca con `width`.
 - **Estado final sin scroll extra** con movimiento reducido o menos de 500 px de alto. La condición está dos veces, en `LegacyStack.tsx` (`STATIC_QUERY`) y en `index.css`: se cambian juntas. No subir de 500: en un iPhone SE, Safari pasa de 553 a 628 px al esconder su barra y el hero cambiaría de modo a mitad del scroll.
@@ -123,8 +123,7 @@ src/
 - **Barras**: cada fila usa `useGrow` y arranca cuando esa fila está en pantalla; con un solo disparo por lista crecían fuera de la vista. En celular los 196 principios son texto, sin barras.
 - **Menú de descarga**: abre hacia arriba si abajo no cabe (`lib/menuPosition.ts`), porque con el hero fijo bajar la página ya no lo descubre.
 - **SAST 71 › 13 es del sistema legado**: nunca en las capas ni en las cifras del portal (lo cuida `tests/cvData.test.ts`).
-- **Capturas de proyectos**: 1200 px de ancho, WebP, con la analítica bloqueada y revisadas a ojo: sin precios, direcciones, teléfonos, nombres de dueños ni caras. Con `image: null` la tarjeta muestra sus `metrics`. Lo que no se puede publicar y está arriba en la página se difumina (Align, la única que sigue con captura larga, no lo necesita). La captura es un botón: baja con el puntero, al tocarla o con Enter, y en táctil lleva el aviso «Toca para ver toda la página». Va al final de la tarjeta: arriba empujaba la descripción y los botones.
-- **Recorridos de los sitios** (`tour` en `projects.ts`: Ginx y SOS): video mudo en bucle del inicio, de arriba al pie, en lugar de la captura. Los graba `py -3.12 scripts/record_site.py <id>` cuadro por cuadro con el reloj de la página detenido, y deja `.webm`, `.mp4` y el póster `.webp` (el primer cuadro, que es también su `image`): unos 2 MB el WebM y 3 el MP4 de respaldo. Difumina antes de grabar: teléfonos, correos, precios, nombres de dueños, reseñas, direcciones y caras. Una foto nueva del sitio detiene la grabación hasta que alguien la revise y la agregue a `photos`. Se reproduce solo a la vista, tiene botón de pausa y con movimiento reducido no arranca. Si el sitio cambia, se vuelve a grabar y se revisa a ojo. Align queda listo en el script, pero falta revisar sus secciones, textos y fotos.
+- **Recorridos de los sitios** (`tour` en `projects.ts`: Align, Ginx y SOS): video mudo en bucle del inicio, de arriba al pie, a 1200 px de ancho y con la analítica bloqueada. Va al final de la tarjeta: arriba empujaba la descripción y los botones. Con `image: null` la tarjeta muestra sus `metrics`. Los graba `py -3.12 scripts/record_site.py <id>` cuadro por cuadro con el reloj de la página detenido, y deja `.webm`, `.mp4` y el póster `.webp` (el primer cuadro, que es también su `image`): unos 2 MB el WebM y 3 el MP4 de respaldo. Difumina antes de grabar: teléfonos, correos, precios, nombres de dueños, reseñas, direcciones, clientes y caras. Una foto nueva del sitio detiene la grabación hasta que alguien la revise y la agregue a `photos`. Se reproduce solo a la vista, tiene botón de pausa y con movimiento reducido no arranca. Si el sitio cambia, se vuelve a grabar y se revisa a ojo. La película de la portada de Align arranca con un gesto de rueda, y los `<video>` del sitio se avanzan a mano, cuadro por cuadro.
 - **`public/og.png`** (1200 × 630) es una captura del hero en su estado final, en oscuro y sin barra ni botones: se rehace si cambian el nombre, la frase, las capas o las cifras.
 - **Experiencia**: a la vista van el resumen, las viñetas con `highlight` y el stack; el resto queda en «Ver el detalle completo».
 

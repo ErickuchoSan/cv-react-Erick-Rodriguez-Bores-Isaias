@@ -76,58 +76,62 @@ export const PROJECTS = [
     },
     solution: [
       {
-        es: 'Construí SaaS multi-tenant para gestión del ciclo completo del cliente: brief → entregables → facturación → cierre.',
-        en: 'Built multi-tenant SaaS managing the full client lifecycle: brief → deliverables → billing → close.',
+        es: 'Construí un SaaS para la gestión del ciclo completo del cliente: brief → entregables → facturación → cierre.',
+        en: 'Built a SaaS managing the full client lifecycle: brief → deliverables → billing → close.',
       },
       {
-        es: 'Implementé RBAC con 3 roles (Admin / Cliente / Empleado) + sub-cliente invitado con acceso por proyecto, OTP email auth, JWT + Redis blacklist.',
-        en: 'Implemented RBAC with 3 roles (Admin / Client / Employee) + guest sub-client access scoped per project, OTP email auth, JWT + Redis blacklist.',
+        es: 'Implementé RBAC con 3 roles (Admin / Cliente / Empleado) + sub-cliente invitado con acceso por proyecto, acceso sin contraseña con códigos por correo y sesiones JWT revocables.',
+        en: 'Implemented RBAC with 3 roles (Admin / Client / Employee) + guest sub-client access scoped per project, passwordless sign-in with emailed codes and revocable JWT sessions.',
       },
       {
         es: 'Diseñé pipeline de proyecto de 5 fases con stage-gating, ciclos de aprobación de archivos en 2 niveles (admin → cliente) y versionado de entregables.',
         en: 'Designed 5-phase project pipeline with stage-gating, 2-level file approval cycles (admin → client) and deliverable versioning.',
       },
       {
-        es: 'Construí sistema de facturación con ítems dinámicos, flujo de aprobación de pagos, entrega automática por email y sync de estado en tiempo real.',
-        en: 'Built invoice system with dynamic line items, payment approval flow, automated email delivery and real-time status sync.',
+        es: 'Construí sistema de facturación con ítems dinámicos, flujo de aprobación de pagos, entrega automática por email y notificaciones dentro de la plataforma.',
+        en: 'Built invoice system with dynamic line items, payment approval flow, automated email delivery and in-app notifications.',
       },
       {
-        es: 'CI/CD completo: GitHub Actions → auto-deploy a dev, deploys a producción con rollback automático por health check fallido.',
-        en: 'Full CI/CD: GitHub Actions → auto-deploy to dev, gated production deploys with automatic rollback on health check failure.',
+        es: 'CI/CD completo: Forgejo Actions › auto-deploy a dev con rollback automático si falla el health check; a producción solo pasa la versión ya verificada en dev, con respaldo previo y vuelta atrás en un paso.',
+        en: 'Full CI/CD: Forgejo Actions › auto-deploy to dev with automatic rollback on health check failure; production only takes the version already verified in dev, with a backup first and a one-step rollback.',
+      },
+      {
+        es: 'Rediseñé el sitio público con una portada en video 3D hecha en Blender: el plano de una casa se levanta y se ilumina de noche. Con ahorro de datos o movimiento reducido se muestra una imagen fija.',
+        en: 'Redesigned the public site around a 3D hero film made in Blender: a floor plan rises into a house and lights up at night. With data saver or reduced motion on, it shows a still image instead.',
       },
     ],
-    architecturePatterns: ['Clean Architecture', 'DDD', 'SOLID', 'Modular Monorepo', 'Repository Pattern', 'Domain Events'],
+    architecturePatterns: ['Layered Architecture', 'SOLID', 'Modular Monorepo', 'Repository Pattern', 'Dependency Injection'],
     highlights: [
       {
         title: 'Auth & RBAC',
         summary: {
-          es: 'JWT + refresh rotation (admins) y OTP bcrypt (clientes). CSRF HMAC-SHA256, Helmet (CSP/HSTS), rate limiting y account lockout tras 5 intentos.',
-          en: 'JWT + refresh rotation (admins) and OTP bcrypt (clients). CSRF HMAC-SHA256, Helmet (CSP/HSTS), rate limiting and account lockout after 5 attempts.',
+          es: 'Acceso sin contraseña: códigos OTP guardados con SHA-256, con 5 intentos por código, y JWT con rotación de refresh tokens. CSRF HMAC-SHA256, Helmet (CSP/HSTS) y rate limiting.',
+          en: 'Passwordless sign-in: OTP codes stored as SHA-256 hashes, with 5 attempts per code, and JWT with refresh token rotation. CSRF HMAC-SHA256, Helmet (CSP/HSTS) and rate limiting.',
         },
       },
       {
         title: { es: 'Facturación', en: 'Billing' },
         summary: {
-          es: 'Ítems dinámicos, flujo de aprobación de pagos, entrega automatizada por email y sincronización de estado en tiempo real.',
-          en: 'Dynamic line items, payment approval flow, automated email delivery and real-time status sync.',
+          es: 'Ítems dinámicos, flujo de aprobación de pagos, entrega automatizada por email y notificaciones dentro de la plataforma.',
+          en: 'Dynamic line items, payment approval flow, automated email delivery and in-app notifications.',
         },
       },
       {
         title: 'CI/CD',
         summary: {
-          es: 'GitHub Actions multi-stage con SonarCloud, Codecov, Lighthouse y Playwright E2E, rollback automático.',
-          en: 'Multi-stage GitHub Actions with SonarCloud, Codecov, Lighthouse and Playwright E2E, automatic rollback.',
+          es: 'Forgejo Actions: lint, pruebas con cobertura, build y auditoría de dependencias en cada PR; SonarQube propio frena el deploy si el quality gate falla.',
+          en: 'Forgejo Actions: lint, tests with coverage, build and dependency audit on every PR; a self-hosted SonarQube stops the deploy when the quality gate fails.',
         },
       },
     ],
     stack: {
-      backend: ['NestJS 11', 'Prisma', 'PostgreSQL 15', 'Redis', 'TypeScript 5'],
-      frontend: ['Next.js 16', 'React 19', 'TanStack Query', 'Tailwind v4', 'Zod'],
-      infra: ['Docker', 'DigitalOcean', 'GitHub Actions', 'Nginx'],
+      backend: ['NestJS 12', 'Prisma 7', 'PostgreSQL 18', 'TypeScript 6'],
+      frontend: ['Next.js 16', 'React 19', 'TanStack Query', 'Tailwind v4', 'GSAP', 'Zod'],
+      infra: ['Docker', 'DigitalOcean', 'Forgejo Actions', 'SonarQube', 'Nginx'],
       testing: ['Jest', 'Vitest', 'Playwright'],
     },
     metrics: [
-      { value: METRICS.testSuites, label: { es: 'Suites de tests', en: 'Test suites' } },
+      { value: METRICS.alignTestFiles, label: { es: 'Archivos de prueba', en: 'Test files' } },
       { value: '3', label: { es: 'Roles + RBAC', en: 'Roles + RBAC' } },
       { value: '5', label: { es: 'Fases de pipeline', en: 'Pipeline phases' } },
     ],
@@ -143,7 +147,7 @@ export const PROJECTS = [
       en: 'Silent walk down the Align Designs home page: a floor plan rises into a house and lights up at night; then come the kitchen styles, the projects, the 3D gallery that moves sideways, the virtual tours and the contact form, down to the footer. Names, addresses and contact details are blurred.',
     },
     video: null,
-    tech: ['NestJS 11', 'Next.js 16', 'PostgreSQL 15', 'Prisma', 'Redis', 'Docker', 'DigitalOcean', 'JWT/OTP'],
+    tech: ['NestJS 12', 'Next.js 16', 'PostgreSQL 18', 'Prisma', 'TypeScript 6', 'Docker', 'DigitalOcean', 'JWT/OTP'],
     client: true,
     // Not a job any more: the PDFs list it here, as a project.
     pdf: true,

@@ -384,21 +384,13 @@ export function ProjectsV3({ data: D, lang }: SectionProps) {
   );
 }
 
-/** The project at a glance: its public site (a walk down it, or a capture), or its figures when there is none (or it fails to load), with its clip if it has one. */
+/** The project at a glance: a walk down its public site, or its figures when there is none (or it fails to load), with its clip if it has one. */
 function ProjectVisual({ project: p, lang }: { project: Project; lang: Lang }) {
   const [failed, setFailed] = useState(false);
-  // A tap (or Enter) scrolls it too: touch screens have no hover, and the keyboard none either.
-  const [scrolled, setScrolled] = useState(false);
   return (
     <div style={{ marginTop: 28 }}>
       {p.image && p.tour && !failed ? (
         <SiteTour image={p.image} tour={p.tour} name={p.name} lang={lang} onFail={() => setFailed(true)} />
-      ) : p.image && !failed ? (
-        <button type="button" className="shot" aria-pressed={scrolled} onClick={() => setScrolled(s => !s)}
-          aria-label={translations[lang].projects.scrollShot(p.name)}>
-          <img src={p.image} alt={translations[lang].projects.screenshotOf(p.name)} loading="lazy" decoding="async" onError={() => setFailed(true)} />
-          <span className="shot-hint" aria-hidden="true">{translations[lang].projects.tapToScroll}</span>
-        </button>
       ) : <Figures items={p.metrics} />}
       {p.video && !failed && (
         // Keyed: a <video> keeps playing the old language when only its sources change.

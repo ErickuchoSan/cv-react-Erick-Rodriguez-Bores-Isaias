@@ -20,20 +20,24 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image, ImageDraw, ImageFilter
 from playwright.sync_api import sync_playwright
 
 WIDTH, HEIGHT, FPS = 1200, 750, 30
 LOOP_FADE = 0.4  # seconds: the end dissolves into the first frame, so the loop has no hard cut
-HEADER = 69  # the sticky header of these sites
+HEADER = 69  # the sticky header of Ginx and SOS
+ALIGN_HEADER = 109
 OUT = Path(__file__).resolve().parent.parent / 'public' / 'assets' / 'projects'
 
 # Phones, e-mails and prices: hidden on every site.
-PRIVATE = [r'\+?\d{2,3}[ -]\d{3,4}[ -]\d{4}', r'[\w.+-]+@[\w.-]+\w', r'\$\s?\d[\d,.]*']
+PRIVATE = [r'\+?\(?\d{2,3}\)?[ -]\d{3,4}[ -]\d{4}', r'[\w.+-]+@[\w.-]+\w', r'\$\s?\d[\d,.]*']
 
 # A stop is (selector, which match, pixels left above it, seconds to get there, seconds to stay).
-# A selector of None is the end of the page.
+# A selector of None is the end of the page. `wheel_at` is the second of a wheel gesture at the top, for a
+# page that answers it with a film; `start` has to leave time for that film. `settled` starts with the entrance
+# animations already done, so the poster has the headline.
 SITES = {
     'ginx-estudio': {
         'url': 'https://ginxestudio.com',
@@ -96,20 +100,51 @@ SITES = {
             'laptop-retro', 'pc-retro-abierta', 'equipo-laboratorio',
         ], []),
     },
-    # For when its new home page is live: check the sections, the private text and every photo first.
     'align-designs': {
-        'url': 'https://aligndesignsllc.com',
+        'url': 'https://aligndesignsllc.com/landing',
         'private': [],
-        'private_blocks': None,
-        'start': 1.5,
-        'stops': [(None, 0, 0, 25.0, 1.6)],
-        'photos': {},
+        # By place and not by name: this file is public too. Addresses, developments, the owner and the client.
+        'private_blocks': '#listings li div, #listings ul ~ p, #about div > div > div > div > p:first-child, #clients li span',
+        'private_images': 'img[src*="/clients/"]',
+        'crf': 45,  # its film weighs a lot, and it looks the same as at 40
+        'settled': True,
+        'wheel_at': 1.2,
+        'start': 9.4,
+        'stops': [
+            ('#positioning', 0, ALIGN_HEADER, 1.8, 0.8),
+            ('#style-studio', 0, ALIGN_HEADER, 1.7, 0.6),
+            ('#style-studio', 0, -440, 1.5, 0.7),
+            ('#work', 0, ALIGN_HEADER, 1.8, 0.5),
+            ('#work', 0, -330, 1.4, 0.6),
+            ('#studio', 0, 0, 1.7, 0.6),
+            # The section is pinned while its cards move sideways; then it holds for 120 px and eases out over 256 more.
+            ('#interior', 0, HEIGHT + 256 + 60, 5.0, 1.2),
+            ('#interior', 0, ALIGN_HEADER, 2.4, 0.8),
+            ('#tours', 0, ALIGN_HEADER, 1.7, 0.4),
+            ('#tours', 0, -340, 1.4, 0.6),
+            ('#listings', 0, ALIGN_HEADER, 1.5, 0.4),
+            ('#about', 0, ALIGN_HEADER, 1.6, 0.7),
+            ('#clients', 0, ALIGN_HEADER, 1.7, 0.4),
+            ('#contact', 0, ALIGN_HEADER, 1.6, 0.6),
+            (None, 0, 0, 1.6, 1.6),
+        ],
+        # Renders; the only person is a small figure between the two houses of `contact`.
+        'photos': {
+            **dict.fromkeys([
+                'd-poster', 'style-warm-oak', 'style-dark-modern', 'style-classic-white', 'mediterranean-exterior',
+                'mediterranean-living', 'mediterranean-kitchen', 'farmhouse-living', 'farmhouse-exterior', 'farmhouse-dining',
+                'farmhouse-bath', 'spanish-kitchen', 'spanish-exterior', 'spanish-bedroom', 'multifamily-street',
+                'multifamily-exterior', 'multifamily-building', 'studio-renderings', 'animation-poster', 'studio-tours',
+                'studio-plans', 'interior', 'kitchen-white-open',
+            ], []),
+            'contact': [(.48, .65, .52, .78)],
+        },
     },
 }
 
 # Swaps private text for filler of the same length and blurs it. The blur is part of the page, so it moves with it.
 HIDE_TEXT = """({ patterns, blocks }) => {
-  const re = new RegExp(patterns.join('|'), 'g');
+  const re = new RegExp(patterns.join('|'), 'gi');
   const filler = (s) => s.replace(/[A-ZÁÉÍÓÚÑ]/g, 'N').replace(/[a-záéíóúñü]/g, 'e').replace(/[0-9]/g, 'n').replace(/[@$]/g, 'N');
   const cover = (text) => {
     const span = document.createElement('span');
@@ -141,7 +176,19 @@ LOAD_IMAGES = """async () => {
   await document.fonts.ready;
   for (const img of document.images) img.loading = 'eager';
   await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+  for (const v of document.querySelectorAll('video:has(source)')) { v.preload = 'auto'; v.load(); }
 }"""
+
+# A <video> runs on its own clock, so play() only marks it and STEP moves it along with the page.
+HOLD_VIDEOS = """(() => {
+  const { pause } = HTMLMediaElement.prototype;
+  HTMLMediaElement.prototype.play = function () {
+    this.__on = true;
+    queueMicrotask(() => this.dispatchEvent(new Event('playing')));
+    return Promise.resolve();
+  };
+  HTMLMediaElement.prototype.pause = function () { this.__on = false; pause.call(this); };
+})()"""
 
 # Scroll-driven animations follow the scroll by themselves; the ones that run on time are paused and moved by hand.
 STEP = """async ({ y, ms }) => {
@@ -155,6 +202,13 @@ STEP = """async ({ y, ms }) => {
     const next = a.currentTime + ms;
     if (next >= a.effect.getComputedTiming().endTime) a.finish(); else a.currentTime = next;
   }
+  await Promise.all([...document.querySelectorAll('video')].filter((v) => v.__on).map(async (v) => {
+    const next = v.currentTime + ms / 1000, over = next >= v.duration;
+    const seeked = new Promise((done) => v.addEventListener('seeked', done, { once: true }));
+    v.currentTime = !over ? next : v.loop ? next - v.duration : v.duration;
+    await seeked;
+    if (over && !v.loop) { v.__on = false; v.dispatchEvent(new Event('ended')); }
+  }));
 }"""
 
 
@@ -195,7 +249,10 @@ def record(site, folder: Path, fps: int) -> int:
     unknown = set()
 
     def photo(route):
-        name = re.sub(r'-\d+$', '', route.request.url.split('?')[0].rsplit('/', 1)[-1].rsplit('.', 1)[0])
+        url = urlsplit(route.request.url)
+        # Next.js serves its photos resized: the real file is in the query.
+        path = parse_qs(url.query).get('url', [url.path])[0]
+        name = re.sub(r'-\d+$', '', path.rsplit('/', 1)[-1].rsplit('.', 1)[0])
         if name not in site['photos']:
             unknown.add(name)
             return route.abort()
@@ -207,22 +264,37 @@ def record(site, folder: Path, fps: int) -> int:
     with sync_playwright() as p:
         browser = p.chromium.launch(channel='chrome')
         page = browser.new_page(viewport={'width': WIDTH, 'height': HEIGHT}, locale='es-MX')
-        page.route(re.compile(r'googletagmanager|google-analytics'), lambda route: route.abort())
-        page.route(re.compile(r'/fotos/'), photo)
+        page.route(re.compile(r'googletagmanager|google-analytics|doubleclick|google\.[a-z.]+/(ccm|rmkt|pagead)'), lambda route: route.abort())
+        page.route(re.compile(r'/fotos/|/_next/image|/landing/(?!clients/).+\.(png|jpe?g|webp|avif)'), photo)
+        page.add_init_script(HOLD_VIDEOS)
         page.clock.install()
         page.goto(site['url'], wait_until='networkidle')
         page.evaluate(LOAD_IMAGES)
+        page.wait_for_function('[...document.querySelectorAll("video")].every((v) => v.readyState >= 3)')
+        if site.get('private_images'):
+            page.add_style_tag(content=f"{site['private_images']} {{ filter: blur(30px) !important }}")
+        for block in filter(None, [*(site['private_blocks'] or '').split(', '), site.get('private_images')]):
+            if not page.query_selector(block):
+                raise SystemExit(f'The page changed, nothing to hide at: {block}')
         page.evaluate(HIDE_TEXT, {'patterns': patterns, 'blocks': site['private_blocks']})
         # A clock that is already past the target can't be paused at it, so aim a little ahead.
         page.clock.pause_at(datetime.datetime.fromtimestamp(page.evaluate('Date.now()') / 1000 + 2))
         cdp = page.context.new_cdp_session(page)
         path = scroll_path(page, site, fps)
+        if site.get('settled'):
+            page.evaluate("window.__seen = new WeakSet(document.getAnimations().filter((a) => a.playState === 'finished'))")
+        # The stopped clock paints every 16 ms: a frame has to hold a whole number of those, or scripted motion stutters.
+        tick = 16 * round(1000 / fps / 16)
+        gesture = round(site['wheel_at'] * fps) if 'wheel_at' in site else None
         for i, y in enumerate(path):
-            page.clock.run_for(round((i + 1) * 1000 / fps) - round(i * 1000 / fps))
+            if i == gesture:
+                page.mouse.move(2, HEIGHT / 2)  # at the edge, where it hovers nothing
+                page.mouse.wheel(0, 120)
+            page.clock.run_for(tick)
             page.evaluate(STEP, {'y': y, 'ms': 1000 / fps})
             shot = cdp.send('Page.captureScreenshot', {'format': 'jpeg', 'quality': 95, 'optimizeForSpeed': True})
             (folder / f'{i:05d}.jpg').write_bytes(base64.b64decode(shot['data']))
-        left = re.findall('|'.join(patterns), page.evaluate('document.body.innerText'))
+        left = re.findall('|'.join(patterns), page.evaluate('document.body.innerText'), re.IGNORECASE)
         browser.close()
     if unknown:
         raise SystemExit(f'Photos nobody has checked, add them to "photos": {sorted(unknown)}')
@@ -238,14 +310,14 @@ def fade_to_start(folder: Path, frames: int):
         Image.blend(Image.open(file).convert('RGB'), first, (k + 1) / (n + 1)).save(file, quality=95)
 
 
-def encode(name: str, folder: Path):
+def encode(name: str, folder: Path, crf: int):
     source = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', str(folder / '%05d.jpg'), '-an',
               '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv']
     # JPEG stills are full range, and Chrome fails to decode a full-range VP9 on the graphics card.
     color = 'out_range=tv:out_color_matrix=bt709,format=yuv420p'
     # The MP4 is only for browsers without WebM, and H.264 needs a smaller frame to weigh the same.
     jobs = [
-        subprocess.Popen([*source, '-vf', f'scale={color}', '-c:v', 'libvpx-vp9', '-crf', '40', '-b:v', '0', '-row-mt', '1', '-cpu-used', '2',
+        subprocess.Popen([*source, '-vf', f'scale={color}', '-c:v', 'libvpx-vp9', '-crf', str(crf), '-b:v', '0', '-row-mt', '1', '-cpu-used', '2',
                           '-threads', '8', str(OUT / f'{name}.webm')]),
         subprocess.Popen([*source, '-vf', f'scale=960:-2:{color}', '-c:v', 'libx264', '-crf', '28', '-preset', 'slow',
                           '-movflags', '+faststart', str(OUT / f'{name}.mp4')]),
@@ -270,7 +342,7 @@ def main():
         folder = Path(tmp)
         frames = record(site, folder, FPS)
         fade_to_start(folder, frames)
-        encode(args.site, folder)
+        encode(args.site, folder, site.get('crf', 40))
     print(f'{args.site}: {frames / FPS:.0f} s, ' + ', '.join(
         f"{ext} {(OUT / f'{args.site}.{ext}').stat().st_size / 1e6:.2f} MB" for ext in ('webm', 'mp4', 'webp')))
 

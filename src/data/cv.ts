@@ -47,8 +47,8 @@ export const PROFILE = {
     en: 'Software engineer with {years} modernizing critical systems securely, with AI. On a legacy production system I cut Checkmarx (SAST) findings from 71 to 13, with 0 high (OAuth2, JWT RS256, SAML 2.0). As the sole developer I rebuilt a portal from .NET Framework 4.8 + WCF to .NET 10 + Angular 22 and put it into production: ~2.8M rows migrated, tests from 34 to more than 1,000 and the main query from 9.9 s to 1.95 s. I build with Claude Code, agents and MCP, and review every change against 196 code principles. I also use Python, Tauri 2, React and Docker.',
   },
   current: {
-    es: 'Actualmente como Programador de Auditoría Senior en Grupo Salinas: reconstruí, como único desarrollador, el portal de auditoría y gestión de denuncias con .NET 10, Angular 22 y SQL Server y lo puse en producción, y lidero la remediación de seguridad del sistema legado. En paralelo desarrollo la plataforma Align Designs (freelance) con NestJS 11, Next.js 16, PostgreSQL y Docker, y opero un homelab self-hosted (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
-    en: 'Currently a Senior Audit Programmer at Grupo Salinas: as the sole developer I rebuilt the audit and complaint-management portal with .NET 10, Angular 22 and SQL Server and put it into production, and I lead the security remediation of the legacy system. In parallel I develop the Align Designs platform (freelance) with NestJS 11, Next.js 16, PostgreSQL and Docker, and run a self-hosted homelab (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
+    es: 'Actualmente como Programador de Auditoría Senior en Grupo Salinas: reconstruí, como único desarrollador, el portal de auditoría y gestión de denuncias con .NET 10, Angular 22 y SQL Server y lo puse en producción, y lidero la remediación de seguridad del sistema legado. En paralelo desarrollo la plataforma Align Designs (freelance) con NestJS 12, Next.js 16, PostgreSQL y Docker, y opero un homelab self-hosted (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
+    en: 'Currently a Senior Audit Programmer at Grupo Salinas: as the sole developer I rebuilt the audit and complaint-management portal with .NET 10, Angular 22 and SQL Server and put it into production, and I lead the security remediation of the legacy system. In parallel I develop the Align Designs platform (freelance) with NestJS 12, Next.js 16, PostgreSQL and Docker, and run a self-hosted homelab (Docker, Forgejo Actions, SonarQube, Trivy, Cloudflare).',
   },
   availability: {
     // The card's title already says "Abierto a nuevos retos"; no start dates: the CV is public.
@@ -62,8 +62,8 @@ export const METRICS = {
   automatedTests: '1,000+',
   portalEndpoints: 151,
   sastFindings: '71 → 13',
-  /** Align Designs: 47 unit test files + 19 E2E specs. */
-  testSuites: '66',
+  /** Align Designs, counted on 2026-12-22: 221 unit test files + 19 E2E specs. */
+  alignTestFiles: '240',
 } as const;
 
 /** A measured before and after. `value` is the number in `text`: the bars are drawn to scale from it. */
@@ -340,7 +340,7 @@ export const COMPETENCIES = [
 export const HERO_STACK = ['.NET', 'React', 'PostgreSQL', 'Docker', 'NestJS'] as const;
 
 /** Output of `stack --json` in the hero terminal. */
-export const TERMINAL_STACK = ['.NET Core 10', 'React 19 · Next.js 16', 'PostgreSQL · SQL Server', 'NestJS 11 · Docker'] as const;
+export const TERMINAL_STACK = ['.NET Core 10', 'React 19 · Next.js 16', 'PostgreSQL · SQL Server', 'NestJS 12 · Docker'] as const;
 
 export const CLAUDE_ENGINEERING = {
   // Kit facts counted on 2026-12-12 (git log + file listing; skills recounted 2026-12-14); the case study is PROJECTS 'claude-code-kit'.

@@ -81,8 +81,8 @@ src/
 └── v3/
     ├── AppV3.tsx                   # SECTION_ORDER, temas, scroll-spy
     ├── Hero.tsx                    # Nombre, frase y botones, junto a LegacyStack
-    ├── LegacyStack.tsx             # Portal heredado que se separa en capas con el scroll
-    ├── heroMotion.ts               # Línea de tiempo del hero (funciones puras, con pruebas)
+    ├── LegacyStack.tsx             # Portal heredado en tres animaciones, una por gesto de scroll
+    ├── heroMotion.ts               # Etapas del hero y qué hace cada gesto (funciones puras, con pruebas)
     ├── DomainChart.tsx             # Barras de los 196 principios (sección IA)
     ├── sections.tsx                # About, Experience, Skills, Projects, Contact
     ├── sections/ClaudeEngineering.tsx
@@ -117,6 +117,7 @@ src/
 
 ### Hero animado y recorridos
 
+- **Un gesto, una animación completa** (Erick, 2026-12-22): se separa en gris › se pone verde › salen los datos › scroll normal. La posición solo elige la etapa y CSS la anima por tiempo; rueda, dedo y teclado saltan de parada en parada. Ninguna etapa dura más que `STAGE_MS`. Nada de `scroll-snap`: con un gesto corto dejaba al visitante atorado.
 - **Solo se animan `transform` y `opacity`**; las barras van con `scaleX` (clase `.bar`), nunca con `width`.
 - **Estado final sin scroll extra** con movimiento reducido o menos de 500 px de alto. La condición está dos veces, en `LegacyStack.tsx` (`STATIC_QUERY`) y en `index.css`: se cambian juntas. No subir de 500: en un iPhone SE, Safari pasa de 553 a 628 px al esconder su barra y el hero cambiaría de modo a mitad del scroll.
 - **No medir el DOM al montar el hero**: la primera medición espera al primer `requestAnimationFrame`. En el efecto de montaje forzaba un layout y Lighthouse móvil bajaba de 100 a 97.

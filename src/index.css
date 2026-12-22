@@ -88,6 +88,7 @@ a {
 
 button {
   font-family: inherit;
+  cursor: pointer;
 }
 
 /* Keyboard focus stays visible everywhere. */
@@ -200,7 +201,7 @@ em {
   gap: 0 clamp(24px, 4vw, 64px);
   padding: var(--bar) max(clamp(16px, 5vw, 64px), calc((100% - 1240px) / 2)) clamp(40px, 6vw, 80px);
 }
-.hero-track { min-height: 220svh; }
+.hero-track { min-height: 160svh; }
 .hero-pin {
   position: sticky;
   top: var(--bar);
@@ -212,7 +213,6 @@ em {
 /* One column: the copy is plain flow, complete and with its buttons; only the drawing is pinned. */
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
-  .hero-track { min-height: 180svh; }
   .hero-track:has(> .hero-copy) { min-height: 0; }
   .hero-copy { position: static; height: auto; padding: clamp(36px, 7svh, 72px) 0 24px; }
 }
@@ -245,7 +245,8 @@ em {
 .legacy-caption { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; color: var(--fg-muted); }
 .legacy-caption strong { color: var(--fg); font-weight: 600; }
 .legacy-bar { flex: 0 0 72px; height: 4px; border-radius: 4px; overflow: hidden; background: var(--line-strong); }
-.legacy-bar > span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.legacy-bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+.legacy.is-live .legacy-bar > span { transition: transform 800ms cubic-bezier(.77, 0, .175, 1); }
 .legacy-stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .legacy-stack {
   position: relative;
@@ -255,13 +256,15 @@ em {
   transform-style: preserve-3d;
 }
 .legacy-layer { position: absolute; inset: 0; transform-style: preserve-3d; }
-.legacy-layer--0 { --new: #14513b; }
-.legacy-layer--1 { --new: #1f7a52; }
-.legacy-layer--2 { --new: #2c9467; }
-.legacy-layer--3 { --new: #4fb987; }
+/* LegacyStack holds the page for STAGE_MS: no stage may last longer than that. */
+.legacy.is-live :is(.legacy-stack, .legacy-layer) { transition: transform 900ms cubic-bezier(.77, 0, .175, 1); }
+.legacy-layer--0 { --new: #14513b; --wait: 0ms; }
+.legacy-layer--1 { --new: #1f7a52; --wait: 150ms; }
+.legacy-layer--2 { --new: #2c9467; --wait: 300ms; }
+.legacy-layer--3 { --new: #4fb987; --wait: 450ms; }
 .legacy-layer > div { position: absolute; }
 .legacy-layer i { position: absolute; inset: 0; font-style: normal; opacity: 0; }
-.legacy.is-live .legacy-layer i { transition: opacity 450ms ease; }
+.legacy.is-live .legacy-layer i { transition: opacity 450ms ease var(--wait); }
 .legacy-layer.is-new i { opacity: 1; }
 .legacy-top { inset: 0; transform: translateZ(2.5em); background: var(--old-top); }
 .legacy-top i { background: var(--new); }

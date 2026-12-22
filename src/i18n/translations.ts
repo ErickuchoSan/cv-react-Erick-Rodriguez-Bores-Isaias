@@ -39,7 +39,7 @@ const es = {
     ctaEvidence: 'Ver la evidencia',
     ctaContact: 'Escribirme',
     status: 'Abierto a nuevos retos. Híbrido o remoto.',
-    /** Captions of the hero animation, one per `heroFrame().step`. */
+    /** Captions of the hero animation, one per stage of `LegacyStack`. */
     steps: [
       { title: 'El portal heredado.', text: '.NET Framework 4.8 + WCF + jQuery' },
       { title: 'Se separa.', text: 'Cada capa se reconstruye por su lado' },

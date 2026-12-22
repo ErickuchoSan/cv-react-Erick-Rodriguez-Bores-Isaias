@@ -43,7 +43,7 @@ const es = {
     steps: [
       { title: 'El portal heredado.', text: '.NET Framework 4.8 + WCF + jQuery' },
       { title: 'Se separa.', text: 'Cada capa se reconstruye por su lado' },
-      { title: 'Así quedó.', text: '.NET 10 + Angular 22, en producción' },
+      { title: 'Así quedó.', text: '.NET 10 + Angular 22, probado por los usuarios' },
       { title: 'Con evidencia.', text: 'Cada cambio con pruebas y plan de reverso' },
     ],
     layersLabel: 'Portal de auditoría, capa por capa: antes y después',
@@ -64,7 +64,7 @@ const es = {
   about: {
     label: 'Perfil',
     title: 'Software empresarial con seguridad, pruebas y documentación.',
-    para1: 'Con {years} en software empresarial, me dedico a modernizar sistemas críticos sin poner en riesgo la operación: seguridad de aplicaciones (OAuth2, JWT, SAML 2.0, OWASP, SAST), migración de legados con Clean Architecture y CQRS, y rendimiento de SQL Server. Hoy lo hago en {company}, donde reconstruí el portal de auditoría y lo puse en producción, y en paralelo desarrollo la plataforma {project}.',
+    para1: 'Con {years} en software empresarial, me dedico a modernizar sistemas críticos sin poner en riesgo la operación: seguridad de aplicaciones (OAuth2, JWT, SAML 2.0, OWASP, SAST), migración de legados con Clean Architecture y CQRS, y rendimiento de SQL Server. Hoy lo hago en {company}, donde reconstruí el portal de auditoría, ya probado por los usuarios, y en paralelo desarrollo la plataforma {project}.',
     para2: 'La IA es mi método de trabajo: un kit propio de Claude Code (skills de buenas prácticas, hooks que frenan el «listo» sin verificación y agentes revisores) y 196 principios de código contra los que reviso cada cambio. Cada cambio a producción lleva pruebas, ensayo y plan de reverso.',
     project: 'Align Designs',
     statusLabel: 'Modalidad',
@@ -206,7 +206,7 @@ const en: Translations = {
     steps: [
       { title: 'The legacy portal.', text: '.NET Framework 4.8 + WCF + jQuery' },
       { title: 'It comes apart.', text: 'Each layer is rebuilt on its own' },
-      { title: 'The result.', text: '.NET 10 + Angular 22, in production' },
+      { title: 'The result.', text: '.NET 10 + Angular 22, tested by its users' },
       { title: 'With evidence.', text: 'Every change with tests and a rollback plan' },
     ],
     layersLabel: 'Audit portal, layer by layer: before and after',
@@ -227,7 +227,7 @@ const en: Translations = {
   about: {
     label: 'Profile',
     title: 'Enterprise software with security, tests and documentation.',
-    para1: 'With {years} in enterprise software, I modernize critical systems without putting operations at risk: application security (OAuth2, JWT, SAML 2.0, OWASP, SAST), legacy migration with Clean Architecture and CQRS, and SQL Server performance. I do it today at {company}, where I rebuilt the audit portal and put it into production, while building the {project} platform.',
+    para1: 'With {years} in enterprise software, I modernize critical systems without putting operations at risk: application security (OAuth2, JWT, SAML 2.0, OWASP, SAST), legacy migration with Clean Architecture and CQRS, and SQL Server performance. I do it today at {company}, where I rebuilt the audit portal, already tested by its users, while building the {project} platform.',
     para2: 'AI is my working method: my own Claude Code kit (best-practice skills, hooks that stop a “done” without verification, and reviewer agents) and 196 code principles I review every change against. Every change to production ships with tests, a rehearsal and a rollback plan.',
     project: 'Align Designs',
     statusLabel: 'Work mode',

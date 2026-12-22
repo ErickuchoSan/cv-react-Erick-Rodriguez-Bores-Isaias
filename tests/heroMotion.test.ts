@@ -47,8 +47,9 @@ test('a page that stops between two stages (scrollbar, middle click) shows the n
   assert.deepEqual([99, 101, 299, 301, 501, 5000].map((y) => stageAt(y, stops)), [0, 1, 1, 2, 3, 3]);
 });
 
-test('trackpad inertia is ignored; a wheel notch or a new push is not', () => {
+test('trackpad inertia is ignored, also when rounding makes it wobble; a wheel notch or a new push is not', () => {
   assert.equal(isCoasting(12, 14, 16), true);
+  assert.deepEqual([3, 2, 3, 2, 1, 2, 1].map((d) => isCoasting(d, 1, 16)), Array(7).fill(true));
   assert.equal(isCoasting(-12, -14, 16), true);
   assert.equal(isCoasting(100, 100, 60), false, 'wheel notches in a row');
   assert.equal(isCoasting(30, 12, 16), false, 'a new push grows');

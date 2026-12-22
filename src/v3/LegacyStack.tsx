@@ -25,7 +25,10 @@ const ARRIVE_MS = 450;
 const MIN_SWIPE = 24;
 /** A slow trackpad sends deltas of 1 or 2: they add up to this before they count as a gesture. */
 const MIN_WHEEL = 4;
-const CONTROL = 'a, button, input, select, textarea, [role="dialog"], [contenteditable]';
+/** Inertia is over by then: a finger that keeps moving slowly gets the page back. */
+const TAIL_MS = 1700;
+/** Where the scroll keys have their own use. On links and buttons only the space bar does. */
+const OWN_KEYS = 'input, select, textarea, [contenteditable], [role="dialog"], #pdf-menu';
 
 /**
  * The rebuilt portal in three animations, one per scroll gesture: the legacy block comes apart,
@@ -53,10 +56,13 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
     const measure = () => {
       const pinnedAt = parseFloat(getComputedStyle(pin).top) || 0;
       const travel = track.offsetHeight - pin.offsetHeight;
+      const y = pinnedAt - track.getBoundingClientRect().top;
+      // From where the drawing starts to show, or from the top of the page if it already does there.
+      const approach = Math.min(window.innerHeight - pinnedAt, window.scrollY - y);
       return {
-        y: pinnedAt - track.getBoundingClientRect().top,
+        y,
         travel,
-        stops: stageStops(travel, window.innerHeight - pinnedAt, window.matchMedia(ONE_COLUMN).matches),
+        stops: stageStops(travel, approach, window.matchMedia(ONE_COLUMN).matches),
       };
     };
     const update = () => {
@@ -65,8 +71,10 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
     };
 
     let heldUntil = 0;
-    /** The last gesture already played a stage: its inertia must not move the page. */
-    let spent = false;
+    /** Who took the last gesture. Its inertia goes no further: neither another stage nor the page. */
+    let owner: 'stage' | 'page' | null = null;
+    /** Zoomed in with two fingers, a gesture pans what is on screen. */
+    const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
     /** Plays the next stage; false when the gesture belongs to the page. */
     const step = (dir: Dir) => {
       const { y, travel, stops } = measure();
@@ -74,30 +82,33 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
       if (target === null) return false;
       const arriving = y < -1;
       heldUntil = performance.now() + STAGE_MS + (arriving ? ARRIVE_MS : 0);
-      spent = true;
+      owner = 'stage';
       // Once pinned nothing in view moves, so the jump itself can't be seen.
       window.scrollBy({ top: target - y, behavior: arriving ? 'smooth' : 'instant' });
       return true;
     };
 
-    let last = { delta: 0, at: 0 };
+    let last = { floor: 0, at: 0 };
     let sum = 0;
     const onWheel = (e: WheelEvent) => {
       // Ctrl + wheel and pinching are zoom; sideways is the browser's back gesture.
-      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (!e.cancelable || isZoomed() || e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       const now = performance.now();
-      const coasting = isCoasting(e.deltaY, last.delta, now - last.at);
-      last = { delta: e.deltaY, at: now };
-      if (now < heldUntil || (spent && coasting)) {
+      const coasting = isCoasting(e.deltaY, last.floor, now - last.at);
+      last = { floor: coasting && Math.abs(last.floor) < Math.abs(e.deltaY) ? last.floor : e.deltaY, at: now };
+      if (now < heldUntil || (coasting && owner === 'stage' && now < heldUntil + TAIL_MS)) {
         e.preventDefault();
         return;
       }
-      spent = false;
       const { y, travel, stops } = measure();
       const dir = Math.sign(e.deltaY) as Dir;
-      if (nextStop(y, dir, stops, travel) === null) return;
+      if (nextStop(y, dir, stops, travel) === null) {
+        owner = 'page';
+        return;
+      }
       e.preventDefault();
-      if (coasting) return;
+      if (coasting && owner === 'page') return;
+      owner = null;
       sum = sum * e.deltaY > 0 ? sum + e.deltaY : e.deltaY;
       if (Math.abs(sum) < MIN_WHEEL) return;
       sum = 0;
@@ -112,7 +123,7 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
     const onTouchMove = (e: TouchEvent) => {
       const finger = e.touches[0];
       // Two fingers zoom; once the browser scrolls, the gesture can't be taken back.
-      if (!touch || !finger || e.touches.length !== 1 || !e.cancelable) return;
+      if (!touch || !finger || e.touches.length !== 1 || !e.cancelable || isZoomed()) return;
       const up = touch.y - finger.clientY;
       if (touch.played || performance.now() < heldUntil) {
         e.preventDefault();
@@ -127,7 +138,8 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
     };
 
     const onKey = (e: KeyboardEvent) => {
-      const dir = keyDir(e, e.target instanceof Element && e.target.closest(CONTROL) !== null);
+      const owners = e.key === ' ' ? `a, button, ${OWN_KEYS}` : OWN_KEYS;
+      const dir = keyDir(e, e.target instanceof Element && e.target.closest(owners) !== null);
       if (!dir || e.defaultPrevented) return;
       if (performance.now() < heldUntil || step(dir)) e.preventDefault();
     };
@@ -139,7 +151,9 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
     });
     const off = onScrollFrame(update);
     window.addEventListener('resize', update);
-    hero.addEventListener('wheel', onWheel, { passive: false });
+    // The bar covers the hero: after a click on the name, the pointer is still there.
+    const wheelAreas = [hero, document.querySelector<HTMLElement>('.topbar')];
+    wheelAreas.forEach((el) => el?.addEventListener('wheel', onWheel, { passive: false }));
     hero.addEventListener('touchstart', onTouchStart, { passive: true });
     hero.addEventListener('touchmove', onTouchMove, { passive: false });
     window.addEventListener('keydown', onKey);
@@ -147,7 +161,7 @@ export function LegacyStack({ data, lang }: { data: CV['modernization']; lang: L
       cancelAnimationFrame(raf);
       off();
       window.removeEventListener('resize', update);
-      hero.removeEventListener('wheel', onWheel);
+      wheelAreas.forEach((el) => el?.removeEventListener('wheel', onWheel));
       hero.removeEventListener('touchstart', onTouchStart);
       hero.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('keydown', onKey);

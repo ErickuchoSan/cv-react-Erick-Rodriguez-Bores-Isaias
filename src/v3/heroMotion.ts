@@ -6,12 +6,12 @@ const LAST_STAGE = 3;
 
 /**
  * Scroll offsets, from the point where the drawing gets pinned, at which each stage rests.
- * In one column the drawing comes from below: the first stop is where it starts to show, and its
- * first animation plays on the way in.
+ * In one column the drawing comes from below, `approach` px before it is pinned, and its first
+ * animation plays on the way in.
  */
-export function stageStops(travel: number, viewport: number, oneColumn: boolean): number[] {
+export function stageStops(travel: number, approach: number, oneColumn: boolean): number[] {
   return oneColumn
-    ? [-viewport, 0, travel / 2, travel]
+    ? [-approach, 0, travel / 2, travel]
     : Array.from({ length: LAST_STAGE + 1 }, (_, i) => (travel * i) / LAST_STAGE);
 }
 
@@ -29,9 +29,12 @@ export function nextStop(y: number, dir: Dir, stops: readonly number[], travel: 
   return target === undefined || target < 0 ? null : target;
 }
 
-/** Trackpad inertia: small deltas in a row that no longer grow. Wheel notches are bigger and equal. */
-export function isCoasting(delta: number, last: number, gapMs: number): boolean {
-  return gapMs < 100 && delta * last > 0 && Math.abs(delta) < 40 && Math.abs(delta) <= Math.abs(last);
+/**
+ * Trackpad inertia: small deltas in a row that stay close to the smallest one so far (`floor`). They
+ * are rounded, so the tail goes 3, 2, 3. A new push leaves the floor behind; wheel notches are bigger.
+ */
+export function isCoasting(delta: number, floor: number, gapMs: number): boolean {
+  return gapMs < 100 && delta * floor > 0 && Math.abs(delta) < 40 && Math.abs(delta) <= Math.abs(floor) * 1.5 + 4;
 }
 
 /** `onControl`: the key was pressed on a control, which has its own use for it. */

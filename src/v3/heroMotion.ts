@@ -1,35 +1,47 @@
-/** What the hero shows at one point of its scroll track. */
-export interface HeroFrame {
-  /** How far apart the layers are: 0 is one block, 1 is fully separated. */
-  gap: number;
-  /** Layers already rebuilt, from the bottom up (0..4). */
-  lit: number;
-  /** Proofs already shown (0..3). */
-  proofs: number;
-  /** Caption of the current step (0..3). */
-  step: number;
+/** Which way a gesture moves the page: -1 up, 1 down, 0 not a scroll gesture. */
+export type Dir = -1 | 0 | 1;
+
+/** The drawing's states: 0 the legacy block, 1 taken apart, 2 rebuilt, 3 with its proofs. */
+const LAST_STAGE = 3;
+
+/**
+ * Scroll offsets, from the point where the drawing gets pinned, at which each stage rests.
+ * In one column the drawing comes from below: the first stop is where it starts to show, and its
+ * first animation plays on the way in.
+ */
+export function stageStops(travel: number, viewport: number, oneColumn: boolean): number[] {
+  return oneColumn
+    ? [-viewport, 0, travel / 2, travel]
+    : Array.from({ length: LAST_STAGE + 1 }, (_, i) => (travel * i) / LAST_STAGE);
 }
 
-const LIT_AT = [0.28, 0.36, 0.44, 0.52];
-const PROOFS_AT = [0.66, 0.75, 0.84];
-const STEPS_AT = [0.08, 0.56, 0.66];
-const GAP = { from: 0.06, to: 0.5 };
-
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
-const reached = (marks: readonly number[], p: number) => marks.filter((mark) => p >= mark).length;
-
-/** Progress (0..1) through a tall track whose content is pinned to the viewport. */
-export function trackProgress(top: number, height: number, viewport: number): number {
-  const travel = height - viewport;
-  return travel <= 0 ? 1 : clamp01(-top / travel);
+/** The stage whose stop is nearest. */
+export function stageAt(y: number, stops: readonly number[]): number {
+  return stops.filter((stop, i) => i > 0 && y >= (stop + stops[i - 1]!) / 2).length;
 }
 
-export function heroFrame(p: number): HeroFrame {
-  return {
-    gap: easeInOut(clamp01((p - GAP.from) / (GAP.to - GAP.from))),
-    lit: reached(LIT_AT, p),
-    proofs: reached(PROOFS_AT, p),
-    step: reached(STEPS_AT, p),
-  };
+/** Where a gesture takes the page while the drawing is in reach; null leaves the gesture to the browser. */
+export function nextStop(y: number, dir: Dir, stops: readonly number[], travel: number): number | null {
+  // Browsers round scroll offsets, so the ends get a pixel of slack.
+  if (!dir || y < stops[0]! - 1 || y > travel + 1) return null;
+  if (y < -1) return dir > 0 ? 0 : null;
+  const target = stops[stageAt(y, stops) + dir];
+  return target === undefined || target < 0 ? null : target;
+}
+
+/** Trackpad inertia: small deltas in a row that no longer grow. Wheel notches are bigger and equal. */
+export function isCoasting(delta: number, last: number, gapMs: number): boolean {
+  return gapMs < 100 && delta * last > 0 && Math.abs(delta) < 40 && Math.abs(delta) <= Math.abs(last);
+}
+
+/** `onControl`: the key was pressed on a control, which has its own use for it. */
+export function keyDir(
+  e: { key: string; shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean },
+  onControl: boolean,
+): Dir {
+  if (onControl || e.altKey || e.ctrlKey || e.metaKey) return 0;
+  if (e.key === ' ') return e.shiftKey ? -1 : 1;
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') return 1;
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') return -1;
+  return 0;
 }

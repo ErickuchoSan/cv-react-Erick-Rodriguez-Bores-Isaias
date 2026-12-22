@@ -26,6 +26,14 @@ function ModeGlyph({ mode }: { mode: ThemeName }) {
     : <svg {...base}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></svg>;
 }
 
+function HomeGlyph() {
+  return (
+    <svg aria-hidden="true" focusable={false} width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <path d="m3 11 9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
+    </svg>
+  );
+}
+
 /** Top bar: name, section links (wide screens), language and light/dark mode. */
 export function TopBar({ active, sections, onNav, lang, mode, onToggleMode, onToggleLang }: {
   active: string;
@@ -47,10 +55,11 @@ export function TopBar({ active, sections, onNav, lang, mode, onToggleMode, onTo
       backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
       borderBottom: '1px solid var(--line)',
     }}>
-      <button type="button" onClick={() => onNav('hero')} aria-label={`Erick Bores, ${t.nav.home}`} style={{
-        background: 'none', border: 'none', padding: 0, color: 'var(--fg)',
+      <button type="button" className="topbar-home" onClick={() => onNav('hero')} aria-label={`Erick Bores, ${t.nav.home}`} title={t.nav.home} style={{
+        display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 10px', marginLeft: -10,
+        border: 'none', borderRadius: 8, color: 'var(--fg)',
         fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 16, letterSpacing: '-0.01em',
-      }}>Erick Bores</button>
+      }}><HomeGlyph />Erick Bores</button>
 
       <nav aria-label={t.nav.label} className="topbar-links" style={{ marginLeft: 'auto' }}>
         <ul style={{ display: 'flex', gap: 4, listStyle: 'none', margin: 0, padding: 0 }}>
@@ -82,6 +91,8 @@ export function TopBar({ active, sections, onNav, lang, mode, onToggleMode, onTo
         </button>
       </div>
       <style>{`
+        .topbar-home { background: none; transition: background-color 160ms ease; }
+        @media (hover: hover) and (pointer: fine) { .topbar-home:hover { background: var(--bg-3); } }
         @media (max-width: 900px) { .topbar-links { display: none; } .topbar-tools { margin-left: auto; } }
         /* No backdrop blur on phones (index.css), so the bar must be opaque. */
         @media (max-width: 768px), (pointer: coarse) { .topbar { background: var(--bg) !important; } }

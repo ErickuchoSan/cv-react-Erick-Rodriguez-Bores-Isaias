@@ -104,6 +104,7 @@ src/
 ## Design System (v3 — editorial multi-tema)
 
 - **Temas**: 7 paletas en `src/v3/theme.ts` (noir por defecto), cada una con su tipografía (display/sans/mono). **Acentos**: 6 opciones; sus nombres se traducen en `translations.accents`.
+- **Logo**: cubo con E (arriba), B e I. En la barra lo dibuja `Logo` en `chrome.tsx` con `LOGO_COLORS` de `theme.ts`; va con «Erick Bores» y, a 640 px o menos, solo. En `public/`: `favicon.svg` (versión chica: solo la E, porque a 16 px tres letras se empastan; cambia sola con el modo del sistema), `favicon.ico` de respaldo y `apple-touch-icon.png`. Los tres salen del generador de los maestros, fuera del repo: no se editan a mano.
 - **Tokens de color** (los calcula `AppV3` al cambiar tema o acento):
   - `--accent`: solo para bordes, puntos, barras y brillos (decoración).
   - `--accent-ink`: **para cualquier texto** en color de acento; garantiza 4.5:1 en `bg`, `bg-2` y `bg-3`.

@@ -36,6 +36,12 @@ export const THEMES: Record<ThemeName, Theme> = {
   },
 };
 
+/** Logo faces, E · B · I, per mode. public/favicon.svg repeats them. */
+export const LOGO_COLORS: Record<ThemeName, readonly [e: string, b: string, i: string]> = {
+  light: ['#339c6e', '#1f7a52', '#14513b'],
+  dark: ['#a5ebc9', '#4cc38a', '#2c9467'],
+};
+
 export const FONTS = {
   sans: "'Instrument Sans', system-ui, sans-serif",
   /** Only for data: measured numbers, terminal output, code. */

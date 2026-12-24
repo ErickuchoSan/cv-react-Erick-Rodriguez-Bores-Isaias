@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { ThemeName } from './theme';
+import { LOGO_COLORS, type ThemeName } from './theme';
 import type { Lang } from '../i18n/lang';
 import { translations } from '../i18n/translations';
 
@@ -26,15 +26,19 @@ function ModeGlyph({ mode }: { mode: ThemeName }) {
     : <svg {...base}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /></svg>;
 }
 
-function HomeGlyph() {
+/** Cube with the initials E (top), B and I. */
+function Logo({ mode }: { mode: ThemeName }) {
+  const [e, b, i] = LOGO_COLORS[mode];
   return (
-    <svg aria-hidden="true" focusable={false} width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
-      <path d="m3 11 9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
+    <svg aria-hidden="true" focusable={false} width={32} height={32} viewBox="0 0 32 32" fillRule="evenodd">
+      <path fill={e} d="M16 0L32 8L28.8 9.6L17 3.7L13.8 5.3L25.6 11.2L22.4 12.8L10.6 6.9L7.4 8.5L19.2 14.4L16 16L0 8z" />
+      <path fill={b} d="M0 9.2L12.8 15.6L15.2 19.2L15.2 22.9L14.2 23.9L15.2 25.9L15.2 29.6L12.8 30.8L0 24.4zM4.2 14.7L4.2 17.2L11 20.6L11 18.1zM4.2 20.6L4.2 23.1L11 26.5L11 24z" />
+      <path fill={i} d="M17.1 16.65L31.7 9.35L31.7 12.75L26.8 15.2L26.8 23.6L31.7 21.15L31.7 24.55L17.1 31.85L17.1 28.45L22 26L22 17.6L17.1 20.05z" />
     </svg>
   );
 }
 
-/** Top bar: name, section links (wide screens), language and light/dark mode. */
+/** Top bar: logo and name (logo only on phones), section links (wide screens), language and light/dark mode. */
 export function TopBar({ active, sections, onNav, lang, mode, onToggleMode, onToggleLang }: {
   active: string;
   sections: NavSection[];
@@ -59,7 +63,7 @@ export function TopBar({ active, sections, onNav, lang, mode, onToggleMode, onTo
         display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 10px', marginLeft: -10,
         border: 'none', borderRadius: 8, color: 'var(--fg)',
         fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 16, letterSpacing: '-0.01em',
-      }}><HomeGlyph />Erick Bores</button>
+      }}><Logo mode={mode} /><span className="topbar-name">Erick Bores</span></button>
 
       <nav aria-label={t.nav.label} className="topbar-links" style={{ marginLeft: 'auto' }}>
         <ul style={{ display: 'flex', gap: 4, listStyle: 'none', margin: 0, padding: 0 }}>
@@ -94,6 +98,7 @@ export function TopBar({ active, sections, onNav, lang, mode, onToggleMode, onTo
         .topbar-home { background: none; transition: background-color 160ms ease; }
         @media (hover: hover) and (pointer: fine) { .topbar-home:hover { background: var(--bg-3); } }
         @media (max-width: 900px) { .topbar-links { display: none; } .topbar-tools { margin-left: auto; } }
+        @media (max-width: 640px) { .topbar-name { display: none; } }
         /* No backdrop blur on phones (index.css), so the bar must be opaque. */
         @media (max-width: 768px), (pointer: coarse) { .topbar { background: var(--bg) !important; } }
       `}</style>
